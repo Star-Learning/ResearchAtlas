@@ -737,13 +737,13 @@ export default function UnifiedAtlas() {
                   data-testid="visitor-count"
                   title={t('Unique visitors (permanently recorded without duplicates)')}
                 >
-                  <Eye size={13} />
+                  <Eye size={18} />
                   <span>{t('Visitors')}</span>
                   <b>{formatNumber(engagement.visitors)}</b>
                 </span>
                 <motion.button
                   type="button"
-                  whileTap={{ scale: 0.93 }}
+                  whileTap={{ scale: 0.94 }}
                   className={'engage-like-btn ' + (engagement.liked ? 'is-liked' : '')}
                   data-testid="like-button"
                   aria-pressed={engagement.liked}
@@ -756,7 +756,7 @@ export default function UnifiedAtlas() {
                   onClick={() => void toggleLike()}
                 >
                   <Heart
-                    size={13}
+                    size={18}
                     fill={engagement.liked ? 'currentColor' : 'none'}
                   />
                   <span>{engagement.liked ? t('Liked') : t('Like')}</span>

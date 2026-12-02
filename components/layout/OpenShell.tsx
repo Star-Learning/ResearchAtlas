@@ -340,7 +340,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
                 className="engage-stat"
                 title={t('Unique visitors (permanently recorded without duplicates)')}
               >
-                <Eye size={12} />
+                <Eye size={15} />
                 <span>{t('Visitors')}</span>
                 <b>{formatNumber(engagement.visitors)}</b>
               </span>
@@ -352,7 +352,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
                 onClick={() => void toggleLike()}
               >
                 <Heart
-                  size={12}
+                  size={15}
                   fill={engagement.liked ? 'currentColor' : 'none'}
                 />
                 <span>{engagement.liked ? t('Liked') : t('Like')}</span>
