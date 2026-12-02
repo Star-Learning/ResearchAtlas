@@ -446,6 +446,45 @@ export async function getEngagement(visitorHash: string): Promise<EngagementSnap
   return fileEngagementOp('get', visitorHash);
 }
 
+/**
+ * Read-only aggregate totals for live badges (never mutates counters).
+ */
+export async function getEngagementTotals(): Promise<{
+  visitors: number;
+  visits: number;
+  likes: number;
+  storage: EngagementStorageKind;
+}> {
+  const d1 = await getD1();
+  if (d1) {
+    const counterRes = await d1
+      .prepare(`SELECT kind, total FROM atlas_engagement_counters`)
+      .all<{ kind: string; total: number }>();
+    let visitors = 0;
+    let visits = 0;
+    let likes = 0;
+    for (const row of counterRes.results || []) {
+      if (row.kind === 'visit') visitors = Number(row.total) || 0;
+      if (row.kind === 'pageview') visits = Number(row.total) || 0;
+      if (row.kind === 'like') likes = Number(row.total) || 0;
+    }
+    return {
+      visitors,
+      visits: Math.max(visits, visitors),
+      likes,
+      storage: 'd1',
+    };
+  }
+
+  const snap = await getEngagement('__badge__');
+  return {
+    visitors: snap.visitors,
+    visits: snap.visits,
+    likes: snap.likes,
+    storage: snap.storage,
+  };
+}
+
 export async function recordUniqueVisit(
   visitorHash: string,
 ): Promise<EngagementSnapshot> {

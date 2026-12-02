@@ -8,6 +8,11 @@ import {
   fileEngagementOp,
   hashVisitorIdentity,
 } from '../lib/server/engagement';
+import {
+  buildShieldsEndpointJson,
+  parseBadgeMetric,
+  renderEngagementBadgeSvg,
+} from '../lib/badge';
 
 test('engagement file store deduplicates repeated and concurrent visits and persists permanently', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-engage-'));
@@ -65,4 +70,29 @@ test('initial visitor fingerprint derivation is deterministic and privacy-hashed
   assert.notEqual(t1, t3);
   assert.equal(t1.length, 32);
   assert.equal(hashVisitorIdentity(t1).length, 64);
+});
+
+test('live README SVG and JSON badges format visitors, visits, and likes cleanly', () => {
+  const counts = { visitors: 1234, visits: 5678, likes: 42 };
+  assert.equal(parseBadgeMetric('visitors'), 'visitors');
+  assert.equal(parseBadgeMetric('visits'), 'visits');
+  assert.equal(parseBadgeMetric('likes'), 'likes');
+  assert.equal(parseBadgeMetric('unknown'), 'visitors');
+
+  const visitorsSvg = renderEngagementBadgeSvg('visitors', counts);
+  assert.match(visitorsSvg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+  assert.ok(visitorsSvg.includes('Visitors: 1,234'));
+
+  const visitsSvg = renderEngagementBadgeSvg('visits', counts);
+  assert.ok(visitsSvg.includes('Visits: 5,678'));
+
+  const likesSvg = renderEngagementBadgeSvg('likes', counts);
+  assert.ok(likesSvg.includes('Likes: 42'));
+
+  assert.deepEqual(buildShieldsEndpointJson('visits', counts), {
+    schemaVersion: 1,
+    label: 'Visits',
+    message: '5,678',
+    color: '7c3aed',
+  });
 });

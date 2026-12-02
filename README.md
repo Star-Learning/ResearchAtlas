@@ -1,13 +1,19 @@
 # Research Atlas
 
-Live deployment: https://research-atlas.star-xussi.workers.dev
+[![Visitors](https://research-atlas.star-xussi.workers.dev/api/badge?metric=visitors)](https://research-atlas.star-xussi.workers.dev)
+[![Visits](https://research-atlas.star-xussi.workers.dev/api/badge?metric=visits)](https://research-atlas.star-xussi.workers.dev)
+[![Likes](https://research-atlas.star-xussi.workers.dev/api/badge?metric=likes)](https://research-atlas.star-xussi.workers.dev)
+
+**Live Atlas**: https://research-atlas.star-xussi.workers.dev
+
+> The **Visitors (独立访客人数)**, **Visits (累计访问人次)**, and **Likes (点赞数)** badges above sync live from Cloudflare D1 (`research-atlas-engagement`) via `/api/badge` without altering counts on README views.
 
 Open-source, zero-login scientific literature knowledge atlas for researchers — unifying an interactive **Research Landscape Knowledge Graph**, **Multi-Lane Technical Evolution Timeline**, **Institutional Output & Quality Analytics**, and browsable **Papers**, **Datasets**, and **Benchmarks** catalogs.
 
 - **Active domain**: Remote Sensing Image Segmentation (`773` verified CCF-A & CAS Q1 papers · `6,951` citation & technical evolution links · `586` verified institutions · `16` datasets · `10` benchmarks)
 - **Upcoming domain slot**: Time Series Forecasting (modular multi-domain selector in `lib/domains.ts`)
 - **Monthly corpus sync**: Automated via `.github/workflows/monthly-update.yml`
-- **Permanent deduplicated engagement**: Unique visitor & like counters persisted independently of code releases via **Cloudflare D1** (or Upstash Redis / local disk fallback)
+- **Permanent engagement metrics**: Unique **Visitors** (deduplicated), total **Visits** (person-times), and **Likes** persisted independently of code releases via **Cloudflare D1** (or Upstash Redis / local disk fallback) and dynamically reflected in the README badges above
 
 ## Run locally (Cloudflare Workers runtime via vinext)
 
