@@ -1,0 +1,412 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Visibility {
+  PRIVATE
+  PUBLIC
+  UNPUBLISHED
+}
+
+enum RelationType {
+  CITES
+  EXTENDS
+  INSPIRED_BY
+  COMPARES_WITH
+  SAME_FAMILY
+  RELATED_TO
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id           String                @id @default(cuid())
+  email        String                @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime              @default(now())
+  domains      Domain[]
+  directions   Direction[]
+  papers       Paper[]
+  methods      Method[]
+  relations    PaperRelation[]
+  datasets     Dataset[]
+  benchmarks   Benchmark[]
+  notes        Note[]
+  ideas        Idea[]
+  collections  Collection[]
+  tags         Tag[]
+  authors      Author[]
+  venues       PublicationVenue[]
+  imports      ImportJob[]
+  snapshots    PublicationSnapshot[]
+  logs         AuditLog[]
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Domain {
+  id          String                @id @default(cuid())
+  ownerId     String
+  owner       User                  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  slug        String
+  description String?
+  color       String                @default("#38BDF8")
+  icon        String?
+  visibility  Visibility            @default(PRIVATE)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  directions  Direction[]
+  papers      Paper[]
+  methods     Method[]
+  datasets    Dataset[]
+  benchmarks  Benchmark[]
+  ideas       Idea[]
+  snapshots   PublicationSnapshot[]
+
+  @@unique([ownerId, slug])
+}
+
+model Direction {
+  id          String           @id @default(cuid())
+  domainId    String
+  domain      Domain           @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  ownerId     String
+  owner       User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  parentId    String?
+  parent      Direction?       @relation("Tree", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Direction[]      @relation("Tree")
+  name        String
+  description String?
+  slug        String
+  color       String           @default("#38BDF8")
+  sortOrder   Int              @default(0)
+  visibility  Visibility       @default(PRIVATE)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  papers      PaperDirection[]
+  ideas       Idea[]           @relation("IdeaDirections")
+
+  @@unique([domainId, slug])
+  @@index([ownerId, domainId, parentId, sortOrder])
+}
+
+model Paper {
+  id                 String             @id @default(cuid())
+  ownerId            String
+  owner              User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  domainId           String
+  domain             Domain             @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  title              String
+  shortTitle         String?
+  abstract           String?
+  authors            String[]           @default([])
+  publicationYear    Int?
+  publicationDate    DateTime?          @db.Date
+  preprintDate       DateTime?          @db.Date
+  venue              String?
+  venueId            String?
+  publicationVenue   PublicationVenue?  @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  doi                String?
+  arxivId            String?
+  openAlexId         String?
+  semanticScholarId  String?
+  url                String?
+  pdfUrl             String?
+  codeUrl            String?
+  keywords           String[]           @default([])
+  paperType          String?
+  citationCount      Int?
+  metadataSource     String
+  metadataVerifiedAt DateTime?
+  verificationStatus VerificationStatus @default(PENDING)
+  visibility         Visibility         @default(PRIVATE)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  directions         PaperDirection[]
+  methods            PaperMethod[]
+  datasets           PaperDataset[]
+  benchmarks         Benchmark[]        @relation("BenchmarkPapers")
+  authorRecords      Author[]           @relation("AuthorPapers")
+  outgoingRelations  PaperRelation[]    @relation("RelationSource")
+  incomingRelations  PaperRelation[]    @relation("RelationTarget")
+  notes              Note[]
+  ideas              Idea[]             @relation("IdeaPapers")
+  tags               Tag[]              @relation("PaperTags")
+  collections        Collection[]       @relation("CollectionPapers")
+  fullText           PaperFullText?
+
+  @@unique([ownerId, doi])
+  @@unique([ownerId, arxivId])
+  @@unique([ownerId, openAlexId])
+  @@unique([ownerId, semanticScholarId])
+  @@index([ownerId, domainId, publicationYear, id])
+  @@index([ownerId, venue])
+  @@index([ownerId, updatedAt])
+}
+
+model PaperFullText {
+  paperId String @id
+  paper   Paper  @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  content String
+}
+
+model PaperDirection {
+  paperId              String
+  directionId          String
+  paper                Paper     @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  direction            Direction @relation(fields: [directionId], references: [id], onDelete: Cascade)
+  relevance            Float?
+  classificationSource String    @default("MANUAL")
+  confirmed            Boolean   @default(false)
+
+  @@id([paperId, directionId])
+  @@index([directionId, paperId])
+}
+
+model Method {
+  id          String        @id @default(cuid())
+  ownerId     String
+  owner       User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  domainId    String
+  domain      Domain        @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  name        String
+  category    String?
+  description String?
+  papers      PaperMethod[]
+  ideas       Idea[]        @relation("IdeaMethods")
+
+  @@unique([domainId, name])
+  @@index([ownerId])
+}
+
+model PaperMethod {
+  paperId  String
+  methodId String
+  paper    Paper  @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  method   Method @relation(fields: [methodId], references: [id], onDelete: Cascade)
+
+  @@id([paperId, methodId])
+  @@index([methodId])
+}
+
+model PaperRelation {
+  id                 String             @id @default(cuid())
+  ownerId            String
+  owner              User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  sourcePaperId      String
+  targetPaperId      String
+  sourcePaper        Paper              @relation("RelationSource", fields: [sourcePaperId], references: [id], onDelete: Cascade)
+  targetPaper        Paper              @relation("RelationTarget", fields: [targetPaperId], references: [id], onDelete: Cascade)
+  relationType       RelationType
+  evidence           String?
+  evidenceSource     String?
+  confidence         Float?
+  verificationStatus VerificationStatus @default(PENDING)
+  visibility         Visibility         @default(PRIVATE)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([sourcePaperId, targetPaperId, relationType])
+  @@index([ownerId, relationType])
+  @@index([targetPaperId])
+}
+
+model Dataset {
+  id                 String             @id @default(cuid())
+  ownerId            String
+  owner              User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  domainId           String
+  domain             Domain             @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  name               String
+  description        String?
+  category           String?
+  modality           String?
+  resolution         String?
+  numberOfImages     Int?
+  classes            String[]           @default([])
+  annotationType     String?
+  geographicCoverage String?
+  url                String?
+  officialSource     String?
+  metadataSource     String?
+  verificationStatus VerificationStatus @default(PENDING)
+  papers             PaperDataset[]
+  benchmarks         Benchmark[]        @relation("BenchmarkDatasets")
+  ideas              Idea[]             @relation("IdeaDatasets")
+
+  @@unique([domainId, name])
+  @@index([ownerId])
+}
+
+model PaperDataset {
+  paperId   String
+  datasetId String
+  usage     String?
+  paper     Paper   @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  dataset   Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  @@id([paperId, datasetId])
+  @@index([datasetId])
+}
+
+model Benchmark {
+  id                 String    @id @default(cuid())
+  ownerId            String
+  owner              User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  domainId           String
+  domain             Domain    @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  name               String
+  description        String?
+  task               String?
+  evaluationProtocol String?
+  metrics            String[]  @default([])
+  officialUrl        String?
+  datasets           Dataset[] @relation("BenchmarkDatasets")
+  papers             Paper[]   @relation("BenchmarkPapers")
+  ideas              Idea[]    @relation("IdeaBenchmarks")
+
+  @@unique([domainId, name])
+  @@index([ownerId])
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  paperId   String?
+  paper     Paper?   @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  title     String
+  body      String   @default("")
+  kind      String   @default("READING_NOTE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId, updatedAt])
+  @@index([paperId])
+}
+
+model Idea {
+  id         String      @id @default(cuid())
+  ownerId    String
+  owner      User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  domainId   String?
+  domain     Domain?     @relation(fields: [domainId], references: [id], onDelete: SetNull)
+  title      String
+  body       String      @default("")
+  status     String      @default("Inbox")
+  papers     Paper[]     @relation("IdeaPapers")
+  directions Direction[] @relation("IdeaDirections")
+  methods    Method[]    @relation("IdeaMethods")
+  datasets   Dataset[]   @relation("IdeaDatasets")
+  benchmarks Benchmark[] @relation("IdeaBenchmarks")
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([ownerId, status])
+}
+
+model Collection {
+  id          String  @id @default(cuid())
+  ownerId     String
+  owner       User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  papers      Paper[] @relation("CollectionPapers")
+
+  @@unique([ownerId, name])
+}
+
+model Tag {
+  id      String  @id @default(cuid())
+  ownerId String
+  owner   User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name    String
+  color   String  @default("#38BDF8")
+  papers  Paper[] @relation("PaperTags")
+
+  @@unique([ownerId, name])
+}
+
+model Author {
+  id      String  @id @default(cuid())
+  ownerId String
+  owner   User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name    String
+  orcid   String?
+  papers  Paper[] @relation("AuthorPapers")
+
+  @@unique([ownerId, name])
+}
+
+model PublicationVenue {
+  id      String  @id @default(cuid())
+  ownerId String
+  owner   User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name    String
+  papers  Paper[]
+
+  @@unique([ownerId, name])
+}
+
+model ImportJob {
+  id                 String   @id @default(cuid())
+  ownerId            String
+  owner              User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  source             String
+  originalMetadata   Json
+  normalizedMetadata Json
+  status             String
+  results            Json
+  createdAt          DateTime @default(now())
+
+  @@index([ownerId, createdAt])
+}
+
+model PublicationSnapshot {
+  id        String   @id @default(cuid())
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  domainId  String
+  domain    Domain   @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  slug      String   @unique
+  payload   Json
+  version   Int      @default(1)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId, domainId, active])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  ownerId    String
+  owner      User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  action     String
+  entityType String?
+  entityId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([ownerId, createdAt])
+}

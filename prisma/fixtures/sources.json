@@ -1,0 +1,296 @@
+[
+  [
+    "FCN",
+    "10.1109/cvpr.2015.7298965",
+    "CNN-based Segmentation",
+    "Convolutional network",
+    "1411.4038",
+    "https://github.com/shelhamer/fcn.berkeleyvision.org"
+  ],
+  [
+    "U-Net",
+    "10.1007/978-3-319-24574-4_28",
+    "CNN-based Segmentation",
+    "Encoder–decoder",
+    "1505.04597"
+  ],
+  [
+    "DeepLab",
+    "10.1109/tpami.2017.2699184",
+    "CNN-based Segmentation|Multi-scale Segmentation",
+    "Atrous convolution",
+    "1606.00915"
+  ],
+  [
+    "PSPNet",
+    "10.1109/cvpr.2017.660",
+    "CNN-based Segmentation|Multi-scale Segmentation",
+    "Pyramid pooling",
+    "1612.01105",
+    "https://github.com/hszhao/PSPNet"
+  ],
+  [
+    "DeepLabv3+",
+    "10.1007/978-3-030-01234-2_49",
+    "Multi-scale Segmentation|CNN-based Segmentation",
+    "Atrous convolution",
+    "1802.02611"
+  ],
+  [
+    "Inria Aerial",
+    "10.1109/igarss.2017.8127684",
+    "Building Segmentation|Cross-region Generalization",
+    null
+  ],
+  [
+    "FC-Siam",
+    "10.1109/icip.2018.8451652",
+    "Bitemporal Change Detection|CNN-based Segmentation",
+    "Siamese network",
+    "1810.08462"
+  ],
+  [
+    "DeepGlobe",
+    "10.1109/cvprw.2018.00031",
+    "Road Segmentation|Building Segmentation|Land Cover Segmentation",
+    null,
+    "1805.06561"
+  ],
+  [
+    "Beyond RGB",
+    "10.1016/j.isprsjprs.2017.11.011",
+    "Multi-source Fusion|Multi-scale Segmentation",
+    "Multimodal fusion",
+    "1711.08681"
+  ],
+  [
+    "WHU Building",
+    "10.1109/tgrs.2018.2858817",
+    "Building Segmentation|Multi-scale Segmentation",
+    "Encoder–decoder"
+  ],
+  [
+    "UAVid",
+    "10.1016/j.isprsjprs.2020.05.009",
+    "Land Cover Segmentation",
+    null,
+    "1810.10438"
+  ],
+  [
+    "GID",
+    "10.1016/j.rse.2019.111322",
+    "Land Cover Segmentation|Cross-domain Benchmarks",
+    "Convolutional network"
+  ],
+  [
+    "STANet",
+    "10.3390/rs12101662",
+    "Bitemporal Change Detection|Building Segmentation",
+    "Siamese network",
+    null,
+    "https://github.com/justchenhao/STANet"
+  ],
+  [
+    "FarSeg",
+    "10.1109/cvpr42600.2020.00415",
+    "Multi-scale Segmentation|Boundary-aware Segmentation|CNN-based Segmentation",
+    "Attention mechanism",
+    "2011.09766",
+    "https://github.com/Z-Zheng/FarSeg"
+  ],
+  [
+    "MDL-RS",
+    "10.1109/tgrs.2020.3016820",
+    "Optical + LiDAR|Hyperspectral Segmentation|Multi-source Fusion",
+    "Multimodal fusion",
+    null,
+    "https://github.com/danfenghong/IEEE_TGRS_MDL-RS"
+  ],
+  [
+    "SETR",
+    "10.1109/cvpr46437.2021.00681",
+    "Transformer-based Segmentation",
+    "Vision transformer",
+    "2012.15840"
+  ],
+  [
+    "SegFormer",
+    "https://papers.neurips.cc/paper/2021/hash/64f1f27bf1b4ec22924fd0acb550c235-Abstract.html",
+    "Transformer-based Segmentation|Lightweight Segmentation",
+    "Vision transformer",
+    "2105.15203",
+    "https://github.com/NVlabs/SegFormer"
+  ],
+  [
+    "LoveDA",
+    "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/4e732ced3463d06de0ca9a15b6153677-Abstract-round2.html",
+    "Land Cover Segmentation|Unsupervised Domain Adaptation|Cross-domain Benchmarks",
+    null,
+    "2110.08733",
+    "https://github.com/Junjue-Wang/LoveDA"
+  ],
+  [
+    "LandCover.ai",
+    "https://openaccess.thecvf.com/content/CVPR2021W/EarthVision/html/Boguszewski_LandCover.ai_Dataset_for_Automatic_Mapping_of_Buildings_Woodlands_Water_and_CVPRW_2021_paper.html",
+    "Building Segmentation|Road Segmentation|Water Segmentation",
+    null,
+    "2005.02264"
+  ],
+  [
+    "AI4Mars",
+    "https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/html/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.html",
+    "Planetary Surface Segmentation",
+    null
+  ],
+  [
+    "BIT",
+    "10.1109/tgrs.2021.3095166",
+    "Bitemporal Change Detection|Transformer-based Segmentation",
+    "Vision transformer",
+    "2103.00208",
+    "https://github.com/justchenhao/BIT_CD"
+  ],
+  [
+    "MANet",
+    "10.1109/tgrs.2021.3093977",
+    "Multi-scale Segmentation|Boundary-aware Segmentation",
+    "Attention mechanism",
+    null,
+    "https://github.com/lironui/Multi-Attention-Network"
+  ],
+  [
+    "MCANet",
+    "10.1016/j.jag.2021.102638",
+    "RGB + SAR|Multi-source Fusion|Land Cover Segmentation",
+    "Multimodal fusion"
+  ],
+  [
+    "Bi-SRNet",
+    "10.1109/tgrs.2022.3154390",
+    "Semantic Change Detection|Change-aware Segmentation",
+    "Siamese network",
+    null,
+    "https://github.com/ggsDing/Bi-SRNet"
+  ],
+  [
+    "UNetFormer",
+    "10.1016/j.isprsjprs.2022.06.008",
+    "Transformer-based Segmentation|Lightweight Segmentation",
+    "Encoder–decoder",
+    "2109.08937",
+    "https://github.com/WangLibo1995/GeoSeg"
+  ],
+  [
+    "Mask2Former",
+    "10.1109/cvpr52688.2022.00135",
+    "Transformer-based Segmentation",
+    "Masked attention",
+    "2112.01527",
+    "https://github.com/facebookresearch/Mask2Former"
+  ],
+  [
+    "SatMAE",
+    "https://proceedings.neurips.cc/paper_files/paper/2022/hash/01c561df365429f33fcd7a7faa44c985-Abstract-Conference.html",
+    "Foundation Model-based Segmentation|RGB + Multispectral|Multi-temporal Segmentation",
+    "Masked image modeling",
+    "2207.08051",
+    "https://github.com/sustainlab-group/SatMAE"
+  ],
+  [
+    "RingMo",
+    "10.1109/tgrs.2022.3194732",
+    "Foundation Model-based Segmentation",
+    "Masked image modeling",
+    null,
+    "https://github.com/mindspore-ai/ringmo-framework"
+  ],
+  [
+    "OpenEarthMap",
+    "https://openaccess.thecvf.com/content/WACV2023/html/Xia_OpenEarthMap_A_Benchmark_Dataset_for_Global_High-Resolution_Land_Cover_Mapping_WACV_2023_paper.html",
+    "Land Cover Segmentation|Cross-region Generalization",
+    null,
+    "2210.10732",
+    "https://github.com/bao18/open_earth_map"
+  ],
+  [
+    "Scale-MAE",
+    "10.1109/iccv51070.2023.00378",
+    "Foundation Model-based Segmentation|Multi-scale Segmentation",
+    "Masked image modeling",
+    "2212.14532",
+    "https://github.com/bair-climate-initiative/scale-mae"
+  ],
+  [
+    "SAM",
+    "10.1109/iccv51070.2023.00371",
+    "Foundation Model-based Segmentation",
+    "Promptable segmentation",
+    "2304.02643",
+    "https://github.com/facebookresearch/segment-anything"
+  ],
+  [
+    "SCDA",
+    "10.3390/rs15194668",
+    "Cross-dataset Generalization|Unsupervised Domain Adaptation",
+    "Domain adaptation"
+  ],
+  [
+    "SpectralGPT",
+    "10.1109/tpami.2024.3362475",
+    "Foundation Model-based Segmentation|Hyperspectral Segmentation|RGB + Multispectral",
+    "Masked image modeling",
+    "2311.07113",
+    "https://github.com/danfenghong/IEEE_TPAMI_SpectralGPT"
+  ],
+  [
+    "RSPrompter",
+    "10.1109/tgrs.2024.3356074",
+    "Foundation Model-based Segmentation|Boundary-aware Segmentation",
+    "Promptable segmentation",
+    "2306.16269",
+    "https://github.com/KyanChen/RSPrompter"
+  ],
+  [
+    "RMSIN",
+    "https://openaccess.thecvf.com/content/CVPR2024/html/Liu_Rotated_Multi-Scale_Interaction_Network_for_Referring_Remote_Sensing_Image_Segmentation_CVPR_2024_paper.html",
+    "Referring Segmentation|Vision-Language Segmentation|Text-guided Segmentation",
+    "Vision–language alignment",
+    "2312.12470",
+    "https://github.com/Lsan2401/RMSIN"
+  ],
+  [
+    "CCDR",
+    "10.1109/tgrs.2024.3379669",
+    "Domain Generalization",
+    "Domain generalization"
+  ],
+  [
+    "SegEarth-OV",
+    "https://openaccess.thecvf.com/content/CVPR2025/html/Li_SegEarth-OV_Towards_Training-Free_Open-Vocabulary_Segmentation_for_Remote_Sensing_Images_CVPR_2025_paper.html",
+    "Open-Vocabulary Segmentation|Vision-Language Segmentation|Zero-shot Segmentation",
+    "Vision–language alignment",
+    "2410.01768",
+    "https://github.com/likyoo/SegEarth-OV"
+  ],
+  [
+    "FreeMix",
+    "10.3390/rs17081357",
+    "Open-Vocabulary Segmentation|Domain Generalization",
+    "Domain generalization"
+  ],
+  [
+    "OpenEarthMap-SAR",
+    "10.1109/mgrs.2025.3599512",
+    "Land Cover Segmentation|Cross-sensor Generalization|RGB + SAR",
+    null,
+    "2501.10891"
+  ],
+  [
+    "CrossEarth",
+    "10.1109/tpami.2025.3649001",
+    "Domain Generalization|Foundation Model-based Segmentation",
+    "Foundation model",
+    "2410.22629",
+    "https://github.com/VisionXLab/CrossEarth"
+  ]
+]

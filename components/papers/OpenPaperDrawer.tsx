@@ -1,0 +1,306 @@
+'use client';
+
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Code2,
+  Database,
+  ExternalLink,
+  FileText,
+  Quote,
+} from 'lucide-react';
+import type { EnrichedPaper, OpenAtlasData } from '@/lib/open-atlas';
+import { Modal } from '@/components/ui/dialog';
+import { CopyButton, Empty, formatApa, formatBibtex } from '@/components/shared/UI';
+import { EASE_OUT_EXPO } from '@/components/shared/Motion';
+import { human, safeLink } from '@/lib/ui';
+import { useLocale } from '@/components/shared/Language';
+
+export default function OpenPaperDrawer({
+  data,
+  paper,
+  close,
+  onPaper,
+}: {
+  data: OpenAtlasData;
+  paper: EnrichedPaper;
+  close: () => void;
+  onPaper: (id: string) => void;
+}) {
+  const { t, term, number: formatNumber } = useLocale();
+  const [tab, setTab] = useState<'overview' | 'lineage'>('overview');
+
+  const paperMap = new Map(data.papers.map((p) => [p.id, p]));
+  const outgoing = data.relations
+    .filter((r) => r.sourcePaperId === paper.id)
+    .map((r) => ({ rel: r, target: paperMap.get(r.targetPaperId) }))
+    .filter((x): x is { rel: typeof x.rel; target: EnrichedPaper } => Boolean(x.target))
+    .sort(
+      (a, b) =>
+        (a.rel.relationType !== 'CITES' ? -1 : 1) -
+          (b.rel.relationType !== 'CITES' ? -1 : 1) ||
+        (b.target.citationCount || 0) - (a.target.citationCount || 0),
+    );
+
+  const incoming = data.relations
+    .filter((r) => r.targetPaperId === paper.id)
+    .map((r) => ({ rel: r, source: paperMap.get(r.sourcePaperId) }))
+    .filter((x): x is { rel: typeof x.rel; source: EnrichedPaper } => Boolean(x.source))
+    .sort(
+      (a, b) =>
+        (a.rel.relationType !== 'CITES' ? -1 : 1) -
+          (b.rel.relationType !== 'CITES' ? -1 : 1) ||
+        (b.source.citationCount || 0) - (a.source.citationCount || 0),
+    );
+
+  const linkedDatasets = data.datasets.filter((ds) =>
+    paper.datasetIds.includes(ds.id),
+  );
+
+  const links = [
+    ['DOI / Source', paper.doi ? 'https://doi.org/' + paper.doi : paper.url, ExternalLink],
+    ['PDF', paper.pdfUrl, FileText],
+    ['Code', paper.codeUrl, Code2],
+  ].filter((x) => safeLink(x[1] as string | null)) as [
+    string,
+    string,
+    typeof ExternalLink,
+  ][];
+
+  const totalLineage = outgoing.length + incoming.length;
+
+  return (
+    <Modal title={paper.shortTitle || t('Paper details')} close={close} drawer>
+      <div className="detail">
+        <div className="eyeline">
+          <BookOpen size={14} />
+          {paper.publicationYear || t('Year unrecorded')} ·{' '}
+          {paper.venue || t('Venue unrecorded')}
+        </div>
+        <h2>{paper.title}</h2>
+        <p>{paper.authors.join(', ') || t('Authors unrecorded')}</p>
+
+        <div className="detail-impact-strip">
+          {paper.venueTier && (
+            <span
+              className={
+                'tier-badge ' +
+                (paper.isCcfA && paper.isCasQ1
+                  ? 'tier-dual'
+                  : paper.isCcfA
+                    ? 'tier-ccfa'
+                    : paper.isCasQ1
+                      ? 'tier-cas'
+                      : '')
+              }
+            >
+              {t(paper.venueTier)}
+            </span>
+          )}
+          {typeof paper.citationCount === 'number' && (
+            <span
+              className={
+                'cite-pill ' + (paper.citationCount >= 500 ? 'seminal' : '')
+              }
+            >
+              <Quote size={11} />
+              {formatNumber(paper.citationCount)} {t('Citations')}
+            </span>
+          )}
+          {paper.arxivId && <span className="tag">arXiv:{paper.arxivId}</span>}
+        </div>
+
+        <div className="tag-row">
+          {paper.directionIds.map((id) => {
+            const d = data.directions.find((x) => x.id === id);
+            return (
+              d && (
+                <span className="tag" key={id}>
+                  {term(d.name)}
+                </span>
+              )
+            );
+          })}
+          {paper.methodIds.map((id) => {
+            const m = data.methods.find((x) => x.id === id);
+            return (
+              m && (
+                <span className="tag tag-method" key={id}>
+                  {term(m.name)}
+                </span>
+              )
+            );
+          })}
+        </div>
+
+        <div className="actions" style={{ marginTop: 14 }}>
+          <CopyButton text={formatBibtex(paper)} label="Copy BibTeX" />
+          <CopyButton text={formatApa(paper)} label="Copy citation" />
+          {paper.doi && <CopyButton text={paper.doi} label="Copy DOI" />}
+          {links.map(([label, href, Icon]) => (
+            <a
+              key={label}
+              className="btn"
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Icon size={13} />
+              {t(label)}
+            </a>
+          ))}
+        </div>
+
+        <div className="tabs">
+          <button
+            aria-pressed={tab === 'overview'}
+            onClick={() => setTab('overview')}
+          >
+            {t('Abstract & metadata')}
+          </button>
+          <button
+            aria-pressed={tab === 'lineage'}
+            onClick={() => setTab('lineage')}
+          >
+            {t('Lineage & citations')} ({formatNumber(totalLineage)})
+          </button>
+        </div>
+
+        <motion.div
+          key={tab}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
+        >
+          {tab === 'overview' ? (
+            <>
+              <div className="abstract-box">
+                <strong>{t('Abstract')}</strong>
+                <p>{paper.abstract || t('No abstract recorded.')}</p>
+              </div>
+
+              {paper.institutions && paper.institutions.length > 0 && (
+                <section style={{ margin: '14px 0' }}>
+                  <h3>{t('Affiliated institutions')}</h3>
+                  <div className="tag-row" style={{ marginTop: 8 }}>
+                    {paper.institutions.map((inst) => (
+                      <span className="tag" key={inst.name}>
+                        {term(inst.name)}
+                        {inst.country ? ` · ${inst.country}` : ''}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {linkedDatasets.length > 0 && (
+                <section style={{ margin: '14px 0' }}>
+                  <h3>{t('Linked datasets')}</h3>
+                  <div className="tag-row" style={{ marginTop: 8 }}>
+                    {linkedDatasets.map((ds) => (
+                      <span className="tag" key={ds.id}>
+                        <Database size={12} /> {ds.name}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {paper.keywords && paper.keywords.length > 0 && (
+                <section style={{ margin: '14px 0' }}>
+                  <h3>{t('Keywords')}</h3>
+                  <div className="tag-row" style={{ marginTop: 8 }}>
+                    {paper.keywords.map((kw) => (
+                      <span className="tag" key={kw}>
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <dl className="facts">
+                {[
+                  ['Venue', paper.venue],
+                  ['Official date', paper.publicationDate?.slice(0, 10) || String(paper.publicationYear || '')],
+                  ['Preprint date', paper.preprintDate?.slice(0, 10)],
+                  ['DOI', paper.doi],
+                  ['OpenAlex ID', paper.openAlexId],
+                  ['Source', paper.metadataSource],
+                ].map(([k, v]) => (
+                  <div key={String(k)}>
+                    <dt>{t(String(k))}</dt>
+                    <dd>{v || t('Unrecorded')}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ) : (
+            <div style={{ display: 'grid', gap: 16 }}>
+              <section>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 8 }}>
+                  <ArrowLeft size={14} color="#38bdf8" />
+                  {t('Upstream foundations & references')} ({formatNumber(outgoing.length)})
+                </h3>
+                {outgoing.length ? (
+                  <div className="simple-list">
+                    {outgoing.slice(0, 24).map(({ rel, target }) => (
+                      <div className="record-line" key={rel.id}>
+                        <small>
+                          {t(human(rel.relationType))} · {target.publicationYear} · {target.venueAcronym}
+                          {target.citationCount ? ` · ${formatNumber(target.citationCount)} cit.` : ''}
+                        </small>
+                        <button
+                          className="text-link"
+                          onClick={() => onPaper(target.id)}
+                        >
+                          {target.shortTitle ? `${target.shortTitle} · ` : ''}
+                          {target.title}
+                        </button>
+                        {rel.evidence && <p>{rel.evidence}</p>}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <Empty title={t('No upstream links recorded in corpus')} />
+                )}
+              </section>
+
+              <section>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 8 }}>
+                  <ArrowRight size={14} color="#2dd4bf" />
+                  {t('Downstream extensions & citations')} ({formatNumber(incoming.length)})
+                </h3>
+                {incoming.length ? (
+                  <div className="simple-list">
+                    {incoming.slice(0, 24).map(({ rel, source }) => (
+                      <div className="record-line" key={rel.id}>
+                        <small>
+                          {t(human(rel.relationType))} · {source.publicationYear} · {source.venueAcronym}
+                          {source.citationCount ? ` · ${formatNumber(source.citationCount)} cit.` : ''}
+                        </small>
+                        <button
+                          className="text-link"
+                          onClick={() => onPaper(source.id)}
+                        >
+                          {source.shortTitle ? `${source.shortTitle} · ` : ''}
+                          {source.title}
+                        </button>
+                        {rel.evidence && <p>{rel.evidence}</p>}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <Empty title={t('No downstream citations recorded in corpus')} />
+                )}
+              </section>
+            </div>
+          )}
+        </motion.div>
+      </div>
+    </Modal>
+  );
+}

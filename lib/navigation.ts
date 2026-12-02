@@ -1,0 +1,1 @@
+export const screenNames:Record<string,string>={dashboard:'Overview',landscape:'Research Landscape',timeline:'Research Timeline',graph:'Knowledge Graph',papers:'Paper Library',datasets:'Dataset Explorer',benchmarks:'Benchmark Explorer',insights:'Research Insights',ideas:'Private Workspace',settings:'Atlas Settings',publishing:'Public Atlas'};

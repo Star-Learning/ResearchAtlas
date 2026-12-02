@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+.local/
+data/
+*.tsbuildinfo
+test-results/
+playwright-report/
+reports/
+/dist/
+.vinext/
+.cloudflare/

@@ -1,0 +1,9 @@
+# Data sources
+
+The pilot bibliography records a source URL or DOI, ordered authors, year, publication venue, and verification provenance for each formal record. The [bibliographic fixture](../prisma/fixtures/bibliography.json) holds normalized records and evidence-bearing paper links. The [source manifest](../prisma/fixtures/sources.json) holds the locators used for verification. Dataset attributes and benchmark protocols are traced through sources in the [resource fixture](../prisma/fixtures/resources.json).
+
+Initial bibliographic sources include Crossref and proceedings published by CVF and NeurIPS. The seed refresh script compares publisher citation metadata and Crossref bibliographies. Its network-dependent output should be reviewed before substituting it for existing fixtures. `npm run audit:data` audits the configured owner's database against these original sources and generates both machine-readable and human-readable reports. Registry citation links preserve the cited identifier evidence. Source-guided classifications can be edited or confirmed from the workspace and remain pending until reviewed.
+
+For new records, OpenAlex and Crossref provide title, author, keyword and DOI lookup. The provider selector exposes citation retrieval and metadata enrichment. OpenAlex accepts an optional `OPENALEX_API_KEY`, and Crossref accepts a contact address through `CROSSREF_MAILTO`. Access and quotas depend on the provider. BibTeX, RIS, CSV and JSON work as offline import formats. Each import previews normalized records and flags duplicates before the owner confirms. Imported fields remain distinct from owner-verified metadata.
+
+An absent complete date, citation count or experimental value remains unknown until an attributable source records it. The [academic audit](../reports/data-quality/data-quality-report.md) lists access exceptions. The associated JSON contains the individual comparisons and missing fields.

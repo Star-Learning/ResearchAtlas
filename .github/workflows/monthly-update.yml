@@ -1,0 +1,77 @@
+name: Monthly Literature & Institution Sync
+
+on:
+  schedule:
+    # Runs at 03:00 UTC on the 1st of every month
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-corpus:
+    name: Harvest Latest CCF-A & CAS Q1 Papers + Affiliations
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Harvest latest verified papers (OpenAlex + Crossref)
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node scripts/harvest-corpus.mjs
+
+      - name: Harvest verified institutional affiliations
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node scripts/harvest-institutions.mjs
+
+      - name: Normalize short titles without breaking lineage edges
+        run: node scripts/polish-short-titles.mjs
+
+      - name: Stamp monthly update date in lib/domains.ts
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const now = new Date();
+            const yyyy = now.getUTCFullYear();
+            const mm = String(now.getUTCMonth() + 1).padStart(2, "0");
+            const dd = String(now.getUTCDate()).padStart(2, "0");
+            const today = `${yyyy}-${mm}-${dd}`;
+            const nextDate = new Date(Date.UTC(yyyy, now.getUTCMonth() + 1, 1));
+            const nextStr = nextDate.toISOString().slice(0, 10);
+            let src = fs.readFileSync("lib/domains.ts", "utf8");
+            src = src.replace(/lastUpdated:\s*"\d{4}-\d{2}-\d{2}"|lastUpdated:\s*\x27\d{4}-\d{2}-\d{2}\x27/, `lastUpdated: \x27${today}\x27`);
+            src = src.replace(/edition:\s*\x27\d{4}\.\d{2}\x27/, `edition: \x27${yyyy}.${mm}\x27`);
+            src = src.replace(/nextScheduledUpdate:\s*\x27\d{4}-\d{2}-\d{2}\x27/, `nextScheduledUpdate: \x27${nextStr}\x27`);
+            fs.writeFileSync("lib/domains.ts", src, "utf8");
+          '
+
+      - name: Verify TypeScript & Cloudflare build
+        run: |
+          npm run typecheck
+          npm run build:vinext
+
+      - name: Open Monthly Update Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(corpus): monthly CCF-A & CAS Q1 literature update"
+          branch: chore/monthly-corpus-sync
+          title: "Monthly Research Atlas Corpus Update"
+          body: |
+            Automated monthly literature and institutional affiliation sync via OpenAlex & Crossref.
+            - Verified papers & lineage relations updated in `prisma/fixtures/bibliography.json`
+            - Update date stamped in `lib/domains.ts`
+            - Typecheck and `vinext` Cloudflare Workers build verified
+            - Note: Merging this PR will trigger Cloudflare Workers deployment while preserving all historical visitor & like counts in Cloudflare D1 (`research-atlas-engagement`).

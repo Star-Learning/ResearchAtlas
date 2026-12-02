@@ -1,0 +1,675 @@
+{
+  "datasets": [
+    {
+      "name": "ISPRS Vaihingen",
+      "category": "Land Cover Segmentation",
+      "description": "Classic very-high-resolution aerial urban semantic labeling benchmark pairing true orthophoto IRRG imagery with normalized Digital Surface Models (nDSM).",
+      "modality": "Optical IRRG + LiDAR/DSM",
+      "resolution": "0.09 m",
+      "numberOfImages": 33,
+      "classes": [
+        "impervious surfaces",
+        "building",
+        "low vegetation",
+        "tree",
+        "car",
+        "clutter"
+      ],
+      "annotationType": "Pixel-level 6-class urban semantic masks",
+      "geographicCoverage": "Vaihingen, Germany",
+      "officialSource": "https://www.isprs.org/education/benchmarks/UrbanSemLab/2d-sem-label-vaihingen.aspx",
+      "papers": [
+        ["Beyond RGB", "Multimodal IRRG + DSM evaluation"],
+        ["UNetFormer", "Urban aerial semantic segmentation benchmark"],
+        ["MANet", "Fine-resolution semantic segmentation benchmark"]
+      ]
+    },
+    {
+      "name": "ISPRS Potsdam",
+      "category": "Land Cover Segmentation",
+      "description": "Ultra-high-resolution 5 cm aerial urban semantic segmentation dataset featuring true orthophotos (RGB + NIR) paired with high-precision DSM tiles.",
+      "modality": "Optical RGB-NIR + LiDAR/DSM",
+      "resolution": "0.05 m",
+      "numberOfImages": 38,
+      "classes": [
+        "impervious surfaces",
+        "building",
+        "low vegetation",
+        "tree",
+        "car",
+        "clutter"
+      ],
+      "annotationType": "Pixel-level 6-class masks (6000 × 6000 px tiles)",
+      "geographicCoverage": "Potsdam, Germany",
+      "officialSource": "https://www.isprs.org/education/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx",
+      "papers": [
+        ["Beyond RGB", "High-resolution multimodal evaluation"],
+        ["UNetFormer", "Potsdam urban scene segmentation benchmark"],
+        ["MANet", "Multi-attention segmentation evaluation"],
+        ["CrossEarth", "Cross-domain generalization evaluation"]
+      ]
+    },
+    {
+      "name": "LoveDA",
+      "category": "Cross-domain Segmentation",
+      "description": "Paired urban and rural high-resolution land-cover domains designed to benchmark semantic segmentation and unsupervised domain adaptation across distinct spatial layouts.",
+      "modality": "Optical RGB",
+      "resolution": "0.3 m",
+      "numberOfImages": 5987,
+      "classes": [
+        "background",
+        "building",
+        "road",
+        "water",
+        "barren",
+        "forest",
+        "agricultural"
+      ],
+      "annotationType": "Pixel-level land-cover masks",
+      "geographicCoverage": "Nanjing, Changzhou and Wuhan, China",
+      "officialSource": "https://github.com/Junjue-Wang/LoveDA",
+      "papers": [
+        ["LoveDA", "Introducing publication"],
+        ["OpenEarthMap", "Cross-dataset experiment, section 5"],
+        ["UNetFormer", "Urban/rural semantic segmentation benchmark"],
+        ["CrossEarth", "Domain generalization evaluation"],
+        ["SegEarth-OV", "Open-vocabulary remote sensing evaluation"]
+      ]
+    },
+    {
+      "name": "OpenEarthMap",
+      "category": "Land Cover Segmentation",
+      "description": "Global high-resolution aerial and satellite imagery benchmark spanning 97 regions across 6 continents with manually delineated 8-class land-cover labels.",
+      "modality": "Aerial and satellite RGB",
+      "resolution": "0.25–0.5 m",
+      "numberOfImages": 5000,
+      "classes": [
+        "bareland",
+        "rangeland",
+        "developed space",
+        "road",
+        "tree",
+        "water",
+        "agriculture land",
+        "building"
+      ],
+      "annotationType": "Manually delineated land-cover segments",
+      "geographicCoverage": "97 regions in 44 countries across 6 continents",
+      "officialSource": "https://open-earth-map.org/",
+      "metadataSource": "https://arxiv.org/abs/2210.10732",
+      "papers": [
+        ["OpenEarthMap", "Introducing publication"],
+        ["OpenEarthMap-SAR", "Optical source reference and label taxonomy"],
+        ["CrossEarth", "Cross-region generalization benchmark"],
+        ["SegEarth-OV", "Open-vocabulary land-cover evaluation"]
+      ]
+    },
+    {
+      "name": "OpenEarthMap-SAR",
+      "category": "Multimodal Remote Sensing",
+      "description": "Global high-resolution synthetic aperture radar (SAR) and optical land-cover mapping benchmark pairing X-band SAR imagery with OpenEarthMap semantic classes for cross-sensor and all-weather segmentation.",
+      "modality": "SAR + Optical RGB",
+      "resolution": "0.15–0.5 m",
+      "numberOfImages": 5033,
+      "classes": [
+        "bareland",
+        "rangeland",
+        "developed space",
+        "road",
+        "tree",
+        "water",
+        "agriculture land",
+        "building"
+      ],
+      "annotationType": "Pixel-level 8-class land-cover masks aligned to SAR scenes",
+      "geographicCoverage": "35 regions across Japan, France, and the United States",
+      "officialSource": "https://open-earth-map.org/",
+      "metadataSource": "https://arxiv.org/abs/2501.10891",
+      "papers": [
+        ["OpenEarthMap-SAR", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "WHU-OPT-SAR",
+      "category": "Multimodal Remote Sensing",
+      "description": "Large-scale co-registered optical and Gaofen-3 SAR land-use segmentation dataset covering complex terrains in Hubei Province for joint Optical + SAR fusion research.",
+      "modality": "SAR + Optical RGB-NIR",
+      "resolution": "5 m",
+      "numberOfImages": 100,
+      "classes": [
+        "farmland",
+        "city",
+        "village",
+        "water",
+        "forest",
+        "road",
+        "others"
+      ],
+      "annotationType": "Pixel-level 7-class masks (5556 × 3704 px paired scenes)",
+      "geographicCoverage": "Hubei Province, China (~50,000 km²)",
+      "officialSource": "https://github.com/AmberHen/WHU-OPT-SAR-dataset",
+      "papers": [
+        ["MCANet", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "RRSIS-D",
+      "category": "Open-Vocabulary & Referring",
+      "description": "Large-scale referring remote sensing image segmentation dataset pairing aerial scenes with natural-language expressions and pixel masks across 20 geospatial categories.",
+      "modality": "Optical RGB + Text",
+      "resolution": "0.5–30 m multi-resolution aerial",
+      "numberOfImages": 17402,
+      "classes": [
+        "airplane",
+        "ship",
+        "bridge",
+        "overpass",
+        "stadium",
+        "harbor",
+        "vehicle",
+        "wind mill",
+        "storage tank",
+        "athletic field"
+      ],
+      "annotationType": "Referring expression + pixel-level instance masks (800 × 800 px)",
+      "geographicCoverage": "Global multi-scale aerial imagery",
+      "officialSource": "https://github.com/Lsan2401/RMSIN",
+      "metadataSource": "https://arxiv.org/abs/2312.12470",
+      "papers": [
+        ["RMSIN", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "LEVIR-CD",
+      "category": "Building Segmentation",
+      "description": "Large-scale bi-temporal VHR Google Earth imagery dataset capturing building construction and demolition over 5–14 year intervals across 20 regions in Texas.",
+      "modality": "Bi-temporal Optical RGB",
+      "resolution": "0.5 m",
+      "numberOfImages": 637,
+      "classes": [
+        "unchanged",
+        "changed building"
+      ],
+      "annotationType": "Binary building change masks (31,333 change instances)",
+      "geographicCoverage": "20 regions across Texas, USA",
+      "officialSource": "https://github.com/justchenhao/STANet",
+      "metadataSource": "https://api.crossref.org/works/10.3390/rs12101662",
+      "papers": [
+        ["STANet", "Introducing publication"],
+        ["BIT", "Primary bitemporal change detection benchmark"],
+        ["RingMo", "Downstream change detection evaluation"]
+      ]
+    },
+    {
+      "name": "SECOND",
+      "category": "Change Detection",
+      "description": "High-resolution bi-temporal semantic change detection dataset capturing 30 directed land-cover transition types across major Chinese metropolitan regions.",
+      "modality": "Bi-temporal Optical RGB",
+      "resolution": "0.5–3 m",
+      "numberOfImages": 4662,
+      "classes": [
+        "non-vegetated ground",
+        "tree",
+        "low vegetation",
+        "water",
+        "building",
+        "playground"
+      ],
+      "annotationType": "Dual-temporal semantic change masks (512 × 512 px pairs)",
+      "geographicCoverage": "Hangzhou, Chengdu, and Shanghai, China",
+      "officialSource": "https://github.com/ggsDing/Bi-SRNet",
+      "papers": [
+        ["Bi-SRNet", "Primary semantic change detection benchmark"]
+      ]
+    },
+    {
+      "name": "UAVid",
+      "category": "Land Cover Segmentation",
+      "description": "Oblique 4K UAV video sequences capturing complex urban street scenes with severe scale variations and moving foreground objects.",
+      "modality": "UAV video (RGB)",
+      "resolution": "4K video; ground sampling distance varies",
+      "numberOfImages": 420,
+      "classes": [
+        "building",
+        "road",
+        "static car",
+        "tree",
+        "low vegetation",
+        "human",
+        "moving car",
+        "clutter"
+      ],
+      "annotationType": "Pixel-level semantic labels on selected video frames",
+      "geographicCoverage": "Urban street corridors captured by oblique UAV",
+      "officialSource": "https://uavid.nl/",
+      "papers": [
+        ["UAVid", "Introducing publication"],
+        ["UNetFormer", "UAV urban scene segmentation benchmark"]
+      ]
+    },
+    {
+      "name": "WHU Building",
+      "category": "Building Segmentation",
+      "description": "Multi-source aerial and satellite building extraction dataset covering over 220,000 independent buildings with high-precision polygon-derived masks.",
+      "modality": "Aerial and satellite RGB",
+      "resolution": "0.075–2.7 m",
+      "numberOfImages": 8189,
+      "classes": [
+        "building",
+        "background"
+      ],
+      "annotationType": "Binary building footprint masks",
+      "geographicCoverage": "Christchurch, New Zealand and East Asia",
+      "officialSource": "https://api.crossref.org/works/10.1109/tgrs.2018.2858817",
+      "papers": [
+        ["WHU Building", "Introducing publication"],
+        ["RSPrompter", "Building instance segmentation evaluation"]
+      ]
+    },
+    {
+      "name": "GID",
+      "category": "Land Cover Segmentation",
+      "description": "Gaofen-2 large-scale multispectral satellite land-cover classification dataset spanning more than 60 cities in China with wide geographic and seasonal diversity.",
+      "modality": "Multispectral (RGB + NIR)",
+      "resolution": "4 m",
+      "numberOfImages": 150,
+      "classes": [
+        "built-up",
+        "farmland",
+        "forest",
+        "meadow",
+        "water"
+      ],
+      "annotationType": "Pixel-level large-scale land-cover annotations (6800 × 7200 px)",
+      "geographicCoverage": "60+ cities across China",
+      "officialSource": "https://api.crossref.org/works/10.1016/j.rse.2019.111322",
+      "papers": [
+        ["GID", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "LandCover.ai",
+      "category": "Water Segmentation",
+      "description": "High-resolution aerial orthophotos across Poland annotated for buildings, woodlands, water bodies, and roads.",
+      "modality": "Optical RGB",
+      "resolution": "0.25 m and 0.5 m",
+      "numberOfImages": 41,
+      "classes": [
+        "building",
+        "woodland",
+        "water",
+        "road"
+      ],
+      "annotationType": "Manual semantic masks for four foreground classes",
+      "geographicCoverage": "Poland (216.27 km²)",
+      "officialSource": "https://openaccess.thecvf.com/content/CVPR2021W/EarthVision/html/Boguszewski_LandCover.ai_Dataset_for_Automatic_Mapping_of_Buildings_Woodlands_Water_and_CVPRW_2021_paper.html",
+      "papers": [
+        ["LandCover.ai", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "AI4Mars",
+      "category": "Planetary Surface Segmentation",
+      "description": "NASA Curiosity, Opportunity, and Spirit rover imagery with crowdsourced Martian terrain masks for autonomous planetary surface navigation.",
+      "modality": "Rover camera imagery",
+      "resolution": "1024 × 1024 px rover navigation frames",
+      "numberOfImages": 35000,
+      "classes": [
+        "soil",
+        "bedrock",
+        "sand",
+        "big rock"
+      ],
+      "annotationType": "Crowdsourced terrain segmentation masks",
+      "geographicCoverage": "Mars rover traverses (Gale Crater, Meridiani Planum, Gusev Crater)",
+      "officialSource": "https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/html/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.html",
+      "papers": [
+        ["AI4Mars", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "Inria Aerial Image Labeling",
+      "category": "Building Segmentation",
+      "description": "Cross-city aerial RGB orthorectified imagery designed to test whether building segmentation models generalize to unseen urban architectures.",
+      "modality": "Aerial RGB",
+      "resolution": "0.3 m",
+      "numberOfImages": 360,
+      "classes": [
+        "building",
+        "not building"
+      ],
+      "annotationType": "Binary building masks (5000 × 5000 px tiles)",
+      "geographicCoverage": "10 cities across the USA and Austria (810 km²)",
+      "officialSource": "https://project.inria.fr/aerialimagelabeling/",
+      "papers": [
+        ["Inria Aerial", "Introducing publication"],
+        ["CrossEarth", "Cross-city building generalization evaluation"]
+      ]
+    },
+    {
+      "name": "DeepGlobe Land Cover",
+      "category": "Land Cover Segmentation",
+      "description": "High-resolution sub-meter satellite imagery track from the CVPR 2018 DeepGlobe challenge targeting 7-class land-cover semantic segmentation.",
+      "modality": "Satellite RGB",
+      "resolution": "0.5 m",
+      "numberOfImages": 1146,
+      "classes": [
+        "urban land",
+        "agriculture land",
+        "rangeland",
+        "forest land",
+        "water",
+        "barren land",
+        "unknown"
+      ],
+      "annotationType": "Land-cover segmentation masks (2448 × 2448 px)",
+      "geographicCoverage": "Thailand, Indonesia, and India",
+      "officialSource": "https://arxiv.org/abs/1805.06561",
+      "papers": [
+        ["DeepGlobe", "Introducing publication"],
+        ["OpenEarthMap", "Section 5, cross-dataset evaluation"],
+        ["CrossEarth", "Cross-domain generalization evaluation"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "ISPRS Vaihingen & Potsdam • Urban Parsing",
+      "task": "VHR urban semantic segmentation",
+      "description": "Canonical aerial urban segmentation benchmark evaluating multi-scale and multimodal (Optical + DSM) accuracy on 5–9 cm orthophotos.",
+      "evaluationProtocol": "Evaluate on official held-out test tiles (17 tiles for Vaihingen, 14 tiles for Potsdam) using eroded boundaries; report Mean F1 (mF1), Overall Accuracy (OA), and mIoU across 5 foreground classes.",
+      "metrics": ["mF1", "mIoU", "OA"],
+      "datasets": ["ISPRS Vaihingen", "ISPRS Potsdam"],
+      "papers": ["Beyond RGB", "UNetFormer", "MANet", "CrossEarth"],
+      "officialUrl": "https://www.isprs.org/education/benchmarks/UrbanSemLab/2d-sem-label-vaihingen.aspx"
+    },
+    {
+      "name": "LoveDA • Urban → Rural",
+      "task": "Unsupervised domain adaptation",
+      "description": "Standard cross-domain transfer protocol measuring semantic segmentation degradation and recovery between dense urban neighborhoods and expansive rural scenes.",
+      "evaluationProtocol": "Train with labeled urban source images and unlabeled rural target images (and vice versa). Evaluate 7-class semantic segmentation on the official held-out target test split.",
+      "metrics": ["mIoU", "class IoU"],
+      "datasets": ["LoveDA"],
+      "papers": ["LoveDA", "SCDA", "UNetFormer"],
+      "officialUrl": "https://github.com/Junjue-Wang/LoveDA"
+    },
+    {
+      "name": "OpenEarthMap • Land Cover",
+      "task": "Global land-cover mapping",
+      "description": "Global multi-region high-resolution land-cover benchmark evaluating model consistency across 97 geographically and climatically diverse regions on six continents.",
+      "evaluationProtocol": "Evaluate held-out test tiles across all 97 regions using the published 8-class land-cover taxonomy and standardized train/val/test split.",
+      "metrics": ["mIoU", "class IoU"],
+      "datasets": ["OpenEarthMap"],
+      "papers": ["OpenEarthMap", "SegEarth-OV"],
+      "officialUrl": "https://arxiv.org/abs/2210.10732"
+    },
+    {
+      "name": "OpenEarthMap • Cross-Dataset",
+      "task": "Cross-dataset generalization",
+      "description": "Zero-shot and fine-tuned transfer protocol quantifying how well models pretrained on global OpenEarthMap scenes generalize to external regional benchmarks.",
+      "evaluationProtocol": "Pretrain models on OpenEarthMap source tiles, transfer or fine-tune on LoveDA and DeepGlobe Land Cover, and report average mIoU across three runs.",
+      "metrics": ["mIoU", "Cross-domain mIoU"],
+      "datasets": ["OpenEarthMap", "LoveDA", "DeepGlobe Land Cover"],
+      "papers": ["OpenEarthMap", "CrossEarth"],
+      "officialUrl": "https://arxiv.org/abs/2210.10732"
+    },
+    {
+      "name": "OpenEarthMap-SAR • Cross-Sensor",
+      "task": "Cross-sensor SAR land-cover mapping",
+      "description": "Evaluates supervised and optical-to-SAR domain-adaptive land-cover mapping on high-resolution X-band SAR imagery under cloud-free and all-weather conditions.",
+      "evaluationProtocol": "Evaluate 8-class land-cover segmentation on held-out SAR test regions under both fully supervised SAR training and optical-to-SAR cross-modal transfer.",
+      "metrics": ["mIoU", "class IoU"],
+      "datasets": ["OpenEarthMap-SAR", "OpenEarthMap"],
+      "papers": ["OpenEarthMap-SAR"],
+      "officialUrl": "https://arxiv.org/abs/2501.10891"
+    },
+    {
+      "name": "RRSIS-D • Referring RS Segmentation",
+      "task": "Referring remote sensing segmentation",
+      "description": "Evaluates vision–language alignment and rotated multi-scale spatial grounding from free-form text expressions to aerial pixel masks.",
+      "evaluationProtocol": "Report overall IoU (oIoU), mean IoU (mIoU), and Precision@0.5/0.7/0.9 across the official RRSIS-D validation and test splits.",
+      "metrics": ["oIoU", "mIoU", "Pr@0.5", "Pr@0.7"],
+      "datasets": ["RRSIS-D"],
+      "papers": ["RMSIN"],
+      "officialUrl": "https://github.com/Lsan2401/RMSIN"
+    },
+    {
+      "name": "LEVIR-CD • Building Change",
+      "task": "Bitemporal change detection",
+      "description": "De-facto standard benchmark for evaluating pixel-level building change detection robustness against seasonal illumination, shadow, and perspective shifts.",
+      "evaluationProtocol": "Train on 445 image pairs, validate on 64 pairs, and evaluate pixel-level binary change masks on 128 held-out test pairs (1024 × 1024 px).",
+      "metrics": ["F1-score", "IoU", "Precision", "Recall"],
+      "datasets": ["LEVIR-CD"],
+      "papers": ["STANet", "BIT", "RingMo"],
+      "officialUrl": "https://github.com/justchenhao/STANet"
+    },
+    {
+      "name": "SECOND • Semantic Change Detection",
+      "task": "Semantic change detection",
+      "description": "Standard dual-temporal benchmark evaluating both binary change localization and from-to semantic land-cover transition accuracy.",
+      "evaluationProtocol": "Compute Separated Kappa (SeK), F_scd, mIoU, and Overall Accuracy across the 2,968 train / 1,694 test bi-temporal image pairs.",
+      "metrics": ["SeK", "F_scd", "mIoU", "OA"],
+      "datasets": ["SECOND"],
+      "papers": ["Bi-SRNet"],
+      "officialUrl": "https://github.com/ggsDing/Bi-SRNet"
+    },
+    {
+      "name": "UAVid • Semantic Labeling",
+      "task": "Urban scene segmentation",
+      "description": "Oblique low-altitude UAV benchmark testing multi-scale street-scene parsing across moving vehicles, pedestrians, buildings, and vegetation.",
+      "evaluationProtocol": "Compute per-class intersection-over-union and mean IoU across all 8 categories (including clutter) on the official UAVid test split.",
+      "metrics": ["mIoU", "class IoU"],
+      "datasets": ["UAVid"],
+      "papers": ["UAVid", "UNetFormer"],
+      "officialUrl": "https://uavid.nl/"
+    },
+    {
+      "name": "Inria Aerial • Cross-City Building",
+      "task": "Cross-region generalization",
+      "description": "Evaluates out-of-distribution building extraction generalization by holding out entire unseen cities for testing.",
+      "evaluationProtocol": "Train on 5 cities (Austin, Chicago, Kitsap, Western Tyrol, Vienna) and evaluate building IoU and overall accuracy on 5 geographically disjoint test cities.",
+      "metrics": ["Building IoU", "Accuracy"],
+      "datasets": ["Inria Aerial Image Labeling"],
+      "papers": ["Inria Aerial", "CrossEarth"],
+      "officialUrl": "https://project.inria.fr/aerialimagelabeling/"
+    }
+  ],
+  "relations": [
+    {
+      "source": "DeepLabv3+",
+      "target": "DeepLab",
+      "relationType": "EXTENDS",
+      "evidence": "Sections 1 and 3 extend DeepLab's atrous spatial pyramid pooling (ASPP) module by adding an encoder–decoder structure to sharpen object boundaries.",
+      "evidenceSource": "https://arxiv.org/abs/1802.02611"
+    },
+    {
+      "source": "DeepLab",
+      "target": "FCN",
+      "relationType": "EXTENDS",
+      "evidence": "Replaces standard downsampling convolutions in FCN-style dense prediction with atrous convolution and fully connected CRF post-processing to control feature resolution.",
+      "evidenceSource": "https://arxiv.org/abs/1606.00915"
+    },
+    {
+      "source": "U-Net",
+      "target": "FCN",
+      "relationType": "EXTENDS",
+      "evidence": "Section 1 explicitly builds upon the fully convolutional network architecture of Long et al. (2015), modifying it into a symmetric contracting–expanding U-shaped path with skip connections.",
+      "evidenceSource": "https://arxiv.org/abs/1505.04597"
+    },
+    {
+      "source": "PSPNet",
+      "target": "FCN",
+      "relationType": "EXTENDS",
+      "evidence": "Addresses FCN's lack of global contextual reasoning by introducing a Pyramid Pooling Module over multi-scale pooled feature maps.",
+      "evidenceSource": "https://arxiv.org/abs/1612.01105"
+    },
+    {
+      "source": "FC-Siam",
+      "target": "U-Net",
+      "relationType": "INSPIRED_BY",
+      "evidence": "Adapts the U-Net encoder–decoder with skip connections into Siamese dual-stream architectures (FC-Siam-conc and FC-Siam-diff) for bi-temporal change detection.",
+      "evidenceSource": "https://arxiv.org/abs/1810.08462"
+    },
+    {
+      "source": "SegFormer",
+      "target": "SETR",
+      "relationType": "EXTENDS",
+      "evidence": "Section 2 & 3 address SETR's single-scale positional-encoding ViT limitations by proposing a hierarchical Transformer encoder (MiT) without positional encoding and a lightweight all-MLP decoder.",
+      "evidenceSource": "https://arxiv.org/abs/2105.15203"
+    },
+    {
+      "source": "UNetFormer",
+      "target": "U-Net",
+      "relationType": "INSPIRED_BY",
+      "evidence": "Constructs a UNet-like hybrid architecture pairing a lightweight CNN encoder with a global–local Transformer decoder specifically for real-time remote sensing urban scene segmentation.",
+      "evidenceSource": "https://arxiv.org/abs/2109.08937"
+    },
+    {
+      "source": "UNetFormer",
+      "target": "SegFormer",
+      "relationType": "COMPARES_WITH",
+      "evidence": "Experimental section compares UNetFormer against SegFormer and CNN baselines on UAVid, Vaihingen, Potsdam, and LoveDA remote sensing benchmarks.",
+      "evidenceSource": "https://arxiv.org/abs/2109.08937"
+    },
+    {
+      "source": "Mask2Former",
+      "target": "SegFormer",
+      "relationType": "SAME_FAMILY",
+      "evidence": "Both belong to the Transformer-based dense segmentation family; Mask2Former unifies semantic, instance, and panoptic segmentation via masked cross-attention over multi-scale features.",
+      "evidenceSource": "https://arxiv.org/abs/2112.01527"
+    },
+    {
+      "source": "BIT",
+      "target": "FC-Siam",
+      "relationType": "COMPARES_WITH",
+      "evidence": "Section IV benchmarks Bitemporal Image Transformer (BIT) directly against FC-Siam-conc, FC-Siam-diff, and STANet on LEVIR-CD, WHU-CD, and DSIFN-CD.",
+      "evidenceSource": "https://arxiv.org/abs/2103.00208"
+    },
+    {
+      "source": "BIT",
+      "target": "STANet",
+      "relationType": "COMPARES_WITH",
+      "evidence": "Evaluates BIT against STANet on LEVIR-CD (introduced in the STANet paper), demonstrating higher F1 with lower computational cost via compact semantic tokens.",
+      "evidenceSource": "https://arxiv.org/abs/2103.00208"
+    },
+    {
+      "source": "Scale-MAE",
+      "target": "SatMAE",
+      "relationType": "EXTENDS",
+      "evidence": "Extends masked autoencoder pretraining for satellite imagery (SatMAE) by introducing ground sample distance (GSD) positional encoding and multi-scale Laplacian pyramid reconstruction.",
+      "evidenceSource": "https://arxiv.org/abs/2212.14532"
+    },
+    {
+      "source": "RingMo",
+      "target": "SatMAE",
+      "relationType": "SAME_FAMILY",
+      "evidence": "Both pioneer Masked Image Modeling (MIM) foundation models tailored to large-scale remote sensing imagery with specialized patch-masking strategies.",
+      "evidenceSource": "https://api.crossref.org/works/10.1109/tgrs.2022.3194732"
+    },
+    {
+      "source": "SpectralGPT",
+      "target": "SatMAE",
+      "relationType": "EXTENDS",
+      "evidence": "Extends temporal/multispectral masked autoencoder pretraining (SatMAE) to 3D spectral-spatial progressive generative pretraining for hyperspectral and multispectral foundation modeling.",
+      "evidenceSource": "https://arxiv.org/abs/2311.07113"
+    },
+    {
+      "source": "RSPrompter",
+      "target": "SAM",
+      "relationType": "EXTENDS",
+      "evidence": "Adapts the Segment Anything Model (SAM) to remote sensing instance segmentation by learning automated semantic prompt generators rather than manual point/box prompts.",
+      "evidenceSource": "https://arxiv.org/abs/2306.16269"
+    },
+    {
+      "source": "CrossEarth",
+      "target": "RingMo",
+      "relationType": "COMPARES_WITH",
+      "evidence": "Evaluates domain generalization of CrossEarth against remote sensing foundation models including RingMo and Scale-MAE across cross-region, cross-sensor, and cross-dataset protocols.",
+      "evidenceSource": "https://arxiv.org/abs/2410.22629"
+    },
+    {
+      "source": "CrossEarth",
+      "target": "Scale-MAE",
+      "relationType": "COMPARES_WITH",
+      "evidence": "Benchmarks CrossEarth against Scale-MAE and general vision backbones on 28 remote sensing domain generalization settings.",
+      "evidenceSource": "https://arxiv.org/abs/2410.22629"
+    },
+    {
+      "source": "OpenEarthMap-SAR",
+      "target": "OpenEarthMap",
+      "relationType": "EXTENDS",
+      "evidence": "Extends the global OpenEarthMap optical land-cover benchmark into the Synthetic Aperture Radar (SAR) modality with aligned 8-class annotations for cross-sensor mapping.",
+      "evidenceSource": "https://arxiv.org/abs/2501.10891"
+    },
+    {
+      "source": "OpenEarthMap",
+      "target": "LoveDA",
+      "relationType": "COMPARES_WITH",
+      "evidence": "Section 5 evaluates transfer across OpenEarthMap, LoveDA and DeepGlobe using the same U-Net backbone.",
+      "evidenceSource": "https://arxiv.org/abs/2210.10732"
+    },
+    {
+      "source": "OpenEarthMap",
+      "target": "DeepGlobe",
+      "relationType": "COMPARES_WITH",
+      "evidence": "Section 5 and Figure 9 compare cross-dataset land-cover transfer, including the DeepGlobe land-cover track.",
+      "evidenceSource": "https://arxiv.org/abs/2210.10732"
+    },
+    {
+      "source": "OpenEarthMap",
+      "target": "SegFormer",
+      "relationType": "CITES",
+      "evidence": "Section 4.2, Table 5 includes SegFormer in the limited-training-data comparison.",
+      "evidenceSource": "https://arxiv.org/abs/2210.10732"
+    },
+    {
+      "source": "OpenEarthMap",
+      "target": "UNetFormer",
+      "relationType": "CITES",
+      "evidence": "Section 3.2, Table 3 lists a fine-tuned UNetFormer model in the baseline experiment.",
+      "evidenceSource": "https://arxiv.org/abs/2210.10732"
+    },
+    {
+      "source": "SegEarth-OV",
+      "target": "OpenEarthMap",
+      "relationType": "COMPARES_WITH",
+      "evidence": "Evaluates training-free open-vocabulary semantic segmentation across remote sensing benchmarks including OpenEarthMap and LoveDA.",
+      "evidenceSource": "https://arxiv.org/abs/2410.01768"
+    },
+    {
+      "source": "FreeMix",
+      "target": "SegEarth-OV",
+      "relationType": "SAME_FAMILY",
+      "evidence": "Both advance open-vocabulary semantic segmentation in remote sensing imagery, with FreeMix targeting open-vocabulary domain generalization.",
+      "evidenceSource": "https://api.crossref.org/works/10.3390/rs17081357"
+    },
+    {
+      "source": "RMSIN",
+      "target": "SegEarth-OV",
+      "relationType": "RELATED_TO",
+      "evidence": "Both align natural language expressions with dense remote sensing visual features—RMSIN for referring object masks and SegEarth-OV for open-vocabulary land cover.",
+      "evidenceSource": "https://arxiv.org/abs/2312.12470"
+    },
+    {
+      "source": "MCANet",
+      "target": "Beyond RGB",
+      "relationType": "INSPIRED_BY",
+      "evidence": "Follows the multimodal remote sensing semantic segmentation line initiated by Beyond RGB, extending multi-source fusion specifically to joint Optical and SAR land-use segmentation.",
+      "evidenceSource": "https://api.crossref.org/works/10.1016/j.jag.2021.102638"
+    },
+    {
+      "source": "MDL-RS",
+      "target": "Beyond RGB",
+      "relationType": "SAME_FAMILY",
+      "evidence": "Both formulate general multimodal deep learning fusion frameworks (early/middle/late and cross-modal fusion) for multi-sensor remote sensing imagery.",
+      "evidenceSource": "https://api.crossref.org/works/10.1109/tgrs.2020.3016820"
+    },
+    {
+      "source": "Bi-SRNet",
+      "target": "FC-Siam",
+      "relationType": "EXTENDS",
+      "evidence": "Extends Siamese binary change detection into dual-branch semantic change detection with cross-temporal semantic reasoning blocks.",
+      "evidenceSource": "https://api.crossref.org/works/10.1109/tgrs.2022.3154390"
+    }
+  ]
+}

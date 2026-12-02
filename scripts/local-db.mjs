@@ -1,0 +1,18 @@
+import 'dotenv/config';
+import EmbeddedPostgres from 'embedded-postgres';
+import {resolve,join} from 'node:path';
+import {existsSync} from 'node:fs';
+const url=new URL(process.env.DATABASE_URL);
+if(!['localhost','127.0.0.1'].includes(url.hostname))throw new Error('Local database helper requires a loopback DATABASE_URL');
+const databaseDir=resolve('.local/postgres');
+const pg=new EmbeddedPostgres({databaseDir,user:decodeURIComponent(url.username),password:decodeURIComponent(url.password),port:Number(url.port)||5432,persistent:true,authMethod:'scram-sha-256',initdbFlags:['--encoding=UTF8','--locale=C'],postgresFlags:['-c','listen_addresses=127.0.0.1']});
+if(!existsSync(join(databaseDir,'PG_VERSION')))await pg.initialise();
+await pg.start();
+const client=pg.getPgClient('postgres');
+await client.connect();
+const dbname=url.pathname.slice(1);
+if(!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(dbname))throw new Error('Invalid local database name');
+if(!(await client.query('SELECT 1 FROM pg_database WHERE datname=$1',[dbname])).rowCount)await client.query('CREATE DATABASE "'+dbname+'"');
+await client.end();
+console.log('Atlas PostgreSQL ready on loopback port '+url.port);
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,async()=>{await pg.stop();process.exit(0)});

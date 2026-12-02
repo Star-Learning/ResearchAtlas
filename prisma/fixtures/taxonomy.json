@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Semantic Segmentation",
+    "color": "#38BDF8",
+    "description": "Pixel-level dense labeling of aerial and satellite imagery across architectural paradigms—from FCNs, encoder–decoders, and multi-scale atrous networks to hierarchical Vision Transformers and remote sensing foundation models.",
+    "children": [
+      "CNN-based Segmentation",
+      "Transformer-based Segmentation",
+      "Foundation Model-based Segmentation",
+      "Lightweight Segmentation",
+      "Multi-scale Segmentation",
+      "Boundary-aware Segmentation"
+    ]
+  },
+  {
+    "name": "Domain Adaptation & Generalization",
+    "color": "#A78BFA",
+    "description": "Mitigating spectral, spatial resolution, sensor, and geographic distribution shifts across cities, seasons, and satellites through unsupervised adaptation, single-source domain generalization, and cross-dataset transfer.",
+    "children": [
+      "Unsupervised Domain Adaptation",
+      "Semi-supervised Domain Adaptation",
+      "Domain Generalization",
+      "Cross-sensor Generalization",
+      "Cross-region Generalization",
+      "Cross-dataset Generalization",
+      "Test-time Adaptation"
+    ]
+  },
+  {
+    "name": "Multimodal Remote Sensing Segmentation",
+    "color": "#2DD4BF",
+    "description": "Joint representation learning and cross-modal fusion across complementary Earth observation sensors including Optical RGB, Synthetic Aperture Radar (SAR), LiDAR/DSM, multispectral, hyperspectral, and multi-temporal imagery.",
+    "children": [
+      "RGB + Multispectral",
+      "RGB + SAR",
+      "Optical + LiDAR",
+      "Hyperspectral Segmentation",
+      "Multi-temporal Segmentation",
+      "Multi-source Fusion"
+    ]
+  },
+  {
+    "name": "Open-Vocabulary & Open-Set Segmentation",
+    "color": "#F472B6",
+    "description": "Segmenting novel geospatial categories and referring expressions beyond fixed closed-set taxonomies by aligning remote sensing visual representations with vision–language foundation models.",
+    "children": [
+      "Open-Vocabulary Segmentation",
+      "Open-Set Segmentation",
+      "Text-guided Segmentation",
+      "Vision-Language Segmentation",
+      "Zero-shot Segmentation",
+      "Referring Segmentation"
+    ]
+  },
+  {
+    "name": "Change Detection & Temporal Segmentation",
+    "color": "#FBBF24",
+    "description": "Identifying land-cover transitions, urban expansion, and semantic structural changes across bi-temporal and multi-temporal Earth observation pairs using Siamese networks and spatio-temporal transformers.",
+    "children": [
+      "Bitemporal Change Detection",
+      "Multitemporal Change Detection",
+      "Semantic Change Detection",
+      "Change-aware Segmentation"
+    ]
+  },
+  {
+    "name": "Benchmark & Dataset",
+    "color": "#60A5FA",
+    "description": "Standardized Earth and planetary observation datasets, class taxonomies, and reproducible evaluation protocols spanning global land-cover mapping, building/road extraction, cross-domain transfer, and Mars rover terrain.",
+    "children": [
+      "Building Segmentation",
+      "Road Segmentation",
+      "Land Cover Segmentation",
+      "Agricultural Segmentation",
+      "Water Segmentation",
+      "Planetary Surface Segmentation",
+      "Mars Landslide Segmentation",
+      "Cross-domain Benchmarks"
+    ]
+  }
+]
