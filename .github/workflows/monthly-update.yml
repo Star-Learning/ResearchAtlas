@@ -60,6 +60,7 @@ jobs:
 
       - name: Verify TypeScript & Cloudflare build
         run: |
+          npx cf workers types
           npm run typecheck
           npm run build:vinext
 

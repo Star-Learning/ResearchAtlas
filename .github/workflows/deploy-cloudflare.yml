@@ -1,9 +1,9 @@
-name: Deploy to Cloudflare Workers
+name: Manual Deploy to Cloudflare Workers
 
+# Production auto-deploy on pushes to `main` is handled natively by
+# Cloudflare Workers Builds (connected directly to Star-Learning/ResearchAtlas).
+# Keep this workflow as an optional manual fallback (`workflow_dispatch`) or for forks.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 concurrency:
