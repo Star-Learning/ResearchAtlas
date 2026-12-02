@@ -1,5 +1,7 @@
 # Research Atlas
 
+Live deployment: https://research-atlas.star-xussi.workers.dev
+
 Open-source, zero-login scientific literature knowledge atlas for researchers — unifying an interactive **Research Landscape Knowledge Graph**, **Multi-Lane Technical Evolution Timeline**, **Institutional Output & Quality Analytics**, and browsable **Papers**, **Datasets**, and **Benchmarks** catalogs.
 
 - **Active domain**: Remote Sensing Image Segmentation (`773` verified CCF-A & CAS Q1 papers · `6,951` citation & technical evolution links · `586` verified institutions · `16` datasets · `10` benchmarks)
@@ -39,15 +41,14 @@ npm run deploy:vinext
 
 ### Automated GitHub + Cloudflare CI/CD
 
-Push this repository to GitHub and configure two repository secrets (`Settings → Secrets and variables → Actions`):
+Production deployment is connected directly via **Cloudflare Workers Builds** (`Star-Learning/ResearchAtlas` `main` branch → Worker `research-atlas`):
 
-- `CLOUDFLARE_API_TOKEN` (Cloudflare Workers & D1 deploy permissions)
-- `CLOUDFLARE_ACCOUNT_ID` (your Cloudflare account ID from the dashboard)
-- *(Optional)* `OPENALEX_API_KEY` for higher monthly harvest rate limits
+- Every push to `main` (and every merged monthly update PR) automatically builds (`npm run build:vinext`) and deploys (`npx vinext-cloudflare deploy --skip-build`) on Cloudflare Workers without requiring GitHub deploy secrets.
+- Historical visitor & like counts live in Cloudflare D1 (`research-atlas-engagement`) and remain untouched across deployments.
 
-Included workflows:
-- [`.github/workflows/deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml) — builds and deploys to Cloudflare Workers on every push to `main`.
-- [`.github/workflows/monthly-update.yml`](.github/workflows/monthly-update.yml) — runs on the 1st of every month to harvest new CCF-A & CAS Q1 papers and affiliations, update the monthly date stamp, verify typecheck/build, and open a PR.
+Included GitHub Actions workflows:
+- [`.github/workflows/monthly-update.yml`](.github/workflows/monthly-update.yml) — runs on the 1st of every month to harvest new CCF-A & CAS Q1 papers and affiliations, update the monthly date stamp, verify typecheck/build, and open a PR (optionally configure `OPENALEX_API_KEY` secret for higher rate limits).
+- [`.github/workflows/deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml) — manual `workflow_dispatch` fallback (or for forks that configure `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`).
 
 ## Verification
 

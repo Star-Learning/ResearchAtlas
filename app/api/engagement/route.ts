@@ -29,8 +29,9 @@ function resolveVisitor(req: Request): { token: string; hash: string; needsCooki
   if (existing && /^[a-f0-9-]{16,64}$/i.test(existing)) {
     return { token: existing, hash: hashVisitorIdentity(existing), needsCookie: false };
   }
+  const cfIp = (req.headers.get('cf-connecting-ip') || '').trim();
   const forwarded = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim();
-  const ip = forwarded || req.headers.get('x-real-ip') || 'local';
+  const ip = cfIp || forwarded || req.headers.get('x-real-ip') || 'local';
   const ua = req.headers.get('user-agent') || 'unknown';
   const lang = req.headers.get('accept-language') || '';
   const token = deriveInitialVisitorToken(ip, ua, lang);
