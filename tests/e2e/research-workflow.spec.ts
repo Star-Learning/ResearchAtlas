@@ -13,27 +13,37 @@ test('Open-source Domain Selector, Knowledge Graph, Zero-Jitter Timeline, Instit
     await expect(page).toHaveURL(/\/$/);
 
     await expect(page.getByText(/2026-12-02/).first()).toBeVisible();
+    await expect(page.getByTestId('github-link')).toHaveAttribute(
+      'href',
+      'https://github.com/Star-Learning/ResearchAtlas',
+    );
     await page.getByTestId('domain-selector-btn').click();
     await expect(page.getByRole('listbox', { name: /Select research domain/i })).toBeVisible();
     await expect(page.getByText('Time Series Forecasting')).toBeVisible();
     await page.keyboard.press('Escape');
   });
 
-  await test.step('Unique visitor & like counts persist across reloads without duplication', async () => {
+  await test.step('Unique visitor, total visits (人次), & like counts persist across reloads', async () => {
     const visitorBadge = page.getByTestId('visitor-count');
+    const visitBadge = page.getByTestId('visit-count');
     const likeBtn = page.getByTestId('like-button');
     const likeCount = page.getByTestId('like-count');
     await expect(visitorBadge).toBeVisible();
+    await expect(visitBadge).toBeVisible();
     await expect(likeBtn).toBeVisible();
 
     const visitorsBefore = Number((await visitorBadge.locator('b').textContent())?.replace(/,/g, ''));
+    const visitsBefore = Number((await visitBadge.locator('b').textContent())?.replace(/,/g, ''));
     expect(visitorsBefore).toBeGreaterThanOrEqual(1);
+    expect(visitsBefore).toBeGreaterThanOrEqual(visitorsBefore);
 
-    // Reloading same browser must NOT increment unique visitors
+    // Reloading same browser must NOT increment unique visitors, but MUST increment total visits
     await page.reload({ waitUntil: 'networkidle' });
     await expect(visitorBadge).toBeVisible();
     const visitorsAfter = Number((await visitorBadge.locator('b').textContent())?.replace(/,/g, ''));
+    const visitsAfter = Number((await visitBadge.locator('b').textContent())?.replace(/,/g, ''));
     expect(visitorsAfter).toBe(visitorsBefore);
+    expect(visitsAfter).toBe(visitsBefore + 1);
 
     // Toggle like on, verify persistence after reload, then toggle off cleanly
     const wasLiked = (await likeBtn.getAttribute('aria-pressed')) === 'true';

@@ -6,6 +6,7 @@ export type EngagementStorageKind = 'd1' | 'redis' | 'file';
 
 export interface EngagementSnapshot {
   visitors: number;
+  visits: number;
   likes: number;
   liked: boolean;
   storage: EngagementStorageKind;
@@ -26,10 +27,12 @@ interface FileStoreShape {
   version: 1;
   updatedAt: string;
   visitors: string[];
+  visits: number;
   likes: string[];
 }
 
 const REDIS_VISITORS_KEY = 'research_atlas:visitors:v1';
+const REDIS_VISITS_KEY = 'research_atlas:visits:v1';
 const REDIS_LIKES_KEY = 'research_atlas:likes:v1';
 
 let d1Initialized = false;
@@ -99,6 +102,12 @@ async function getD1(): Promise<D1DatabaseLike | null> {
         `INSERT OR IGNORE INTO atlas_engagement_counters (kind, total) VALUES ('like', 0)`,
       )
       .run();
+    await binding
+      .prepare(
+        `INSERT OR IGNORE INTO atlas_engagement_counters (kind, total)
+         SELECT 'pageview', COALESCE((SELECT total FROM atlas_engagement_counters WHERE kind = 'visit'), 0)`,
+      )
+      .run();
     d1Initialized = true;
   }
 
@@ -124,13 +133,16 @@ async function d1Get(
   ]);
 
   let visitors = 0;
+  let visits = 0;
   let likes = 0;
   for (const row of counterRes.results || []) {
     if (row.kind === 'visit') visitors = Number(row.total) || 0;
+    if (row.kind === 'pageview') visits = Number(row.total) || 0;
     if (row.kind === 'like') likes = Number(row.total) || 0;
   }
   return {
     visitors,
+    visits: Math.max(visits, visitors),
     likes,
     liked: Boolean(likedRow),
     storage: 'd1',
@@ -141,6 +153,15 @@ async function d1Visit(
   db: D1DatabaseLike,
   visitorHash: string,
 ): Promise<EngagementSnapshot> {
+  // Always record total visit (person-time / 人次)
+  await db
+    .prepare(
+      `INSERT INTO atlas_engagement_counters (kind, total) VALUES ('pageview', 1)
+       ON CONFLICT(kind) DO UPDATE SET total = total + 1`,
+    )
+    .run();
+
+  // Deduplicated unique visitor count (人数)
   const ins = await db
     .prepare(
       `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('visit', ?)`,
@@ -172,6 +193,12 @@ async function d1ToggleLike(
     await db
       .prepare(
         `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'visit'`,
+      )
+      .run();
+    await db
+      .prepare(
+        `INSERT INTO atlas_engagement_counters (kind, total) VALUES ('pageview', 1)
+         ON CONFLICT(kind) DO UPDATE SET total = total + 1`,
       )
       .run();
   }
@@ -241,13 +268,16 @@ async function redisGet(
   creds: { url: string; token: string },
   visitorHash: string,
 ): Promise<EngagementSnapshot> {
-  const [visitors, likes, isMember] = await Promise.all([
+  const [visitors, visits, likes, isMember] = await Promise.all([
     redisCommand<number>(creds, 'SCARD', REDIS_VISITORS_KEY),
+    redisCommand<string | number | null>(creds, 'GET', REDIS_VISITS_KEY),
     redisCommand<number>(creds, 'SCARD', REDIS_LIKES_KEY),
     redisCommand<number>(creds, 'SISMEMBER', REDIS_LIKES_KEY, visitorHash),
   ]);
+  const vCount = Number(visitors) || 0;
   return {
-    visitors: Number(visitors) || 0,
+    visitors: vCount,
+    visits: Math.max(Number(visits) || 0, vCount),
     likes: Number(likes) || 0,
     liked: Boolean(isMember),
     storage: 'redis',
@@ -258,7 +288,10 @@ async function redisVisit(
   creds: { url: string; token: string },
   visitorHash: string,
 ): Promise<EngagementSnapshot> {
-  await redisCommand(creds, 'SADD', REDIS_VISITORS_KEY, visitorHash);
+  await Promise.all([
+    redisCommand(creds, 'SADD', REDIS_VISITORS_KEY, visitorHash),
+    redisCommand(creds, 'INCR', REDIS_VISITS_KEY),
+  ]);
   return redisGet(creds, visitorHash);
 }
 
@@ -266,7 +299,10 @@ async function redisToggleLike(
   creds: { url: string; token: string },
   visitorHash: string,
 ): Promise<EngagementSnapshot> {
-  await redisCommand(creds, 'SADD', REDIS_VISITORS_KEY, visitorHash);
+  const added = await redisCommand<number>(creds, 'SADD', REDIS_VISITORS_KEY, visitorHash);
+  if (Number(added) > 0) {
+    await redisCommand(creds, 'INCR', REDIS_VISITS_KEY);
+  }
   const already = await redisCommand<number>(
     creds,
     'SISMEMBER',
@@ -300,15 +336,21 @@ async function readFileStore(filePath: string): Promise<FileStoreShape> {
   try {
     const raw = await fs.readFile(filePath, 'utf8');
     const parsed = JSON.parse(raw) as Partial<FileStoreShape>;
+    const visitors = Array.isArray(parsed.visitors)
+      ? parsed.visitors.filter((x): x is string => typeof x === 'string')
+      : [];
+    const visits =
+      typeof parsed.visits === 'number' && Number.isFinite(parsed.visits)
+        ? Math.max(parsed.visits, visitors.length)
+        : visitors.length;
     return {
       version: 1,
       updatedAt:
         typeof parsed.updatedAt === 'string'
           ? parsed.updatedAt
           : new Date().toISOString(),
-      visitors: Array.isArray(parsed.visitors)
-        ? parsed.visitors.filter((x): x is string => typeof x === 'string')
-        : [],
+      visitors,
+      visits,
       likes: Array.isArray(parsed.likes)
         ? parsed.likes.filter((x): x is string => typeof x === 'string')
         : [],
@@ -318,6 +360,7 @@ async function readFileStore(filePath: string): Promise<FileStoreShape> {
       version: 1,
       updatedAt: new Date().toISOString(),
       visitors: [],
+      visits: 0,
       likes: [],
     };
   }
@@ -343,16 +386,19 @@ export async function fileEngagementOp(
     const store = await readFileStore(filePath);
     const visitorSet = new Set(store.visitors);
     const likeSet = new Set(store.likes);
+    let visits = store.visits;
     let dirty = false;
 
     if (op === 'visit') {
+      visits += 1;
+      dirty = true;
       if (!visitorSet.has(visitorHash)) {
         visitorSet.add(visitorHash);
-        dirty = true;
       }
     } else if (op === 'toggle-like') {
       if (!visitorSet.has(visitorHash)) {
         visitorSet.add(visitorHash);
+        visits = Math.max(visits + 1, visitorSet.size);
         dirty = true;
       }
       if (likeSet.has(visitorHash)) {
@@ -368,12 +414,14 @@ export async function fileEngagementOp(
         version: 1,
         updatedAt: new Date().toISOString(),
         visitors: [...visitorSet],
+        visits: Math.max(visits, visitorSet.size),
         likes: [...likeSet],
       });
     }
 
     return {
       visitors: visitorSet.size,
+      visits: Math.max(visits, visitorSet.size),
       likes: likeSet.size,
       liked: likeSet.has(visitorHash),
       storage: 'file',

@@ -3,9 +3,10 @@ import type { OpenAtlasData } from '@/lib/open-atlas';
 
 export interface EngagementState {
   visitors: number;
+  visits: number;
   likes: number;
   liked: boolean;
-  storage?: 'redis' | 'postgres' | 'file';
+  storage?: 'd1' | 'redis' | 'postgres' | 'file';
 }
 
 export interface OpenAtlasContextValue {

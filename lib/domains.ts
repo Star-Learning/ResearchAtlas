@@ -14,6 +14,9 @@ export interface AtlasDomainEntry {
   lastUpdated?: string;
 }
 
+export const ATLAS_REPO_URL = 'https://github.com/Star-Learning/ResearchAtlas';
+export const ATLAS_REPO_SLUG = 'Star-Learning/ResearchAtlas';
+
 export const ATLAS_UPDATE_META = {
   lastUpdated: '2026-12-02',
   edition: '2026.12',

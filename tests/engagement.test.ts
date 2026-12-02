@@ -16,7 +16,7 @@ test('engagement file store deduplicates repeated and concurrent visits and pers
     const h1 = hashVisitorIdentity('visitor-alpha');
     const h2 = hashVisitorIdentity('visitor-beta');
 
-    // Concurrent duplicate visits from same visitor must only count once
+    // Concurrent duplicate visits from same visitor count once for unique visitors, 3 times for total visits (人次)
     await Promise.all([
       fileEngagementOp('visit', h1, filePath),
       fileEngagementOp('visit', h1, filePath),
@@ -24,16 +24,19 @@ test('engagement file store deduplicates repeated and concurrent visits and pers
     ]);
     let snap = await fileEngagementOp('get', h1, filePath);
     assert.equal(snap.visitors, 1);
+    assert.equal(snap.visits, 3);
     assert.equal(snap.likes, 0);
     assert.equal(snap.liked, false);
 
-    // Second unique visitor increments to 2
+    // Second unique visitor increments unique visitors to 2 and total visits to 4
     snap = await fileEngagementOp('visit', h2, filePath);
     assert.equal(snap.visitors, 2);
+    assert.equal(snap.visits, 4);
 
-    // Toggle like on -> 1, toggle again -> 0, toggle on -> 1
+    // Toggle like on -> 1, toggle again -> 0, toggle on -> 1 (does not inflate visits)
     snap = await fileEngagementOp('toggle-like', h1, filePath);
     assert.equal(snap.likes, 1);
+    assert.equal(snap.visits, 4);
     assert.equal(snap.liked, true);
 
     snap = await fileEngagementOp('toggle-like', h1, filePath);
@@ -47,6 +50,7 @@ test('engagement file store deduplicates repeated and concurrent visits and pers
     // Verify exact persistence on disk independent of process state
     const raw = JSON.parse(await fs.readFile(filePath, 'utf8'));
     assert.equal(raw.visitors.length, 2);
+    assert.equal(raw.visits, 4);
     assert.equal(raw.likes.length, 1);
   } finally {
     await fs.rm(dir, { recursive: true, force: true });

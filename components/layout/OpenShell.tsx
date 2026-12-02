@@ -15,9 +15,10 @@ import {
   Heart,
   Layers3,
   Search,
+  Users,
 } from 'lucide-react';
 import type { OpenAtlasData } from '@/lib/open-atlas';
-import { ATLAS_UPDATE_META } from '@/lib/domains';
+import { ATLAS_REPO_SLUG, ATLAS_REPO_URL, ATLAS_UPDATE_META } from '@/lib/domains';
 import { endpoint } from '@/lib/ui';
 import { Brand } from '@/components/shared/Brand';
 import { LanguageSwitch, useLocale } from '@/components/shared/Language';
@@ -75,6 +76,20 @@ function recordVisitOnce(): Promise<EngagementState> {
       });
   }
   return inflightVisit;
+}
+
+function GitHubMark({ size = 15 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.25-1.21-1.59-1.21-1.59-.99-.68.07-.66.07-.66 1.09.08 1.67 1.12 1.67 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.38 0-1.19.42-2.16 1.12-2.92-.11-.28-.49-1.38.11-2.88 0 0 .92-.29 3 1.12a10.4 10.4 0 0 1 5.46 0c2.08-1.41 3-1.12 3-1.12.6 1.5.22 2.6.11 2.88.7.76 1.12 1.73 1.12 2.92 0 4.18-2.55 5.1-4.98 5.37.39.34.74 1.01.74 2.04v3.02c0 .29.19.63.74.53A11 11 0 0 0 12 1.27z" />
+    </svg>
+  );
 }
 
 const navItems = [
@@ -283,6 +298,18 @@ export function OpenShell({ section }: { section: OpenSection }) {
               <Download size={14} />
               <span>BibTeX</span>
             </a>
+            <a
+              className="btn open-github-btn"
+              href={ATLAS_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="github-link"
+              aria-label={t('View source on GitHub')}
+              title={`${t('View source on GitHub')} · ${ATLAS_REPO_SLUG}`}
+            >
+              <GitHubMark size={15} />
+              <span>GitHub</span>
+            </a>
             <LanguageSwitch />
           </div>
         </div>
@@ -332,6 +359,16 @@ export function OpenShell({ section }: { section: OpenSection }) {
             <CalendarClock size={12} />
             {t('Last updated {date} · Updated monthly', { date: lastUpdated })}
           </em>
+          <a
+            className="open-footer-github"
+            href={ATLAS_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('View source on GitHub')}
+          >
+            <GitHubMark size={13} />
+            <span>{ATLAS_REPO_SLUG}</span>
+          </a>
         </span>
         <div className="open-footer-right">
           {engagement && (
@@ -340,9 +377,17 @@ export function OpenShell({ section }: { section: OpenSection }) {
                 className="engage-stat"
                 title={t('Unique visitors (permanently recorded without duplicates)')}
               >
-                <Eye size={15} />
+                <Users size={15} />
                 <span>{t('Visitors')}</span>
                 <b>{formatNumber(engagement.visitors)}</b>
+              </span>
+              <span
+                className="engage-stat engage-stat-visits"
+                title={t('Total visits (permanently recorded)')}
+              >
+                <Eye size={15} />
+                <span>{t('Visits')}</span>
+                <b>{formatNumber(engagement.visits ?? engagement.visitors)}</b>
               </span>
               <button
                 type="button"

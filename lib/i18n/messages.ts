@@ -851,11 +851,14 @@ const messages: Record<string, string> = {
   "Filter papers from this institution": "点击筛选该机构发表的论文",
   "Community stats": "访客与点赞统计",
   "Visitors": "访客",
+  "Visits": "人次",
   "Like": "点赞",
   "Liked": "已赞",
-  "Unique visitors (permanently recorded without duplicates)": "独立访客数（永久去重记录，不因版本更新重置）",
+  "Unique visitors (permanently recorded without duplicates)": "独立访客人数（永久去重记录，不因版本更新重置）",
+  "Total visits (permanently recorded)": "累计访问人次（永久记录，不因版本更新重置）",
   "Click to remove your like (1 per unique visitor)": "已点赞（每位访客限赞一次，点击可取消）",
   "Like this research atlas (permanently recorded, 1 per visitor)": "点赞支持该科研图谱（永久去重记录，每位访客限赞一次）",
+  "View source on GitHub": "在 GitHub 查看开源仓库",
 };
 
 const terms: Record<string, string> = {

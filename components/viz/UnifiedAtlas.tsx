@@ -31,6 +31,7 @@ import {
   Search,
   SkipForward,
   Sparkles,
+  Users,
   X,
 } from 'lucide-react';
 import type { EnrichedPaper } from '@/lib/open-atlas';
@@ -737,9 +738,18 @@ export default function UnifiedAtlas() {
                   data-testid="visitor-count"
                   title={t('Unique visitors (permanently recorded without duplicates)')}
                 >
-                  <Eye size={18} />
+                  <Users size={18} />
                   <span>{t('Visitors')}</span>
                   <b>{formatNumber(engagement.visitors)}</b>
+                </span>
+                <span
+                  className="engage-stat engage-stat-visits"
+                  data-testid="visit-count"
+                  title={t('Total visits (permanently recorded)')}
+                >
+                  <Eye size={18} />
+                  <span>{t('Visits')}</span>
+                  <b>{formatNumber(engagement.visits ?? engagement.visitors)}</b>
                 </span>
                 <motion.button
                   type="button"
