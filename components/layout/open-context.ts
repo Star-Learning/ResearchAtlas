@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { OpenAtlasData } from '@/lib/open-atlas';
+import type { AtlasDomainSlug } from '@/lib/domains';
 
 export interface EngagementState {
   visitors: number;
@@ -11,6 +12,9 @@ export interface EngagementState {
 
 export interface OpenAtlasContextValue {
   data: OpenAtlasData;
+  domainSlug: AtlasDomainSlug;
+  setDomainSlug: (slug: AtlasDomainSlug) => void;
+  switchingDomain: boolean;
   openPaper: (id: string) => void;
   engagement: EngagementState | null;
   toggleLike: () => Promise<void>;

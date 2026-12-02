@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Activity,
   CalendarClock,
   Check,
   ChevronDown,
@@ -11,11 +12,21 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
-import { ATLAS_DOMAINS, ATLAS_UPDATE_META, type AtlasDomainEntry } from '@/lib/domains';
+import {
+  ATLAS_DOMAINS,
+  ATLAS_UPDATE_META,
+  type AtlasDomainEntry,
+  type AtlasDomainSlug,
+} from '@/lib/domains';
+import type { DomainCorpusSummary } from '@/lib/open-atlas';
 import { useLocale } from '@/components/shared/Language';
 import { EASE_OUT_EXPO } from '@/components/shared/Motion';
 
 interface DomainSelectorProps {
+  activeSlug: AtlasDomainSlug;
+  onSelectDomain: (slug: AtlasDomainSlug) => void;
+  domainSummaries?: Record<string, DomainCorpusSummary>;
+  switching?: boolean;
   paperCount: number;
   datasetCount: number;
   benchmarkCount: number;
@@ -24,21 +35,25 @@ interface DomainSelectorProps {
 }
 
 export function DomainSelector({
+  activeSlug,
+  onSelectDomain,
+  domainSummaries,
+  switching,
   paperCount,
   datasetCount,
   benchmarkCount,
   institutionCount,
-  lastUpdated,
 }: DomainSelectorProps) {
   const { locale, t, number: formatNumber } = useLocale();
   const isZh = locale === 'zh-CN';
   const [open, setOpen] = useState(false);
-  const [selectedSlug, setSelectedSlug] = useState(ATLAS_DOMAINS[0].slug);
   const [plannedNotice, setPlannedNotice] = useState<AtlasDomainEntry | null>(null);
   const hostRef = useRef<HTMLDivElement>(null);
 
   const activeDomain =
-    ATLAS_DOMAINS.find((d) => d.slug === selectedSlug) || ATLAS_DOMAINS[0];
+    ATLAS_DOMAINS.find((d) => d.slug === activeSlug) || ATLAS_DOMAINS[0];
+  const activeCount = ATLAS_DOMAINS.filter((d) => d.status === 'active').length;
+  const plannedCount = ATLAS_DOMAINS.filter((d) => d.status === 'planned').length;
 
   useEffect(() => {
     if (!open) return;
@@ -66,7 +81,7 @@ export function DomainSelector({
           {t('RESEARCH DOMAIN SELECTOR · OPEN SCIENTIFIC ATLAS')}
         </span>
         <span className="hero-update-badge">
-          <Sparkles size={11} color="#38bdf8" />
+          <Sparkles size={11} color={activeDomain.accent} />
           <strong>2015–2026</strong>
           <span>· {t('CCF-A & CAS Q1 · Verified OpenAlex / Crossref')}</span>
         </span>
@@ -91,18 +106,26 @@ export function DomainSelector({
             boxShadow: `0 0 22px ${activeDomain.accent}55`,
           }}
         >
-          <Compass size={20} color="#f8fafc" />
+          {activeDomain.slug === 'time-series-forecasting' ? (
+            <Activity size={20} color="#f8fafc" />
+          ) : (
+            <Compass size={20} color="#f8fafc" />
+          )}
         </span>
 
         <span className="domain-trigger-copy">
           <span className="domain-trigger-kicker">
             <span>{isZh ? activeDomain.categoryZh : activeDomain.category}</span>
-            <em className="domain-live-tag">{t('Active corpus')}</em>
+            <em className="domain-live-tag">
+              {switching ? t('Switching…') : t('Active corpus')}
+            </em>
             <em className="domain-slot-tag">
-              {t('{active} live · {planned} planned domains', {
-                active: ATLAS_DOMAINS.filter((d) => d.status === 'active').length,
-                planned: ATLAS_DOMAINS.filter((d) => d.status === 'planned').length,
-              })}
+              {plannedCount > 0
+                ? t('{active} live · {planned} planned domains', {
+                    active: activeCount,
+                    planned: plannedCount,
+                  })
+                : t('{active} live domains', { active: activeCount })}
             </em>
           </span>
           <strong className="domain-trigger-title">
@@ -151,13 +174,20 @@ export function DomainSelector({
             <div className="domain-grid">
               {ATLAS_DOMAINS.map((item) => {
                 const isActive = item.status === 'active';
-                const isSelected = item.slug === selectedSlug;
+                const isSelected = item.slug === activeSlug;
+                const summary = domainSummaries?.[item.slug];
+                const dPapers = summary?.paperCount ?? (isSelected ? paperCount : 0);
+                const dInsts = summary?.institutionCount ?? (isSelected ? institutionCount : 0);
+                const dDatasets = summary?.datasetCount ?? (isSelected ? datasetCount : 0);
+                const dBenchmarks = summary?.benchmarkCount ?? (isSelected ? benchmarkCount : 0);
+
                 return (
                   <button
                     key={item.slug}
                     type="button"
                     role="option"
                     aria-selected={isSelected}
+                    data-testid={`domain-option-${item.slug}`}
                     className={
                       'domain-card-opt ' +
                       (isSelected ? 'is-selected ' : '') +
@@ -165,7 +195,7 @@ export function DomainSelector({
                     }
                     onClick={() => {
                       if (isActive) {
-                        setSelectedSlug(item.slug);
+                        onSelectDomain(item.slug);
                         setPlannedNotice(null);
                         setOpen(false);
                       } else {
@@ -200,10 +230,10 @@ export function DomainSelector({
 
                     {isActive ? (
                       <div className="domain-card-stats">
-                        <span>{formatNumber(paperCount)} {t('Papers')}</span>
-                        <span>{formatNumber(institutionCount)} {t('Institutions')}</span>
-                        <span>{formatNumber(datasetCount)} {t('Datasets')}</span>
-                        <span>{formatNumber(benchmarkCount)} {t('Benchmarks')}</span>
+                        <span>{formatNumber(dPapers)} {t('Papers')}</span>
+                        <span>{formatNumber(dInsts)} {t('Institutions')}</span>
+                        <span>{formatNumber(dDatasets)} {t('Datasets')}</span>
+                        <span>{formatNumber(dBenchmarks)} {t('Benchmarks')}</span>
                       </div>
                     ) : (
                       <div className="domain-card-stats muted">
@@ -232,6 +262,49 @@ export function DomainSelector({
           </motion.div>
         )}
       </AnimatePresence>
+    </div>
+  );
+}
+
+/** Compact inline domain toggle for secondary catalog views (/papers, /datasets, /benchmarks). */
+export function DomainInlineSwitch({
+  activeSlug,
+  onSelectDomain,
+  domainSummaries,
+}: {
+  activeSlug: AtlasDomainSlug;
+  onSelectDomain: (slug: AtlasDomainSlug) => void;
+  domainSummaries?: Record<string, DomainCorpusSummary>;
+}) {
+  const { locale, t, number: formatNumber } = useLocale();
+  const isZh = locale === 'zh-CN';
+  const activeDomains = ATLAS_DOMAINS.filter((d) => d.status === 'active');
+
+  return (
+    <div className="domain-inline-switch" role="group" aria-label={t('Select research domain')}>
+      {activeDomains.map((item) => {
+        const selected = item.slug === activeSlug;
+        const count = domainSummaries?.[item.slug]?.paperCount;
+        return (
+          <button
+            key={item.slug}
+            type="button"
+            className={'domain-inline-pill ' + (selected ? 'is-active' : '')}
+            aria-pressed={selected}
+            onClick={() => onSelectDomain(item.slug)}
+          >
+            <span
+              className="domain-inline-dot"
+              style={{
+                background: item.accent,
+                boxShadow: selected ? `0 0 8px ${item.accent}` : 'none',
+              }}
+            />
+            <span>{isZh ? item.nameZh : item.name}</span>
+            {typeof count === 'number' && <em>{formatNumber(count)}</em>}
+          </button>
+        );
+      })}
     </div>
   );
 }

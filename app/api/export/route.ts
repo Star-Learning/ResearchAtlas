@@ -6,8 +6,8 @@ import { fail, handle } from '@/lib/server/http';
 export const dynamic = 'force-dynamic';
 
 export const GET = handle(async (req) => {
-  const atlas = getOpenAtlas();
   const p = new URL(req.url).searchParams;
+  const atlas = getOpenAtlas(p.get('domain'));
   const format = (p.get('format') || 'bibtex').toLowerCase();
   if (!['bibtex', 'ris', 'csv', 'json'].includes(format)) {
     fail(400, 'Unsupported export format.');
@@ -50,7 +50,7 @@ export const GET = handle(async (req) => {
   return new Response(payload, {
     headers: {
       'Content-Type': mime,
-      'Content-Disposition': `attachment; filename="research-atlas.${ext}"`,
+      'Content-Disposition': `attachment; filename="research-atlas-${atlas.meta.domainSlug}.${ext}"`,
     },
   });
 });

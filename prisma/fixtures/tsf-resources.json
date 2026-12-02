@@ -1,0 +1,397 @@
+{
+  "datasets": [
+    {
+      "name": "ETT (ETTh1 / ETTh2 / ETTm1 / ETTm2)",
+      "category": "Long-Horizon Forecasting Benchmarks",
+      "description": "Electricity Transformer Temperature multivariate benchmark recording oil temperature and six power load features from two Chinese counties over two years at hourly and 15-minute intervals.",
+      "modality": "Multivariate Power Telemetry (7 channels)",
+      "resolution": "15 min / 1 hour",
+      "numberOfImages": 7,
+      "classes": ["HUFL", "HULL", "MUFL", "MULL", "LUFL", "LULL", "OT (Oil Temp)"],
+      "annotationType": "Continuous 2-year multivariate sensor measurements (17,420–69,680 steps)",
+      "geographicCoverage": "Two electricity regions in China (2016–2018)",
+      "officialSource": "https://github.com/zhouhaoyi/ETDataset",
+      "papers": [
+        ["Informer", "Introducing publication"],
+        ["Autoformer", "Core long-term multivariate evaluation"],
+        ["FEDformer", "Frequency-enhanced long-horizon evaluation"],
+        ["DLinear", "Linear baseline reassessment benchmark"],
+        ["PatchTST", "Patching and channel-independence benchmark"],
+        ["TimesNet", "2D temporal variation benchmark"],
+        ["iTransformer", "Inverted variate-token benchmark"],
+        ["TimeMixer", "Past-decomposable multi-scale mixing evaluation"]
+      ]
+    },
+    {
+      "name": "Weather (MPI-BGC)",
+      "category": "Multivariate Domain Corpora",
+      "description": "Meteorological multivariate time series recorded every 10 minutes throughout 2020 at the Max Planck Institute for Biogeochemistry weather station with 21 physical atmospheric indicators.",
+      "modality": "Meteorological Multivariate (21 channels)",
+      "resolution": "10 min",
+      "numberOfImages": 21,
+      "classes": ["air temperature", "pressure", "humidity", "wind velocity", "solar radiation", "CO2", "precipitation"],
+      "annotationType": "52,696 continuous 10-minute meteorological observations",
+      "geographicCoverage": "Jena, Germany (MPI-BGC Weather Station)",
+      "officialSource": "https://www.bgc-jena.mpg.de/wetter/",
+      "papers": [
+        ["Autoformer", "Long-term meteorological forecasting evaluation"],
+        ["FEDformer", "Long-horizon weather evaluation"],
+        ["PatchTST", "21-channel long-term forecasting evaluation"],
+        ["iTransformer", "High-dimensional variate correlation evaluation"],
+        ["TimeMixer", "Multi-scale meteorological forecasting evaluation"]
+      ]
+    },
+    {
+      "name": "ECL (Electricity)",
+      "category": "Multivariate Domain Corpora",
+      "description": "Hourly electricity consumption records of 321 Portuguese clients spanning 2012–2014, widely used to evaluate high-dimensional multivariate long-term forecasting models.",
+      "modality": "Multivariate Load Series (321 channels)",
+      "resolution": "1 hour",
+      "numberOfImages": 321,
+      "classes": ["client load (kWh)", "daily periodicity", "weekly seasonality"],
+      "annotationType": "26,304 hourly load steps across 321 consumers",
+      "geographicCoverage": "Portugal (UCI ElectricityLoadDiagrams)",
+      "officialSource": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+      "papers": [
+        ["Informer", "High-dimensional multivariate load evaluation"],
+        ["Autoformer", "Decomposed periodic load forecasting"],
+        ["DLinear", "Linear decomposition benchmark"],
+        ["PatchTST", "321-channel multivariate evaluation"],
+        ["iTransformer", "Variate-attention scaling evaluation"]
+      ]
+    },
+    {
+      "name": "Traffic (Caltrans PeMS)",
+      "category": "Long-Horizon Forecasting Benchmarks",
+      "description": "Hourly road occupancy rates collected by 862 California Department of Transportation sensors across San Francisco Bay Area freeways—the highest-dimensional standard LTSF benchmark.",
+      "modality": "High-Dimensional Traffic Sensors (862 channels)",
+      "resolution": "1 hour",
+      "numberOfImages": 862,
+      "classes": ["lane occupancy rate", "commute peaks", "highway network flow"],
+      "annotationType": "17,544 hourly occupancy readings across 862 loop detectors",
+      "geographicCoverage": "San Francisco Bay Area, California, USA",
+      "officialSource": "https://pems.dot.ca.gov/",
+      "papers": [
+        ["LSTNet", "Multivariate traffic occupancy benchmark"],
+        ["Autoformer", "862-variate long-term traffic benchmark"],
+        ["PatchTST", "Channel-independent high-dimensional evaluation"],
+        ["iTransformer", "Cross-variate attention evaluation on 862 channels"],
+        ["TimeMixer", "Multi-scale traffic forecasting evaluation"]
+      ]
+    },
+    {
+      "name": "Exchange-Rate",
+      "category": "Multivariate Domain Corpora",
+      "description": "Daily foreign exchange rates of eight major currencies (Australia, UK, Canada, Switzerland, China, Japan, New Zealand, Singapore) from 1990 to 2016 testing non-stationary financial dynamics.",
+      "modality": "Financial Time Series (8 currencies)",
+      "resolution": "1 day",
+      "numberOfImages": 8,
+      "classes": ["AUD", "GBP", "CAD", "CHF", "CNY", "JPY", "NZD", "SGD"],
+      "annotationType": "7,588 daily exchange-rate steps",
+      "geographicCoverage": "Global FX markets (1990–2016)",
+      "officialSource": "https://github.com/laiguokun/multivariate-time-series-data",
+      "papers": [
+        ["LSTNet", "Introducing benchmark compilation"],
+        ["Autoformer", "Non-periodic financial horizon evaluation"],
+        ["DLinear", "Random-walk & trend baseline benchmark"],
+        ["Non-stationary Transformers", "Distribution shift evaluation"]
+      ]
+    },
+    {
+      "name": "Solar-Energy",
+      "category": "Multivariate Domain Corpora",
+      "description": "Solar power production records sampled every 10 minutes in 2006 from 137 photovoltaic plants across Alabama with sharp diurnal periodicity and weather intermittency.",
+      "modality": "Photovoltaic Power Grid (137 plants)",
+      "resolution": "10 min",
+      "numberOfImages": 137,
+      "classes": ["PV power output", "diurnal cycle", "cloud intermittency"],
+      "annotationType": "52,560 10-minute power readings across 137 stations",
+      "geographicCoverage": "Alabama, USA (NREL)",
+      "officialSource": "https://www.nrel.gov/grid/solar-power-data.html",
+      "papers": [
+        ["LSTNet", "Multivariate solar forecasting benchmark"],
+        ["iTransformer", "137-variate photovoltaic forecasting evaluation"],
+        ["SOFTS", "Centralized variate interaction evaluation"]
+      ]
+    },
+    {
+      "name": "ILI (Influenza-Like Illness)",
+      "category": "Multivariate Domain Corpora",
+      "description": "Weekly CDC surveillance records of influenza-like illness patient ratios and age-group case counts across the United States (2002–2021) for short-sequence seasonal forecasting.",
+      "modality": "Epidemiological Multivariate (7 series)",
+      "resolution": "1 week",
+      "numberOfImages": 7,
+      "classes": ["weighted ILI", "age 0-4", "age 5-24", "age 25-49", "age 50-64", "age 65+", "total patients"],
+      "annotationType": "966 weekly public-health surveillance records",
+      "geographicCoverage": "United States (CDC ILINet)",
+      "officialSource": "https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html",
+      "papers": [
+        ["Autoformer", "Epidemiological horizon benchmark (24–60 weeks)"],
+        ["FEDformer", "Low-sample frequency forecasting benchmark"],
+        ["PatchTST", "Short-series long-horizon evaluation"]
+      ]
+    },
+    {
+      "name": "METR-LA",
+      "category": "Spatio-Temporal Traffic Benchmarks",
+      "description": "Canonical urban road-network traffic speed dataset captured by 207 loop detectors on Los Angeles highways over 4 months paired with a road-distance sensor adjacency graph.",
+      "modality": "Spatio-Temporal Graph (207 nodes)",
+      "resolution": "5 min",
+      "numberOfImages": 207,
+      "classes": ["highway speed (mph)", "directed road graph", "congestion propagation"],
+      "annotationType": "34,272 5-minute steps with 207×207 weighted road adjacency matrix",
+      "geographicCoverage": "Los Angeles County, California, USA",
+      "officialSource": "https://github.com/liyaguang/DCRNN",
+      "papers": [
+        ["DCRNN", "Introducing benchmark compilation"],
+        ["Graph WaveNet", "Adaptive graph learning benchmark"],
+        ["GMAN", "Graph multi-attention traffic evaluation"],
+        ["MTGNN", "Multivariate graph neural network evaluation"],
+        ["STAEformer", "Spatio-temporal adaptive embedding benchmark"]
+      ]
+    },
+    {
+      "name": "PEMS-BAY",
+      "category": "Spatio-Temporal Traffic Benchmarks",
+      "description": "Six-month highway traffic speed records collected by 325 Caltrans PeMS sensors in the San Francisco Bay Area with physical road-network topology for spatio-temporal graph forecasting.",
+      "modality": "Spatio-Temporal Graph (325 nodes)",
+      "resolution": "5 min",
+      "numberOfImages": 325,
+      "classes": ["freeway speed (mph)", "road-network graph", "rush-hour cascades"],
+      "annotationType": "52,116 5-minute readings across 325 highway sensors",
+      "geographicCoverage": "San Francisco Bay Area, California, USA",
+      "officialSource": "https://github.com/liyaguang/DCRNN",
+      "papers": [
+        ["DCRNN", "Introducing benchmark compilation"],
+        ["Graph WaveNet", "Joint temporal-spatial diffusion evaluation"],
+        ["GMAN", "Long-range traffic speed evaluation"],
+        ["STID", "Spatial-temporal identity baseline benchmark"],
+        ["PDFormer", "Propagation-delay traffic transformer evaluation"]
+      ]
+    },
+    {
+      "name": "PEMS04 & PEMS08",
+      "category": "Spatio-Temporal Traffic Benchmarks",
+      "description": "Paired multi-attribute Caltrans PeMS highway traffic flow, occupancy, and speed graph datasets (307 sensors in PEMS04, 170 sensors in PEMS08) standardizing spatial-temporal GNN evaluation.",
+      "modality": "Spatio-Temporal Graph (170–307 nodes)",
+      "resolution": "5 min",
+      "numberOfImages": 477,
+      "classes": ["traffic flow", "occupancy", "speed", "road adjacency"],
+      "annotationType": "16,992–17,856 5-minute steps across 3 traffic variables per node",
+      "geographicCoverage": "San Francisco Bay Area & San Bernardino, California, USA",
+      "officialSource": "https://github.com/guoshnBJTU/ASTGCN",
+      "papers": [
+        ["ASTGCN", "Introducing publication"],
+        ["STSGCN", "Localized synchronous spatial-temporal evaluation"],
+        ["AGCRN", "Adaptive node-specific graph learning benchmark"],
+        ["PDFormer", "Dynamic delay-aware traffic flow benchmark"],
+        ["iTransformer", "High-dimensional PEMS flow evaluation"]
+      ]
+    },
+    {
+      "name": "M4 Competition Dataset",
+      "category": "Long-Horizon Forecasting Benchmarks",
+      "description": "100,000 real-world univariate time series spanning yearly, quarterly, monthly, weekly, daily, and hourly frequencies across macro, micro, demographic, industry, and finance domains.",
+      "modality": "Multi-Frequency Univariate (100,000 series)",
+      "resolution": "Hourly to Yearly (6 frequencies)",
+      "numberOfImages": 100000,
+      "classes": ["Yearly", "Quarterly", "Monthly", "Weekly", "Daily", "Hourly"],
+      "annotationType": "100,000 curated competition series with standardized holdout horizons",
+      "geographicCoverage": "Global economic, business & demographic archives",
+      "officialSource": "https://github.com/Mcompetitions/M4-methods",
+      "papers": [
+        ["N-BEATS", "Pure deep learning breakthrough surpassing hybrid M4 winners"],
+        ["TimesNet", "Short-term multi-frequency forecasting benchmark"],
+        ["TimeMixer", "Short-term M4 sMAPE & OWA benchmark"],
+        ["Chronos", "Zero-shot foundation model benchmark"]
+      ]
+    },
+    {
+      "name": "Monash Time Series Archive",
+      "category": "Zero-Shot & Foundation Benchmarks",
+      "description": "Open repository of 30 diverse real-world time series forecasting datasets (~400,000+ series) spanning tourism, energy, finance, healthcare, transport, nature, and web traffic.",
+      "modality": "Multi-Domain Repository (30 datasets)",
+      "resolution": "Minutely to Yearly",
+      "numberOfImages": 30,
+      "classes": ["Tourism", "Electricity", "Weather", "Finance", "Transport", "Web", "Healthcare"],
+      "annotationType": "Standardized .tsf archive with uniform train/test splits and missing-value flags",
+      "geographicCoverage": "Global multi-sector open repositories",
+      "officialSource": "https://forecastingdata.org/",
+      "papers": [
+        ["Monash Archive", "Introducing publication"],
+        ["Chronos", "Zero-shot & in-domain foundation model benchmark"],
+        ["TimesFM", "Out-of-domain zero-shot evaluation"],
+        ["Moirai", "Universal any-variate zero-shot evaluation"]
+      ]
+    },
+    {
+      "name": "LOTSA (Large Open Time Series Archive)",
+      "category": "Zero-Shot & Foundation Benchmarks",
+      "description": "Pretraining corpus of 27 billion time series observations aggregated across nine domains (energy, transport, climate, cloud ops, web, nature, sales, healthcare, economics) powering universal foundation models.",
+      "modality": "Web-Scale Pretraining Corpus (27B observations)",
+      "resolution": "Seconds to Yearly (mixed)",
+      "numberOfImages": 27000000,
+      "classes": ["Energy", "Transport", "Climate", "CloudOps", "Web", "Nature", "Sales", "Healthcare", "Econ"],
+      "annotationType": "Multi-frequency univariate & multivariate pretraining archive (27B points)",
+      "geographicCoverage": "Global open scientific & industrial archives",
+      "officialSource": "https://huggingface.co/datasets/Salesforce/lotsa_data",
+      "papers": [
+        ["Moirai", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "GIFT-Eval Benchmark Corpus",
+      "category": "Zero-Shot & Foundation Benchmarks",
+      "description": "Comprehensive general time series forecasting evaluation suite covering 28 datasets (97 configurations, 144,000+ series) across 7 domains, 10 frequencies, and short/medium/long probabilistic horizons.",
+      "modality": "Universal Multi-Domain Eval (97 configs)",
+      "resolution": "10 sec to Yearly (10 frequencies)",
+      "numberOfImages": 144000,
+      "classes": ["Econ/Fin", "Energy", "Healthcare", "Nature", "Sales", "Transport", "Web/CloudOps"],
+      "annotationType": "Leakage-controlled train/val/test probabilistic & point splits",
+      "geographicCoverage": "Global multi-domain benchmark",
+      "officialSource": "https://huggingface.co/spaces/Salesforce/GIFT-Eval",
+      "papers": [
+        ["GIFT-Eval", "Introducing publication"],
+        ["Sundial", "Zero-shot probabilistic leaderboard evaluation"],
+        ["Time-MoE", "Foundation model generalization benchmark"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "LTSF Long-Horizon Multivariate Protocol",
+      "task": "Long-Term Multivariate Forecasting",
+      "description": "De-facto standard benchmark measuring multivariate point forecasting accuracy across four expanding horizons (96, 192, 336, 720 steps) on ETT, Weather, ECL, Traffic, Exchange, and ILI.",
+      "evaluationProtocol": "Rolling sliding-window evaluation on chronological 70/10/20 (or 60/20/20 ETT) splits with standard z-score normalization",
+      "metrics": ["MSE", "MAE"],
+      "officialUrl": "https://github.com/thuml/Time-Series-Library",
+      "datasets": ["ETT (ETTh1 / ETTh2 / ETTm1 / ETTm2)", "Weather (MPI-BGC)", "ECL (Electricity)", "Traffic (Caltrans PeMS)", "Exchange-Rate", "ILI (Influenza-Like Illness)"],
+      "papers": ["Informer", "Autoformer", "FEDformer", "DLinear", "PatchTST", "TimesNet", "iTransformer", "TimeMixer"]
+    },
+    {
+      "name": "GIFT-Eval Universal Forecasting Leaderboard",
+      "task": "Zero-Shot & Universal Foundation Forecasting",
+      "description": "Standardized zero-shot and supervised benchmark spanning 28 datasets and 97 dataset-horizon configurations to measure general-purpose probabilistic and point forecasting across domains and frequencies.",
+      "evaluationProtocol": "Strict non-overlapping pretraining/test separation across short, medium, and long horizons with seasonal-naive normalization",
+      "metrics": ["CRPS", "MASE", "sMAPE", "Rank"],
+      "officialUrl": "https://huggingface.co/spaces/Salesforce/GIFT-Eval",
+      "datasets": ["GIFT-Eval Benchmark Corpus", "Monash Time Series Archive"],
+      "papers": ["GIFT-Eval", "Moirai", "Chronos", "TimesFM", "Sundial", "Time-MoE"]
+    },
+    {
+      "name": "TFB (Time Series Forecasting Benchmark)",
+      "task": "Leakage-Free Multi-Domain Evaluation",
+      "description": "Rigorous VLDB benchmark eliminating drop-last bias and fixed-hyperparameter distortion across 8,000+ univariate and 25 multivariate series with automated statistical & deep-model comparison.",
+      "evaluationProtocol": "Full-test-set rolling evaluation without batch truncation, unified hyperparameter search, and domain-stratified aggregation",
+      "metrics": ["MSE", "MAE", "sMAPE", "MSIS"],
+      "officialUrl": "https://github.com/decisionintelligence/TFB",
+      "datasets": ["ETT (ETTh1 / ETTh2 / ETTm1 / ETTm2)", "Weather (MPI-BGC)", "ECL (Electricity)", "Traffic (Caltrans PeMS)", "Solar-Energy"],
+      "papers": ["TFB", "PatchTST", "iTransformer", "DLinear", "TimeMixer"]
+    },
+    {
+      "name": "METR-LA & PEMS-BAY Urban Traffic Speed",
+      "task": "Spatio-Temporal Graph Forecasting",
+      "description": "Canonical road-network benchmark evaluating 15-minute, 30-minute, and 60-minute ahead traffic speed prediction over directed sensor graphs with rush-hour propagation dynamics.",
+      "evaluationProtocol": "Chronological 70/10/20 split predicting horizons 3, 6, and 12 (5-minute steps) from a 12-step historical window",
+      "metrics": ["MAE", "RMSE", "MAPE"],
+      "officialUrl": "https://github.com/liyaguang/DCRNN",
+      "datasets": ["METR-LA", "PEMS-BAY"],
+      "papers": ["DCRNN", "Graph WaveNet", "GMAN", "MTGNN", "STID", "STAEformer"]
+    },
+    {
+      "name": "PEMS04 / PEMS08 Highway Flow Benchmark",
+      "task": "Spatio-Temporal Graph Forecasting",
+      "description": "Standardized Caltrans PeMS traffic flow prediction benchmark testing adaptive adjacency learning, dynamic spatial attention, and propagation-delay modeling across multi-sensor freeway networks.",
+      "evaluationProtocol": "Chronological 60/20/20 split forecasting next 12 five-minute steps (1 hour) across all highway detectors simultaneously",
+      "metrics": ["MAE", "RMSE", "MAPE"],
+      "officialUrl": "https://github.com/guoshnBJTU/ASTGCN",
+      "datasets": ["PEMS04 & PEMS08"],
+      "papers": ["ASTGCN", "STSGCN", "AGCRN", "PDFormer", "MegaCRN", "iTransformer"]
+    },
+    {
+      "name": "M4 Multi-Frequency Competition Benchmark",
+      "task": "Short-Term Univariate Forecasting",
+      "description": "Flagship 100,000-series benchmark evaluating point accuracy and prediction-interval calibration across six sampling granularities using Overall Weighted Average (OWA) against Naive2.",
+      "evaluationProtocol": "Fixed per-frequency competition test horizons (6–48 steps) scored by OWA combining sMAPE and MASE",
+      "metrics": ["OWA", "sMAPE", "MASE", "MSIS"],
+      "officialUrl": "https://github.com/Mcompetitions/M4-methods",
+      "datasets": ["M4 Competition Dataset"],
+      "papers": ["N-BEATS", "N-HiTS", "TimesNet", "TimeMixer", "Chronos"]
+    },
+    {
+      "name": "Monash Zero-Shot & Global Forecasting Suite",
+      "task": "Cross-Domain Generalization",
+      "description": "Multi-sector global forecasting protocol comparing classical statistical models, global neural networks, and pretrained foundation models across 30 heterogeneous real-world repositories.",
+      "evaluationProtocol": "Domain-specific forecast horizons across all 30 datasets evaluated via normalized MAE, RMSE, and MASE",
+      "metrics": ["MASE", "MAE", "RMSE", "CRPS"],
+      "officialUrl": "https://forecastingdata.org/",
+      "datasets": ["Monash Time Series Archive"],
+      "papers": ["Monash Archive", "Chronos", "TimesFM", "Moirai", "MOMENT"]
+    },
+    {
+      "name": "Probabilistic Multivariate Density Benchmark",
+      "task": "Probabilistic & Diffusion Forecasting",
+      "description": "Uncertainty-quantification benchmark evaluating joint multivariate predictive distributions, quantile calibration, and trajectory sampling on Electricity, Traffic, Solar, Exchange, and Taxi.",
+      "evaluationProtocol": "Multi-sample Monte Carlo trajectory evaluation scoring marginal and joint continuous ranked probability scores",
+      "metrics": ["CRPS-sum", "CRPS", "NRMSE", "WQL"],
+      "officialUrl": "https://ts.gluon.ai/",
+      "datasets": ["ECL (Electricity)", "Traffic (Caltrans PeMS)", "Solar-Energy", "Exchange-Rate"],
+      "papers": ["DeepAR", "TimeGrad", "CSDI", "TSDiff", "Diffusion-TS", "Chronos"]
+    },
+    {
+      "name": "Non-Stationary & Distribution-Shift Protocol",
+      "task": "Distribution Shift Adaptation",
+      "description": "Evaluates robustness of forecasting architectures under abrupt mean/variance drift, regime changes, and seasonal phase shifts using reversible instance normalization and adaptive statistics.",
+      "evaluationProtocol": "Paired evaluation across shifting financial, epidemiological, and electricity load regimes measuring shift degradation",
+      "metrics": ["MSE", "MAE", "Shift Robustness"],
+      "officialUrl": "https://github.com/ts-kim/RevIN",
+      "datasets": ["Exchange-Rate", "ILI (Influenza-Like Illness)", "ETT (ETTh1 / ETTh2 / ETTm1 / ETTm2)", "ECL (Electricity)"],
+      "papers": ["RevIN", "Non-stationary Transformers", "Dish-TS", "SAN"]
+    },
+    {
+      "name": "Time-Series-Library (TSLib) Unified Suite",
+      "task": "Multi-Task Temporal Backbone Benchmark",
+      "description": "Unified open-source codebase and benchmark evaluating temporal backbones consistently across long-term, short-term, imputation, anomaly detection, and classification tasks.",
+      "evaluationProtocol": "Unified PyTorch data loaders, reproducible random seeds, and standardized lookback/horizon grids across 30+ backbones",
+      "metrics": ["MSE", "MAE", "sMAPE", "OWA"],
+      "officialUrl": "https://github.com/thuml/Time-Series-Library",
+      "datasets": ["ETT (ETTh1 / ETTh2 / ETTm1 / ETTm2)", "Weather (MPI-BGC)", "ECL (Electricity)", "Traffic (Caltrans PeMS)", "M4 Competition Dataset"],
+      "papers": ["TimesNet", "Autoformer", "iTransformer", "TimeMixer", "PatchTST", "DLinear"]
+    }
+  ],
+  "relations": [
+    { "source": "Autoformer", "target": "Informer", "relationType": "IMPROVES", "evidence": "Replaces ProbSparse point-wise attention with series decomposition and Auto-Correlation mechanism for long-term forecasting.", "evidenceSource": "Autoformer (NeurIPS 2021)" },
+    { "source": "FEDformer", "target": "Autoformer", "relationType": "EXTENDS", "evidence": "Extends Autoformer's decomposition architecture with Fourier and Wavelet frequency-enhanced attention in O(L) complexity.", "evidenceSource": "FEDformer (ICML 2022)" },
+    { "source": "DLinear", "target": "Informer", "relationType": "OUTPERFORMS", "evidence": "Demonstrates that single-layer decomposition linear projections outperform complex Transformer forecasters on standard LTSF benchmarks.", "evidenceSource": "Are Transformers Effective for Time Series Forecasting? (AAAI 2023)" },
+    { "source": "DLinear", "target": "Autoformer", "relationType": "OUTPERFORMS", "evidence": "Surpasses Autoformer across ETT, Weather, Electricity, and Traffic horizons while challenging temporal permutation invariance.", "evidenceSource": "Are Transformers Effective for Time Series Forecasting? (AAAI 2023)" },
+    { "source": "PatchTST", "target": "DLinear", "relationType": "IMPROVES", "evidence": "Revives Transformer long-term forecasting via subseries patching and channel-independence, decisively surpassing linear baselines.", "evidenceSource": "PatchTST (ICLR 2023)" },
+    { "source": "PatchTST", "target": "FEDformer", "relationType": "OUTPERFORMS", "evidence": "Achieves substantial MSE reductions over frequency-enhanced Transformers using patched temporal tokens.", "evidenceSource": "PatchTST (ICLR 2023)" },
+    { "source": "Crossformer", "target": "PatchTST", "relationType": "EXTENDS", "evidence": "Adds Two-Stage Attention across both temporal segments and cross-dimension variates beyond pure channel-independence.", "evidenceSource": "Crossformer (ICLR 2023)" },
+    { "source": "iTransformer", "target": "PatchTST", "relationType": "IMPROVES", "evidence": "Inverts Transformer dimensions to embed each full series as a variate token, capturing multivariate correlations without modifying vanilla attention.", "evidenceSource": "iTransformer (ICLR 2024)" },
+    { "source": "iTransformer", "target": "Crossformer", "relationType": "OUTPERFORMS", "evidence": "Outperforms two-stage cross-dimension Transformers on high-dimensional Traffic, Electricity, and Solar benchmarks.", "evidenceSource": "iTransformer (ICLR 2024)" },
+    { "source": "TimesNet", "target": "Autoformer", "relationType": "IMPROVES", "evidence": "Transforms 1D series into 2D multi-period tensors to jointly model intraperiod and interperiod variations with 2D vision backbones.", "evidenceSource": "TimesNet (ICLR 2023)" },
+    { "source": "TimeMixer", "target": "TimesNet", "relationType": "IMPROVES", "evidence": "Introduces Past-Decomposable-Mixing and Future-Multipredictor-Mixing MLP blocks across multi-scale downsampled temporal series.", "evidenceSource": "TimeMixer (ICLR 2024)" },
+    { "source": "TimeMixer", "target": "PatchTST", "relationType": "OUTPERFORMS", "evidence": "Surpasses patched Transformers across both long-term and short-term forecasting with pure multi-scale mixing.", "evidenceSource": "TimeMixer (ICLR 2024)" },
+    { "source": "SOFTS", "target": "iTransformer", "relationType": "IMPROVES", "evidence": "Replaces quadratic variate self-attention with linear-complexity STar Aggregate-Redistribute (STAR) centralized series fusion.", "evidenceSource": "SOFTS (NeurIPS 2024)" },
+    { "source": "N-HiTS", "target": "N-BEATS", "relationType": "EXTENDS", "evidence": "Extends N-BEATS with multi-rate signal sampling and hierarchical interpolation to cut long-horizon error and compute.", "evidenceSource": "N-HiTS (AAAI 2023)" },
+    { "source": "Non-stationary Transformers", "target": "RevIN", "relationType": "EXTENDS", "evidence": "Combines series stationarization with De-stationary Attention to restore intrinsic non-stationary dynamics lost by pure normalization.", "evidenceSource": "Non-stationary Transformers (NeurIPS 2022)" },
+    { "source": "Dish-TS", "target": "RevIN", "relationType": "IMPROVES", "evidence": "Separates lookback (intra-space) and horizon (inter-space) distribution shifts beyond symmetric instance normalization.", "evidenceSource": "Dish-TS (AAAI 2023)" },
+    { "source": "SAN", "target": "RevIN", "relationType": "IMPROVES", "evidence": "Models slice-level non-stationary statistics dynamically rather than applying global instance-level normalization.", "evidenceSource": "Adaptive Normalization (NeurIPS 2023)" },
+    { "source": "Graph WaveNet", "target": "DCRNN", "relationType": "IMPROVES", "evidence": "Learns a self-adaptive adjacency matrix and replaces recurrent cells with dilated causal convolutions for faster spatio-temporal forecasting.", "evidenceSource": "Graph WaveNet (IJCAI 2019)" },
+    { "source": "Graph WaveNet", "target": "STGCN", "relationType": "IMPROVES", "evidence": "Discovers latent spatial dependencies automatically without relying solely on a fixed predefined graph.", "evidenceSource": "Graph WaveNet (IJCAI 2019)" },
+    { "source": "MTGNN", "target": "Graph WaveNet", "relationType": "EXTENDS", "evidence": "Generalizes adaptive graph learning to arbitrary multivariate time series via mix-hop propagation and dilated inception layers.", "evidenceSource": "MTGNN (KDD 2020)" },
+    { "source": "AGCRN", "target": "DCRNN", "relationType": "IMPROVES", "evidence": "Introduces Node Adaptive Parameter Learning and Data-Adaptive Graph Generation to remove fixed graph dependencies.", "evidenceSource": "AGCRN (NeurIPS 2020)" },
+    { "source": "PDFormer", "target": "GMAN", "relationType": "IMPROVES", "evidence": "Incorporates explicit traffic propagation-delay awareness and dual short/long-range spatial attention in spatio-temporal transformers.", "evidenceSource": "PDFormer (AAAI 2023)" },
+    { "source": "STAEformer", "target": "STID", "relationType": "EXTENDS", "evidence": "Augments spatial-temporal identity embeddings with spatio-temporal adaptive embeddings for vanilla Transformers.", "evidenceSource": "STAEformer (CIKM 2023)" },
+    { "source": "CSDI", "target": "TimeGrad", "relationType": "IMPROVES", "evidence": "Replaces autoregressive RNN-conditioned diffusion with non-autoregressive conditional score-based diffusion across both forecasting and imputation.", "evidenceSource": "CSDI (NeurIPS 2021)" },
+    { "source": "Diffusion-TS", "target": "CSDI", "relationType": "IMPROVES", "evidence": "Combines interpretable trend-seasonality decomposition with Fourier-based diffusion reconstruction for cleaner multivariate trajectories.", "evidenceSource": "Diffusion-TS (ICLR 2024)" },
+    { "source": "Time-LLM", "target": "One Fits All", "relationType": "EXTENDS", "evidence": "Reprograms patched time series into text prototypes and Prompt-as-Prefix context to activate frozen LLM reasoning.", "evidenceSource": "Time-LLM (ICLR 2024)" },
+    { "source": "TimesFM", "target": "PatchTST", "relationType": "EXTENDS", "evidence": "Scales patched decoder-only Transformer pretraining to 100 billion real-world time points for zero-shot forecasting.", "evidenceSource": "TimesFM (ICML 2024)" },
+    { "source": "Moirai", "target": "PatchTST", "relationType": "EXTENDS", "evidence": "Introduces multi-patch-size projection and any-variate attention trained on 27B LOTSA observations for universal probabilistic forecasting.", "evidenceSource": "Moirai (ICML 2024)" },
+    { "source": "Chronos", "target": "DeepAR", "relationType": "IMPROVES", "evidence": "Tokenizes scaled continuous series into discrete vocabulary bins to train T5 language models for zero-shot probabilistic forecasting.", "evidenceSource": "Chronos (TMLR 2024)" },
+    { "source": "Timer", "target": "TimesFM", "relationType": "EXTENDS", "evidence": "Unifies forecasting, imputation, and anomaly detection into a single generative decoder-only Transformer pretrained on UTDS.", "evidenceSource": "Timer (ICML 2024)" },
+    { "source": "Time-MoE", "target": "TimesFM", "relationType": "EXTENDS", "evidence": "Scales time series foundation models to 2.4B parameters with sparse Mixture-of-Experts routing trained on 300B+ time points.", "evidenceSource": "Time-MoE (ICLR 2025)" },
+    { "source": "GIFT-Eval", "target": "Monash Archive", "relationType": "EXTENDS", "evidence": "Expands multi-domain evaluation to leakage-free zero-shot probabilistic benchmarking for time series foundation models.", "evidenceSource": "GIFT-Eval (2024)" },
+    { "source": "TFB", "target": "Informer", "relationType": "BENCHMARKS", "evidence": "Audits long-term forecasting protocols and removes drop-last evaluation leakage across statistical and neural models.", "evidenceSource": "TFB (PVLDB 2024)" }
+  ]
+}

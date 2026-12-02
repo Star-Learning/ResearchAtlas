@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  Activity,
   Database,
   ExternalLink,
   Globe2,
@@ -11,6 +12,8 @@ import {
   Tags,
 } from 'lucide-react';
 import { useOpenAtlas } from '@/components/layout/open-context';
+import { DomainInlineSwitch } from '@/components/viz/DomainSelector';
+import { DEFAULT_DOMAIN_SLUG, getDomainEntry } from '@/lib/domains';
 import { Empty, Searchbox } from '@/components/shared/UI';
 import { StaggerGrid, StaggerItem } from '@/components/shared/Motion';
 import { Modal } from '@/components/ui/dialog';
@@ -25,10 +28,21 @@ export default function OpenExplorer({
   kind: 'datasets' | 'benchmarks';
 }) {
   const { t, term, number: formatNumber } = useLocale();
-  const { data, openPaper } = useOpenAtlas();
+  const { data, domainSlug, setDomainSlug, openPaper } = useOpenAtlas();
+  const domainEntry = getDomainEntry(domainSlug);
+  const domainQuery =
+    domainSlug === DEFAULT_DOMAIN_SLUG
+      ? ''
+      : `?domain=${encodeURIComponent(domainSlug)}`;
   const [q, setQ] = useState('');
   const [selected, setSelected] = useState('');
   const [filter, setFilter] = useState('');
+
+  useEffect(() => {
+    setQ('');
+    setSelected('');
+    setFilter('');
+  }, [domainSlug]);
   const isD = kind === 'datasets';
   const records = data[kind];
   const category = (x: Dataset | Benchmark) =>
@@ -72,22 +86,23 @@ export default function OpenExplorer({
           <h1>{isD ? t('Dataset Explorer') : t('Benchmark Explorer')}</h1>
           <p>
             {isD
-              ? t(
-                  'Standardized Earth and planetary observation segmentation datasets, resolutions, and linked literature.',
-                )
-              : t(
-                  'Compare standardized remote sensing evaluation protocols, metrics, and benchmarked publications.',
-                )}
+              ? t(domainEntry.explorerDatasetDesc)
+              : t(domainEntry.explorerBenchmarkDesc)}
           </p>
+          <DomainInlineSwitch
+            activeSlug={domainSlug}
+            onSelectDomain={setDomainSlug}
+            domainSummaries={data.meta?.domainSummaries}
+          />
         </div>
       </header>
 
       <div className="tools explorer-tools">
         <div className="segments">
-          <Link href="/datasets" aria-current={isD ? 'page' : undefined}>
+          <Link href={'/datasets' + domainQuery} aria-current={isD ? 'page' : undefined}>
             {t('Datasets')} ({data.datasets.length})
           </Link>
-          <Link href="/benchmarks" aria-current={!isD ? 'page' : undefined}>
+          <Link href={'/benchmarks' + domainQuery} aria-current={!isD ? 'page' : undefined}>
             {t('Benchmarks')} ({data.benchmarks.length})
           </Link>
         </div>
@@ -136,7 +151,8 @@ export default function OpenExplorer({
                   </span>
                   {isD && itemDs.resolution && (
                     <div className="catalog-badge-top">
-                      {/\d.*m\b/i.test(itemDs.resolution)
+                      {domainSlug === 'remote-sensing-image-segmentation' &&
+                      /\d.*m\b/i.test(itemDs.resolution)
                         ? `GSD ${itemDs.resolution}`
                         : itemDs.resolution.length > 18
                           ? itemDs.resolution.slice(0, 17).trimEnd() + '…'
@@ -158,11 +174,18 @@ export default function OpenExplorer({
                     <div className="spec-pills">
                       {itemDs.numberOfImages != null && (
                         <span className="spec-pill">
-                          <Images
-                            size={10}
-                            style={{ display: 'inline', marginRight: 4 }}
-                          />
-                          {formatNumber(itemDs.numberOfImages)} {t('images')}
+                          {domainSlug === 'time-series-forecasting' ? (
+                            <Activity
+                              size={10}
+                              style={{ display: 'inline', marginRight: 4 }}
+                            />
+                          ) : (
+                            <Images
+                              size={10}
+                              style={{ display: 'inline', marginRight: 4 }}
+                            />
+                          )}
+                          {formatNumber(itemDs.numberOfImages)} {t(domainEntry.datasetUnit)}
                         </span>
                       )}
                       {itemDs.classes.length > 0 && (
@@ -242,10 +265,10 @@ export default function OpenExplorer({
             {(isD
               ? [
                   ['Category', ds?.category],
-                  ['Image modality', ds?.modality],
-                  ['Spatial resolution', ds?.resolution],
+                  [domainEntry.datasetModalityLabel, ds?.modality],
+                  [domainEntry.datasetResolutionLabel, ds?.resolution],
                   [
-                    'Number of images',
+                    domainEntry.datasetCountLabel,
                     ds?.numberOfImages != null
                       ? formatNumber(ds.numberOfImages)
                       : null,
@@ -280,7 +303,7 @@ export default function OpenExplorer({
           {isD && ds && ds.classes.length > 0 && (
             <section style={{ margin: '12px 0' }}>
               <h3>
-                {t('Classes')} ({ds.classes.length})
+                {t(domainEntry.datasetClassesLabel)} ({ds.classes.length})
               </h3>
               <div className="tag-row" style={{ marginTop: 8 }}>
                 {ds.classes.map((cls) => (

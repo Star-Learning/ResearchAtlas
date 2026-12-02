@@ -34,6 +34,7 @@ import { useLocale } from '@/components/shared/Language';
 import { EASE_OUT_EXPO } from '@/components/shared/Motion';
 
 interface InstitutionAnalyticsProps {
+  domainSlug?: string;
   papers: EnrichedPaper[];
   focusedInstitution: string;
   onFocusInstitution: (name: string) => void;
@@ -98,6 +99,7 @@ function shortInstLabel(name: string, isZh: boolean, term: (s: string) => string
 }
 
 export function InstitutionAnalytics({
+  domainSlug = 'remote-sensing-image-segmentation',
   papers,
   focusedInstitution,
   onFocusInstitution,
@@ -345,7 +347,7 @@ export function InstitutionAnalytics({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'research-atlas-institutions-2015-2026.csv';
+    a.download = `research-atlas-${domainSlug}-institutions-2015-2026.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2500);
   };

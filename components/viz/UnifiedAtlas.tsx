@@ -35,7 +35,7 @@ import {
   X,
 } from 'lucide-react';
 import type { EnrichedPaper } from '@/lib/open-atlas';
-import { ATLAS_UPDATE_META } from '@/lib/domains';
+import { ATLAS_UPDATE_META, getDomainEntry, type AtlasDomainSlug } from '@/lib/domains';
 import { useOpenAtlas } from '@/components/layout/open-context';
 import {
   colorAt,
@@ -82,27 +82,39 @@ const TOP_VENUE_LANES: { acronym: string; color: string; tier: string }[] = [
   { acronym: 'CVPR', color: '#38bdf8', tier: 'CCF-A' },
   { acronym: 'ICCV', color: '#60a5fa', tier: 'CCF-A' },
   { acronym: 'NeurIPS', color: '#818cf8', tier: 'CCF-A' },
+  { acronym: 'ICML', color: '#38bdf8', tier: 'CCF-A' },
   { acronym: 'AAAI', color: '#a78bfa', tier: 'CCF-A' },
   { acronym: 'IJCAI', color: '#c084fc', tier: 'CCF-A' },
+  { acronym: 'KDD', color: '#60a5fa', tier: 'CCF-A' },
+  { acronym: 'VLDB', color: '#34d399', tier: 'CCF-A' },
+  { acronym: 'WWW', color: '#f472b6', tier: 'CCF-A' },
+  { acronym: 'ICDE', color: '#fbbf24', tier: 'CCF-A' },
+  { acronym: 'SIGMOD', color: '#2dd4bf', tier: 'CCF-A' },
   { acronym: 'ACM MM', color: '#f472b6', tier: 'CCF-A' },
+  { acronym: 'ICLR', color: '#38bdf8', tier: 'Top Venue' },
   { acronym: 'TPAMI', color: '#fbbf24', tier: 'CCF-A · Q1' },
+  { acronym: 'TKDE', color: '#f59e0b', tier: 'CCF-A · Q1' },
   { acronym: 'IJCV', color: '#f59e0b', tier: 'CCF-A · Q1' },
   { acronym: 'TIP', color: '#fb923c', tier: 'CCF-A · Q1' },
+  { acronym: 'JMLR', color: '#fbbf24', tier: 'CCF-A · Q1' },
   { acronym: 'ISPRS JPRS', color: '#2dd4bf', tier: 'CAS Q1' },
   { acronym: 'IEEE TGRS', color: '#14b8a6', tier: 'CAS Q1' },
   { acronym: 'RSE', color: '#34d399', tier: 'CAS Q1' },
   { acronym: 'JAG', color: '#10b981', tier: 'CAS Q1' },
   { acronym: 'IEEE GRSM', color: '#06b6d4', tier: 'CAS Q1' },
+  { acronym: 'IEEE TITS', color: '#2dd4bf', tier: 'CAS Q1' },
+  { acronym: 'IEEE TSG', color: '#14b8a6', tier: 'CAS Q1' },
+  { acronym: 'IEEE TII', color: '#06b6d4', tier: 'CAS Q1' },
+  { acronym: 'Applied Energy', color: '#34d399', tier: 'CAS Q1' },
+  { acronym: 'IJF', color: '#fbbf24', tier: 'CAS Q1' },
+  { acronym: 'KBS', color: '#60a5fa', tier: 'CAS Q1' },
+  { acronym: 'ESWA', color: '#a78bfa', tier: 'CAS Q1' },
+  { acronym: 'InfoSci', color: '#93c5fd', tier: 'CAS Q1' },
+  { acronym: 'Neural Netw.', color: '#c084fc', tier: 'CAS Q1' },
   { acronym: 'InfoFusion', color: '#67e8f9', tier: 'CAS Q1' },
   { acronym: 'PR', color: '#93c5fd', tier: 'CAS Q1' },
   { acronym: 'TNNLS', color: '#818cf8', tier: 'CAS Q1' },
-];
-
-const ERA_BANDS = [
-  { start: 2015, end: 2018.4, label: 'CNN Foundation Era', color: '#38bdf8' },
-  { start: 2018.4, end: 2021.2, label: 'Multi-scale & Attention', color: '#a78bfa' },
-  { start: 2021.2, end: 2023.4, label: 'Transformer Wave', color: '#2dd4bf' },
-  { start: 2023.4, end: 2027, label: 'Foundation Models & VLMs', color: '#f472b6' },
+  { acronym: 'CIKM', color: '#94a3b8', tier: 'Top Venue' },
 ];
 
 function wrapText(text: string, limit: number): string[] {
@@ -143,14 +155,29 @@ function wrapText(text: string, limit: number): string[] {
   return lines;
 }
 
-function paradigmBucket(p: EnrichedPaper): 'cnn' | 'transformer' | 'foundation' | 'vlm' {
+function paradigmBucket(
+  p: EnrichedPaper,
+  domainSlug: AtlasDomainSlug,
+): 'p1' | 'p2' | 'p3' | 'p4' {
   const txt = [p.title, p.shortTitle, ...(p.keywords || [])].filter(Boolean).join(' ');
-  if (/open[- ]vocabulary|vision[- ]language|referring|zero[- ]shot|\bclip\b/i.test(txt)) return 'vlm';
+  if (domainSlug === 'time-series-forecasting') {
+    if (/foundation model|large time[- ]series|large language|\bllm\b|zero[- ]shot|timesfm|moirai|chronos|moment|timer|time-moe|sundial|visionts|units|one fits all|time-llm/i.test(txt)) {
+      return 'p4';
+    }
+    if (/linear|dlinear|mlp|mixer|timemixer|softs|fourier|frequency|spectral|koopman|mamba|state[- ]space|diffusion|score[- ]based|n[- ]beats|n[- ]hits|cyclenet|fits\b|frets/i.test(txt)) {
+      return 'p3';
+    }
+    if (/transformer|attention|informer|autoformer|fedformer|patchtst|itransformer|crossformer|tft\b|pdformer|staeformer/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (/open[- ]vocabulary|vision[- ]language|referring|zero[- ]shot|\bclip\b/i.test(txt)) return 'p4';
   if (/foundation|masked autoencoder|masked image|\bsam\b|promptable|pre[- ]train|satmae|spectralgpt|ringmo|scale-mae|crossearth/i.test(txt))
-    return 'foundation';
+    return 'p3';
   if (/transformer|swin|mamba|state space|\bvit\b|attention|setr|segformer|unetformer|\bbit\b/i.test(txt))
-    return 'transformer';
-  return 'cnn';
+    return 'p2';
+  return 'p1';
 }
 
 function downloadBlob(blob: Blob, filename: string) {
@@ -193,7 +220,19 @@ async function exportSvg(svg: SVGSVGElement, format: 'svg' | 'png') {
 
 export default function UnifiedAtlas() {
   const { t, term, number: formatNumber } = useLocale();
-  const { data, openPaper, engagement, toggleLike, liking } = useOpenAtlas();
+  const {
+    data,
+    domainSlug,
+    setDomainSlug,
+    switchingDomain,
+    openPaper,
+    engagement,
+    toggleLike,
+    liking,
+  } = useOpenAtlas();
+  const domainEntry = getDomainEntry(domainSlug);
+  const eraBands = domainEntry.eras;
+  const paradigms = domainEntry.paradigms;
 
   // Global coupled filter state
   const [query, setQuery] = useState('');
@@ -235,6 +274,21 @@ export default function UnifiedAtlas() {
   const laneLabelsRef = useRef<SVGGElement>(null);
   const dragRef = useRef<{ start: number; scroll: number } | null>(null);
   const viewport = useWidth(timelineBox, 1180);
+
+  // Reset domain-scoped filters whenever the active domain switches
+  useEffect(() => {
+    setQuery('');
+    setTier('all');
+    setVenueFilter('');
+    setMethodFilter('');
+    setInstitutionFilter('');
+    setSelectedDir('');
+    setHoveredDir('');
+    setSelectedPaperId('');
+    setHoveredPaper(null);
+    setDirTip(null);
+    setActiveCluster(null);
+  }, [domainSlug]);
 
   // Read optional ?direction=... query param on mount
   useEffect(() => {
@@ -363,17 +417,17 @@ export default function UnifiedAtlas() {
   const paradigmStream = useMemo(() => {
     const byYear = new Map<
       number,
-      { year: number; cnn: number; transformer: number; foundation: number; vlm: number }
+      { year: number; p1: number; p2: number; p3: number; p4: number }
     >();
     for (let y = 2015; y <= 2026; y++) {
-      byYear.set(y, { year: y, cnn: 0, transformer: 0, foundation: 0, vlm: 0 });
+      byYear.set(y, { year: y, p1: 0, p2: 0, p3: 0, p4: 0 });
     }
     for (const p of timelinePapers) {
       if (!p.publicationYear || !byYear.has(p.publicationYear)) continue;
-      byYear.get(p.publicationYear)![paradigmBucket(p)]++;
+      byYear.get(p.publicationYear)![paradigmBucket(p, domainSlug)]++;
     }
     return [...byYear.values()];
-  }, [timelinePapers]);
+  }, [timelinePapers, domainSlug]);
 
   // Build Timeline lanes based on laneMode AND selectedDir coupling!
   const { lanes, laneGroups } = useMemo(() => {
@@ -714,6 +768,10 @@ export default function UnifiedAtlas() {
       <section className="atlas-hero-strip atlas-hero-deck">
         <div className="atlas-hero-left">
           <DomainSelector
+            activeSlug={domainSlug}
+            onSelectDomain={setDomainSlug}
+            domainSummaries={data.meta?.domainSummaries}
+            switching={switchingDomain}
             paperCount={data.papers.length}
             datasetCount={data.datasets.length}
             benchmarkCount={data.benchmarks.length}
@@ -790,14 +848,14 @@ export default function UnifiedAtlas() {
             <strong style={{ color: '#7dd3fc' }}>
               <AnimatedNumber value={ccfACount} format={formatNumber} />
             </strong>
-            <span>CVPR · ICCV · NeurIPS · AAAI…</span>
+            <span>{domainEntry.venueHighlightCcfA}</span>
           </div>
           <div className="atlas-kpi">
             <small>{t('CAS Q1')}</small>
             <strong style={{ color: '#5eead4' }}>
               <AnimatedNumber value={casQ1Count} format={formatNumber} />
             </strong>
-            <span>TGRS · ISPRS · RSE · TPAMI…</span>
+            <span>{domainEntry.venueHighlightCasQ1}</span>
           </div>
           <div className="atlas-kpi">
             <small>{t('Citations & Orgs')}</small>
@@ -817,7 +875,7 @@ export default function UnifiedAtlas() {
           <Search size={15} />
           <input
             aria-label={t('Search visualization')}
-            placeholder={t('Search papers, authors, venues (CVPR, TGRS, ISPRS…) or DOI…')}
+            placeholder={t(domainEntry.searchPlaceholder)}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -1102,40 +1160,40 @@ export default function UnifiedAtlas() {
                             <Area
                               stackId="1"
                               type="monotone"
-                              dataKey="cnn"
-                              name={t('CNN / Enc-Dec')}
-                              stroke="#60a5fa"
-                              fill="#60a5fa"
+                              dataKey="p1"
+                              name={t(paradigms.p1.name)}
+                              stroke={paradigms.p1.color}
+                              fill={paradigms.p1.color}
                               fillOpacity={0.28}
                               animationDuration={400}
                             />
                             <Area
                               stackId="1"
                               type="monotone"
-                              dataKey="transformer"
-                              name={t('Transformer')}
-                              stroke="#a78bfa"
-                              fill="#a78bfa"
+                              dataKey="p2"
+                              name={t(paradigms.p2.name)}
+                              stroke={paradigms.p2.color}
+                              fill={paradigms.p2.color}
                               fillOpacity={0.34}
                               animationDuration={400}
                             />
                             <Area
                               stackId="1"
                               type="monotone"
-                              dataKey="foundation"
-                              name={t('Foundation Model')}
-                              stroke="#2dd4bf"
-                              fill="#2dd4bf"
+                              dataKey="p3"
+                              name={t(paradigms.p3.name)}
+                              stroke={paradigms.p3.color}
+                              fill={paradigms.p3.color}
                               fillOpacity={0.4}
                               animationDuration={400}
                             />
                             <Area
                               stackId="1"
                               type="monotone"
-                              dataKey="vlm"
-                              name={t('Open-Vocab / VLM')}
-                              stroke="#f472b6"
-                              fill="#f472b6"
+                              dataKey="p4"
+                              name={t(paradigms.p4.name)}
+                              stroke={paradigms.p4.color}
+                              fill={paradigms.p4.color}
                               fillOpacity={0.45}
                               animationDuration={400}
                             />
@@ -1143,10 +1201,10 @@ export default function UnifiedAtlas() {
                         </ResponsiveContainer>
                       </div>
                       <div className="mini-legend">
-                        <span><i style={{ background: '#60a5fa' }} />CNN</span>
-                        <span><i style={{ background: '#a78bfa' }} />Transformer</span>
-                        <span><i style={{ background: '#2dd4bf' }} />{t('Foundation Model')}</span>
-                        <span><i style={{ background: '#f472b6' }} />VLM / OV</span>
+                        <span><i style={{ background: paradigms.p1.color }} />{t(paradigms.p1.legend)}</span>
+                        <span><i style={{ background: paradigms.p2.color }} />{t(paradigms.p2.legend)}</span>
+                        <span><i style={{ background: paradigms.p3.color }} />{t(paradigms.p3.legend)}</span>
+                        <span><i style={{ background: paradigms.p4.color }} />{t(paradigms.p4.legend)}</span>
                       </div>
                     </div>
 
@@ -1410,7 +1468,7 @@ export default function UnifiedAtlas() {
               <rect width={svgWidth} height={svgHeight} fill="#080d18" />
 
               {/* Paradigm Era Header Bands */}
-              {ERA_BANDS.map((era) => {
+              {eraBands.map((era) => {
                 const x1 = Math.max(labelWidth + 10, xScale(Math.max(firstYear, era.start)));
                 const x2 = Math.min(svgWidth - 16, xScale(Math.min(lastYear + 1, era.end)));
                 if (x2 - x1 < 75) return null;
@@ -1951,6 +2009,8 @@ export default function UnifiedAtlas() {
 
       {/* STAGE 3: Institutional Year-by-Year Output & Quality Observatory */}
       <InstitutionAnalytics
+        key={domainSlug}
+        domainSlug={domainSlug}
         papers={timelinePapers}
         focusedInstitution={institutionFilter}
         onFocusInstitution={setInstitutionFilter}

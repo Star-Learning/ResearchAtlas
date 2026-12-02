@@ -82,6 +82,98 @@ const RULES: [RegExp, VenueMeta][] = [
     { acronym: 'TNNLS', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
   ],
   [
+    /transactions on knowledge and data engineering|\btkde\b/i,
+    { acronym: 'TKDE', tier: 'CCF-A & CAS Q1', isCcfA: true, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /journal of machine learning research|\bjmlr\b/i,
+    { acronym: 'JMLR', tier: 'CCF-A & CAS Q1', isCcfA: true, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /knowledge discovery and data mining|\bsigkdd\b|\bkdd\b/i,
+    { acronym: 'KDD', tier: 'CCF-A', isCcfA: true, isCasQ1: false, category: 'conference' },
+  ],
+  [
+    /proceedings of the vldb endowment|\bpvldb\b|\bvldb\b/i,
+    { acronym: 'VLDB', tier: 'CCF-A', isCcfA: true, isCasQ1: false, category: 'conference' },
+  ],
+  [
+    /management of data|\bsigmod\b/i,
+    { acronym: 'SIGMOD', tier: 'CCF-A', isCcfA: true, isCasQ1: false, category: 'conference' },
+  ],
+  [
+    /international conference on data engineering|\bicde\b/i,
+    { acronym: 'ICDE', tier: 'CCF-A', isCcfA: true, isCasQ1: false, category: 'conference' },
+  ],
+  [
+    /acm web conference|world wide web|\bwww\b/i,
+    { acronym: 'WWW', tier: 'CCF-A', isCcfA: true, isCasQ1: false, category: 'conference' },
+  ],
+  [
+    /research and development in information retrieval|\bsigir\b/i,
+    { acronym: 'SIGIR', tier: 'CCF-A', isCcfA: true, isCasQ1: false, category: 'conference' },
+  ],
+  [
+    /nature machine intelligence/i,
+    { acronym: 'Nat. Mach. Intell.', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on intelligent transportation systems|\btits\b/i,
+    { acronym: 'IEEE TITS', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on smart grid|\btsg\b/i,
+    { acronym: 'IEEE TSG', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on industrial informatics|\btii\b/i,
+    { acronym: 'IEEE TII', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on cybernetics|\btcyb\b/i,
+    { acronym: 'IEEE TCYB', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on systems,? man,? and cybernetics/i,
+    { acronym: 'IEEE TSMC', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /^applied energy$/i,
+    { acronym: 'Applied Energy', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /^knowledge-based systems$/i,
+    { acronym: 'KBS', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /^expert systems with applications$/i,
+    { acronym: 'ESWA', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /^information sciences$/i,
+    { acronym: 'InfoSci', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /^neural networks$/i,
+    { acronym: 'Neural Netw.', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /international journal of forecasting|\bijf\b/i,
+    { acronym: 'IJF', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on machine learning research|\btmlr\b/i,
+    { acronym: 'TMLR', tier: 'Top Venue', isCcfA: false, isCasQ1: false, category: 'journal' },
+  ],
+  [
+    /information and knowledge management|\bcikm\b/i,
+    { acronym: 'CIKM', tier: 'Top Venue', isCcfA: false, isCasQ1: false, category: 'conference' },
+  ],
+  [
+    /artificial intelligence and statistics|\baistats\b/i,
+    { acronym: 'AISTATS', tier: 'Top Venue', isCcfA: false, isCasQ1: false, category: 'conference' },
+  ],
+  [
     /european conference on computer vision|\beccv\b/i,
     { acronym: 'ECCV', tier: 'Top Venue', isCcfA: false, isCasQ1: false, category: 'conference' },
   ],

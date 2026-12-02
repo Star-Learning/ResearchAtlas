@@ -1,8 +1,17 @@
-import bibliography from '@/prisma/fixtures/bibliography.json';
-import taxonomy from '@/prisma/fixtures/taxonomy.json';
-import resources from '@/prisma/fixtures/resources.json';
+import rsBibliography from '@/prisma/fixtures/bibliography.json';
+import rsTaxonomy from '@/prisma/fixtures/taxonomy.json';
+import rsResources from '@/prisma/fixtures/resources.json';
+import tsfBibliography from '@/prisma/fixtures/tsf-bibliography.json';
+import tsfTaxonomy from '@/prisma/fixtures/tsf-taxonomy.json';
+import tsfResources from '@/prisma/fixtures/tsf-resources.json';
 import { classifyVenue, venueAcronym } from '@/lib/venues';
-import { ATLAS_UPDATE_META } from '@/lib/domains';
+import {
+  ATLAS_DOMAINS,
+  ATLAS_UPDATE_META,
+  getDomainEntry,
+  resolveDomainSlug,
+  type AtlasDomainSlug,
+} from '@/lib/domains';
 import type { AtlasData, Direction, Paper, Relation, Dataset, Benchmark, Method } from '@/lib/types';
 
 export interface InstitutionRef {
@@ -20,7 +29,18 @@ export interface EnrichedPaper extends Paper {
   institutions: InstitutionRef[];
 }
 
+export interface DomainCorpusSummary {
+  slug: AtlasDomainSlug;
+  paperCount: number;
+  institutionCount: number;
+  datasetCount: number;
+  benchmarkCount: number;
+  relationCount: number;
+  lastUpdated: string;
+}
+
 export interface OpenAtlasMeta {
+  domainSlug: AtlasDomainSlug;
   lastUpdated: string;
   edition: string;
   cadence: 'monthly';
@@ -28,6 +48,7 @@ export interface OpenAtlasMeta {
   sources: string[];
   institutionCount: number;
   papersWithInstitutions: number;
+  domainSummaries: Record<string, DomainCorpusSummary>;
 }
 
 export interface OpenAtlasData extends Omit<AtlasData, 'papers'> {
@@ -35,22 +56,57 @@ export interface OpenAtlasData extends Omit<AtlasData, 'papers'> {
   meta: OpenAtlasMeta;
 }
 
+interface RawFixtureBundle {
+  bibliography: {
+    checkedAt: string;
+    lastUpdated?: string;
+    papers: Array<Record<string, unknown>>;
+    relations: Array<Record<string, unknown>>;
+  };
+  taxonomy: Array<{
+    name: string;
+    color: string;
+    description: string;
+    children: string[];
+  }>;
+  resources: {
+    datasets: Array<Record<string, unknown>>;
+    benchmarks: Array<Record<string, unknown>>;
+    relations: Array<Record<string, unknown>>;
+  };
+}
+
+const FIXTURES: Record<AtlasDomainSlug, RawFixtureBundle> = {
+  'remote-sensing-image-segmentation': {
+    bibliography: rsBibliography as unknown as RawFixtureBundle['bibliography'],
+    taxonomy: rsTaxonomy as RawFixtureBundle['taxonomy'],
+    resources: rsResources as unknown as RawFixtureBundle['resources'],
+  },
+  'time-series-forecasting': {
+    bibliography: tsfBibliography as unknown as RawFixtureBundle['bibliography'],
+    taxonomy: tsfTaxonomy as RawFixtureBundle['taxonomy'],
+    resources: tsfResources as unknown as RawFixtureBundle['resources'],
+  },
+};
+
 const slugify = (v: string) =>
   v.toLowerCase().replaceAll('&', 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-let cached: OpenAtlasData | null = null;
+const cachedByDomain = new Map<AtlasDomainSlug, OpenAtlasData>();
+let cachedSummaries: Record<string, DomainCorpusSummary> | null = null;
 
-export function getOpenAtlas(): OpenAtlasData {
-  if (cached) return cached;
-
-  const domainId = 'dom-rs-segmentation';
+function buildBaseAtlas(domainSlug: AtlasDomainSlug): Omit<OpenAtlasData, 'meta'> & {
+  meta: Omit<OpenAtlasMeta, 'domainSummaries'>;
+} {
+  const entry = getDomainEntry(domainSlug);
+  const { bibliography, taxonomy, resources } = FIXTURES[domainSlug];
+  const domainId = entry.id;
   const domain = {
     id: domainId,
-    name: 'Remote Sensing Image Segmentation',
-    slug: 'remote-sensing-segmentation',
-    description:
-      'Open-source scientific knowledge atlas mapping remote sensing image segmentation across CCF-A conferences and CAS Q1 journals—unifying taxonomy constellations with multi-lane technical evolution.',
-    color: '#38BDF8',
+    name: entry.name,
+    slug: entry.slug,
+    description: entry.description,
+    color: entry.accent,
     visibility: 'PUBLIC',
   };
 
@@ -100,7 +156,7 @@ export function getOpenAtlas(): OpenAtlasData {
   const paperByShort = new Map<string, EnrichedPaper>();
   const papers: EnrichedPaper[] = [];
 
-  (bibliography.papers as Array<Record<string, unknown>>).forEach((raw, idx) => {
+  bibliography.papers.forEach((raw, idx) => {
     const shortTitle = String(raw.shortTitle || `Paper-${idx + 1}`);
     const id = 'pap-' + slugify(shortTitle) + '-' + idx;
     const dirNames = Array.isArray(raw.directions) ? (raw.directions as string[]) : [];
@@ -155,7 +211,7 @@ export function getOpenAtlas(): OpenAtlasData {
   });
 
   const datasetByName = new Map<string, Dataset>();
-  const datasets: Dataset[] = (resources.datasets as Array<Record<string, unknown>>).map((raw) => {
+  const datasets: Dataset[] = resources.datasets.map((raw) => {
     const name = String(raw.name);
     const id = 'ds-' + slugify(name);
     const linkedRaw = Array.isArray(raw.papers) ? (raw.papers as [string, string][]) : [];
@@ -170,16 +226,19 @@ export function getOpenAtlas(): OpenAtlasData {
         if (!p.datasetIds.includes(id)) p.datasetIds.push(id);
       }
     }
-    // Also auto-link papers whose title or abstract explicitly mentions this landmark dataset name
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const dsRegex = new RegExp(`\\b${escaped}\\b`, name.length <= 4 ? '' : 'i');
-    for (const p of papers) {
-      if (paperIds.includes(p.id)) continue;
-      const text = p.title + ' ' + (p.abstract || '');
-      if (dsRegex.test(text)) {
-        paperIds.push(p.id);
-        paperUsage.push({ paperId: p.id, usage: 'Referenced / evaluated in paper' });
-        if (!p.datasetIds.includes(id)) p.datasetIds.push(id);
+    // Auto-link papers whose title or abstract mentions the primary dataset token
+    const baseToken = name.split('(')[0].trim();
+    if (baseToken.length >= 3 && !/^(weather|traffic)$/i.test(baseToken)) {
+      const escaped = baseToken.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const dsRegex = new RegExp(`\\b${escaped}\\b`, baseToken.length <= 4 ? '' : 'i');
+      for (const p of papers) {
+        if (paperIds.includes(p.id)) continue;
+        const text = p.title + ' ' + (p.abstract || '');
+        if (dsRegex.test(text)) {
+          paperIds.push(p.id);
+          paperUsage.push({ paperId: p.id, usage: 'Referenced / evaluated in paper' });
+          if (!p.datasetIds.includes(id)) p.datasetIds.push(id);
+        }
       }
     }
 
@@ -197,7 +256,12 @@ export function getOpenAtlas(): OpenAtlasData {
       geographicCoverage: typeof raw.geographicCoverage === 'string' ? raw.geographicCoverage : null,
       url: typeof raw.officialSource === 'string' ? raw.officialSource : null,
       officialSource: typeof raw.officialSource === 'string' ? raw.officialSource : null,
-      metadataSource: typeof raw.metadataSource === 'string' ? raw.metadataSource : (typeof raw.officialSource === 'string' ? raw.officialSource : null),
+      metadataSource:
+        typeof raw.metadataSource === 'string'
+          ? raw.metadataSource
+          : typeof raw.officialSource === 'string'
+            ? raw.officialSource
+            : null,
       verificationStatus: 'VERIFIED',
       paperIds,
       paperUsage,
@@ -206,7 +270,7 @@ export function getOpenAtlas(): OpenAtlasData {
     return ds;
   });
 
-  const benchmarks: Benchmark[] = (resources.benchmarks as Array<Record<string, unknown>>).map((raw) => {
+  const benchmarks: Benchmark[] = resources.benchmarks.map((raw) => {
     const name = String(raw.name);
     const id = 'bm-' + slugify(name);
     const dsNames = Array.isArray(raw.datasets) ? (raw.datasets as string[]) : [];
@@ -215,7 +279,6 @@ export function getOpenAtlas(): OpenAtlasData {
     const paperIds = new Set<string>(
       pNames.map((n) => paperByShort.get(n)?.id).filter((x): x is string => Boolean(x)),
     );
-    // Include papers linked to the benchmark's primary datasets
     for (const dName of dsNames) {
       const ds = datasetByName.get(dName);
       if (ds?.paperIds) {
@@ -236,11 +299,7 @@ export function getOpenAtlas(): OpenAtlasData {
     };
   });
 
-  // Merge technical relations (resources.json) + verified OpenAlex/Crossref citation relations (bibliography.json)
-  const rawEdges = [
-    ...(resources.relations as Array<Record<string, unknown>>),
-    ...(bibliography.relations as Array<Record<string, unknown>>),
-  ];
+  const rawEdges = [...resources.relations, ...bibliography.relations];
   const relSeen = new Set<string>();
   const relations: Relation[] = [];
   rawEdges.forEach((raw, idx) => {
@@ -256,18 +315,9 @@ export function getOpenAtlas(): OpenAtlasData {
       sourcePaperId: src.id,
       targetPaperId: tgt.id,
       relationType: type,
-      evidence:
-        type === 'CITES'
-          ? null
-          : typeof raw.evidence === 'string'
-            ? raw.evidence
-            : null,
+      evidence: type === 'CITES' ? null : typeof raw.evidence === 'string' ? raw.evidence : null,
       evidenceSource:
-        type === 'CITES'
-          ? null
-          : typeof raw.evidenceSource === 'string'
-            ? raw.evidenceSource
-            : null,
+        type === 'CITES' ? null : typeof raw.evidenceSource === 'string' ? raw.evidenceSource : null,
       confidence: type === 'CITES' ? 1 : 0.95,
       verificationStatus: 'VERIFIED',
       visibility: 'PUBLIC',
@@ -284,9 +334,8 @@ export function getOpenAtlas(): OpenAtlasData {
       for (const inst of p.institutions) uniqueInsts.add(inst.name);
     }
   }
-  const bibMeta = bibliography as { lastUpdated?: string; checkedAt?: string };
 
-  cached = {
+  return {
     user: null,
     domainId,
     domains: [domain],
@@ -303,7 +352,8 @@ export function getOpenAtlas(): OpenAtlasData {
     snapshots: [],
     imports: [],
     meta: {
-      lastUpdated: bibMeta.lastUpdated || ATLAS_UPDATE_META.lastUpdated,
+      domainSlug,
+      lastUpdated: bibliography.lastUpdated || ATLAS_UPDATE_META.lastUpdated,
       edition: ATLAS_UPDATE_META.edition,
       cadence: ATLAS_UPDATE_META.cadence,
       nextScheduledUpdate: ATLAS_UPDATE_META.nextScheduledUpdate,
@@ -312,6 +362,41 @@ export function getOpenAtlas(): OpenAtlasData {
       papersWithInstitutions,
     },
   };
+}
 
-  return cached;
+export function getDomainSummaries(): Record<string, DomainCorpusSummary> {
+  if (cachedSummaries) return cachedSummaries;
+  const summaries: Record<string, DomainCorpusSummary> = {};
+  for (const d of ATLAS_DOMAINS) {
+    if (d.status !== 'active') continue;
+    const built = cachedByDomain.get(d.slug) || buildBaseAtlas(d.slug);
+    summaries[d.slug] = {
+      slug: d.slug,
+      paperCount: built.papers.length,
+      institutionCount: built.meta.institutionCount,
+      datasetCount: built.datasets.length,
+      benchmarkCount: built.benchmarks.length,
+      relationCount: built.relations.length,
+      lastUpdated: built.meta.lastUpdated,
+    };
+  }
+  cachedSummaries = summaries;
+  return summaries;
+}
+
+export function getOpenAtlas(domainSlug?: string | null): OpenAtlasData {
+  const slug = resolveDomainSlug(domainSlug);
+  const existing = cachedByDomain.get(slug);
+  if (existing) return existing;
+
+  const base = buildBaseAtlas(slug);
+  const full: OpenAtlasData = {
+    ...base,
+    meta: {
+      ...base.meta,
+      domainSummaries: getDomainSummaries(),
+    },
+  };
+  cachedByDomain.set(slug, full);
+  return full;
 }

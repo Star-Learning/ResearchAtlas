@@ -4644,3 +4644,61 @@ html {
     margin-left: 0;
   }
 }
+
+/* Inline Domain Switcher on Catalog Pages (/papers, /datasets, /benchmarks) */
+.domain-inline-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.domain-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.domain-inline-pill:hover {
+  border-color: rgba(125, 211, 252, 0.48);
+  color: #f8fafc;
+}
+
+.domain-inline-pill.is-active {
+  border-color: rgba(56, 189, 248, 0.62);
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.32), rgba(30, 41, 59, 0.88));
+  color: #f8fafc;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+}
+
+.domain-inline-pill em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.domain-inline-pill.is-active em {
+  background: rgba(56, 189, 248, 0.22);
+  color: #bae6fd;
+}
+
+.domain-inline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Building2,
   ChevronLeft,
@@ -13,6 +13,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useOpenAtlas } from '@/components/layout/open-context';
+import { DomainInlineSwitch } from '@/components/viz/DomainSelector';
 import {
   CopyButton,
   Empty,
@@ -26,7 +27,7 @@ type TierKey = 'all' | 'ccf-a' | 'cas-q1' | 'code';
 
 export default function OpenPapers() {
   const { t, term, number: formatNumber } = useLocale();
-  const { data, openPaper } = useOpenAtlas();
+  const { data, domainSlug, setDomainSlug, openPaper } = useOpenAtlas();
 
   const [q, setQ] = useState('');
   const [tier, setTier] = useState<TierKey>('all');
@@ -39,6 +40,15 @@ export default function OpenPapers() {
   const [fmt, setFmt] = useState('bibtex');
   const [page, setPage] = useState(1);
   const pageSize = 20;
+
+  useEffect(() => {
+    setQ('');
+    setTier('all');
+    setDir('');
+    setMethod('');
+    setVenue('');
+    setPage(1);
+  }, [domainSlug]);
 
   const venueOptions = useMemo(() => {
     const map = new Map<string, number>();
@@ -109,6 +119,7 @@ export default function OpenPapers() {
   const exportHref =
     '/api/export?' +
     new URLSearchParams({
+      domain: domainSlug,
       format: fmt,
       ...(q ? { q } : {}),
       ...(dir ? { directionId: dir } : {}),
@@ -130,6 +141,11 @@ export default function OpenPapers() {
               { count: formatNumber(data.papers.length) },
             )}
           </p>
+          <DomainInlineSwitch
+            activeSlug={domainSlug}
+            onSelectDomain={setDomainSlug}
+            domainSummaries={data.meta?.domainSummaries}
+          />
         </div>
         <div className="actions">
           <select

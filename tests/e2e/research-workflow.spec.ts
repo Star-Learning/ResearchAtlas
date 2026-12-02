@@ -12,15 +12,21 @@ test('Open-source Domain Selector, Knowledge Graph, Zero-Jitter Timeline, Instit
     await page.goto('/dashboard');
     await expect(page).toHaveURL(/\/$/);
 
-    await expect(page.getByText(/2026-12-02/).first()).toBeVisible();
+    await expect(page.getByText(/Updated 202\d-\d{2}-\d{2}/).first()).toBeVisible();
     await expect(page.getByTestId('github-link')).toHaveAttribute(
       'href',
       'https://github.com/Star-Learning/ResearchAtlas',
     );
     await page.getByTestId('domain-selector-btn').click();
     await expect(page.getByRole('listbox', { name: /Select research domain/i })).toBeVisible();
-    await expect(page.getByText('Time Series Forecasting')).toBeVisible();
-    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('domain-option-time-series-forecasting')).toBeVisible();
+    await page.getByTestId('domain-option-time-series-forecasting').click();
+    await expect(page.getByTestId('domain-selector-btn')).toContainText('Time Series Forecasting');
+    await expect(page.getByText(/PatchTST|Informer|Autoformer/).first()).toBeVisible();
+    // Switch back to Remote Sensing Image Segmentation for the remaining workflow checks
+    await page.getByTestId('domain-selector-btn').click();
+    await page.getByTestId('domain-option-remote-sensing-image-segmentation').click();
+    await expect(page.getByTestId('domain-selector-btn')).toContainText('Remote Sensing Image Segmentation');
   });
 
   await test.step('Unique visitor, total visits (人次), & like counts persist across reloads', async () => {

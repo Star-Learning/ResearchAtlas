@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Long-Term & Transformer Forecasting",
+    "color": "#38BDF8",
+    "description": "Long-horizon sequence modeling with sparse attention, series decomposition, patching, and variate-inverted Transformers designed to capture long-range temporal dependencies and cross-channel interactions.",
+    "children": [
+      "Sparse & Decomposition Transformers",
+      "Patch & Channel-Independent Transformers",
+      "Inverted & Multivariate Transformers",
+      "Hierarchical & Multi-Scale Transformers"
+    ]
+  },
+  {
+    "name": "Linear, MLP & Spectral Architectures",
+    "color": "#A78BFA",
+    "description": "Lightweight linear projections, multi-scale MLP mixers, temporal convolutional networks, and Fourier/Koopman frequency-domain operators delivering strong accuracy with high efficiency.",
+    "children": [
+      "Linear & Decomposition Models",
+      "MLP Mixers & Multi-Scale Mixing",
+      "Temporal Convolutional Networks",
+      "Frequency & Spectral Forecasting"
+    ]
+  },
+  {
+    "name": "Spatio-Temporal & Graph Forecasting",
+    "color": "#2DD4BF",
+    "description": "Joint modeling of spatial topology and temporal dynamics via graph neural networks, adaptive adjacency learning, and spatio-temporal transformers across traffic, urban mobility, energy grids, and weather.",
+    "children": [
+      "Traffic & Urban Spatio-Temporal GNNs",
+      "Adaptive & Dynamic Graph Forecasting",
+      "Spatio-Temporal Transformers",
+      "Weather, Climate & Energy Grids"
+    ]
+  },
+  {
+    "name": "Foundation Models & LLM Forecasting",
+    "color": "#F472B6",
+    "description": "Large-scale pretrained time series foundation models, universal zero-shot forecasters, Mixture-of-Experts architectures, and cross-modal LLM reprogramming for general-purpose temporal prediction.",
+    "children": [
+      "Time Series Foundation Models",
+      "Zero-Shot & Universal Forecasting",
+      "LLM-based & Multimodal Forecasting",
+      "Mixture-of-Experts Forecasting"
+    ]
+  },
+  {
+    "name": "Probabilistic, Diffusion & State-Space",
+    "color": "#FBBF24",
+    "description": "Uncertainty-aware probabilistic forecasting, generative diffusion models, selective state-space (Mamba) architectures, and non-stationary distribution-shift adaptation.",
+    "children": [
+      "Probabilistic & Quantile Forecasting",
+      "Diffusion & Generative Forecasting",
+      "State-Space & Mamba Forecasting",
+      "Non-Stationarity & Distribution Shift"
+    ]
+  },
+  {
+    "name": "Benchmarks, Datasets & Evaluation",
+    "color": "#60A5FA",
+    "description": "Standardized long-horizon, spatio-temporal, probabilistic, and zero-shot time series corpora, leakage-free evaluation protocols, and multi-domain forecasting leaderboards.",
+    "children": [
+      "Long-Horizon Forecasting Benchmarks",
+      "Zero-Shot & Foundation Benchmarks",
+      "Spatio-Temporal Traffic Benchmarks",
+      "Multivariate Domain Corpora"
+    ]
+  }
+]

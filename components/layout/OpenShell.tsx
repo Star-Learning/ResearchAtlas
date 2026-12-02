@@ -18,7 +18,15 @@ import {
   Users,
 } from 'lucide-react';
 import type { OpenAtlasData } from '@/lib/open-atlas';
-import { ATLAS_REPO_SLUG, ATLAS_REPO_URL, ATLAS_UPDATE_META } from '@/lib/domains';
+import {
+  ATLAS_REPO_SLUG,
+  ATLAS_REPO_URL,
+  ATLAS_UPDATE_META,
+  DEFAULT_DOMAIN_SLUG,
+  getDomainEntry,
+  resolveDomainSlug,
+  type AtlasDomainSlug,
+} from '@/lib/domains';
 import { endpoint } from '@/lib/ui';
 import { Brand } from '@/components/shared/Brand';
 import { LanguageSwitch, useLocale } from '@/components/shared/Language';
@@ -40,20 +48,42 @@ const OpenPaperDrawer = dynamic(
 
 export type OpenSection = 'atlas' | 'papers' | 'datasets' | 'benchmarks';
 
-let cachedAtlas: OpenAtlasData | null = null;
-let inflightAtlas: Promise<OpenAtlasData> | null = null;
+const DOMAIN_STORAGE_KEY = 'research-atlas-domain';
+const cachedAtlasByDomain = new Map<AtlasDomainSlug, OpenAtlasData>();
+const inflightAtlasByDomain = new Map<AtlasDomainSlug, Promise<OpenAtlasData>>();
 let cachedEngagement: EngagementState | null = null;
 let inflightVisit: Promise<EngagementState> | null = null;
 
-function loadAtlas(): Promise<OpenAtlasData> {
-  if (cachedAtlas) return Promise.resolve(cachedAtlas);
-  if (!inflightAtlas) {
-    inflightAtlas = endpoint('/api/atlas').then((d: OpenAtlasData) => {
-      cachedAtlas = d;
+function readInitialDomainSlug(): AtlasDomainSlug {
+  if (typeof window === 'undefined') return DEFAULT_DOMAIN_SLUG;
+  const fromUrl = new URLSearchParams(window.location.search).get('domain');
+  if (fromUrl) return resolveDomainSlug(fromUrl);
+  try {
+    const saved = window.localStorage.getItem(DOMAIN_STORAGE_KEY);
+    if (saved) return resolveDomainSlug(saved);
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_DOMAIN_SLUG;
+}
+
+function loadAtlas(slug: AtlasDomainSlug): Promise<OpenAtlasData> {
+  const existing = cachedAtlasByDomain.get(slug);
+  if (existing) return Promise.resolve(existing);
+  let pending = inflightAtlasByDomain.get(slug);
+  if (!pending) {
+    const url =
+      slug === DEFAULT_DOMAIN_SLUG
+        ? '/api/atlas'
+        : `/api/atlas?domain=${encodeURIComponent(slug)}`;
+    pending = endpoint(url).then((d: OpenAtlasData) => {
+      cachedAtlasByDomain.set(slug, d);
+      inflightAtlasByDomain.delete(slug);
       return d;
     });
+    inflightAtlasByDomain.set(slug, pending);
   }
-  return inflightAtlas;
+  return pending;
 }
 
 function recordVisitOnce(): Promise<EngagementState> {
@@ -100,8 +130,14 @@ const navItems = [
 ] as const;
 
 export function OpenShell({ section }: { section: OpenSection }) {
-  const { t, term, number: formatNumber } = useLocale();
-  const [data, setData] = useState<OpenAtlasData | null>(cachedAtlas);
+  const { locale, t, term, number: formatNumber } = useLocale();
+  const isZh = locale === 'zh-CN';
+  const [domainSlug, setDomainSlugState] = useState<AtlasDomainSlug>(DEFAULT_DOMAIN_SLUG);
+  const [hydratedDomain, setHydratedDomain] = useState(false);
+  const [data, setData] = useState<OpenAtlasData | null>(
+    () => cachedAtlasByDomain.get(DEFAULT_DOMAIN_SLUG) || null,
+  );
+  const [switchingDomain, setSwitchingDomain] = useState(false);
   const [engagement, setEngagement] = useState<EngagementState | null>(cachedEngagement);
   const [liking, setLiking] = useState(false);
   const [err, setErr] = useState('');
@@ -110,15 +146,54 @@ export function OpenShell({ section }: { section: OpenSection }) {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
+    const initial = readInitialDomainSlug();
+    setDomainSlugState(initial);
+    setHydratedDomain(true);
+  }, []);
+
+  const setDomainSlug = (next: AtlasDomainSlug) => {
+    const resolved = resolveDomainSlug(next);
+    setDomainSlugState(resolved);
+    setPaperId('');
+    try {
+      window.localStorage.setItem(DOMAIN_STORAGE_KEY, resolved);
+      const url = new URL(window.location.href);
+      if (resolved === DEFAULT_DOMAIN_SLUG) {
+        url.searchParams.delete('domain');
+      } else {
+        url.searchParams.set('domain', resolved);
+      }
+      url.searchParams.delete('direction');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    } catch {
+      // ignore history/storage errors
+    }
+  };
+
+  useEffect(() => {
+    if (!hydratedDomain) return;
     let active = true;
-    loadAtlas().then(
-      (d) => {
-        if (active) setData(d);
-      },
-      (e: Error) => {
-        if (active) setErr(e.message);
-      },
-    );
+    const cached = cachedAtlasByDomain.get(domainSlug);
+    if (cached) {
+      setData(cached);
+      setSwitchingDomain(false);
+    } else {
+      setSwitchingDomain(true);
+      loadAtlas(domainSlug).then(
+        (d) => {
+          if (active) {
+            setData(d);
+            setSwitchingDomain(false);
+          }
+        },
+        (e: Error) => {
+          if (active) {
+            setErr(e.message);
+            setSwitchingDomain(false);
+          }
+        },
+      );
+    }
     recordVisitOnce().then(
       (snap) => {
         if (active) setEngagement(snap);
@@ -130,7 +205,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [domainSlug, hydratedDomain]);
 
   const toggleLike = async () => {
     if (liking) return;
@@ -214,7 +289,12 @@ export function OpenShell({ section }: { section: OpenSection }) {
     };
   }, [data, qLower, term]);
 
+  const activeDomainEntry = getDomainEntry(domainSlug);
   const lastUpdated = data?.meta?.lastUpdated || ATLAS_UPDATE_META.lastUpdated;
+  const domainQuery =
+    domainSlug === DEFAULT_DOMAIN_SLUG
+      ? ''
+      : `?domain=${encodeURIComponent(domainSlug)}`;
 
   return (
     <div className="open-shell">
@@ -222,7 +302,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
       <header className="open-header">
         <div className="open-header-inner">
           <div className="open-brand-group">
-            <Link href="/" className="open-brand-wrap">
+            <Link href={'/' + domainQuery} className="open-brand-wrap">
               <Brand />
             </Link>
             <span
@@ -252,7 +332,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
               return (
                 <Link
                   key={id}
-                  href={href}
+                  href={href + domainQuery}
                   className={'open-nav-item ' + (isActive ? 'active' : '')}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -291,7 +371,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
             </button>
             <a
               className="btn open-bib-btn"
-              href="/api/export?format=bibtex"
+              href={`/api/export?format=bibtex&domain=${encodeURIComponent(domainSlug)}`}
               download
               title={t('Download full BibTeX bibliography')}
             >
@@ -318,7 +398,16 @@ export function OpenShell({ section }: { section: OpenSection }) {
       <main className="open-main">
         {data ? (
           <OpenAtlasContext.Provider
-            value={{ data, openPaper: setPaperId, engagement, toggleLike, liking }}
+            value={{
+              data,
+              domainSlug,
+              setDomainSlug,
+              switchingDomain,
+              openPaper: setPaperId,
+              engagement,
+              toggleLike,
+              liking,
+            }}
           >
             <motion.div
               key={section}
@@ -354,7 +443,8 @@ export function OpenShell({ section }: { section: OpenSection }) {
 
       <footer className="open-footer">
         <span className="open-footer-left">
-          <strong>{t('Research Atlas')}</strong> · {term('Remote Sensing Image Segmentation')}
+          <strong>{t('Research Atlas')}</strong> ·{' '}
+          {isZh ? activeDomainEntry.nameZh : activeDomainEntry.name}
           <em className="open-footer-update">
             <CalendarClock size={12} />
             {t('Last updated {date} · Updated monthly', { date: lastUpdated })}
@@ -427,7 +517,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
             <input
               aria-label={t('Search pages and papers')}
               autoFocus
-              placeholder={t('Search papers, authors, venues (CVPR, TGRS, ISPRS…) or DOI…')}
+              placeholder={t(activeDomainEntry.searchPlaceholder)}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -436,7 +526,13 @@ export function OpenShell({ section }: { section: OpenSection }) {
             {searchResults.directions.map((d) => (
               <Link
                 key={'dir-' + d.id}
-                href={'/?direction=' + encodeURIComponent(d.id)}
+                href={
+                  '/?' +
+                  new URLSearchParams({
+                    ...(domainSlug !== DEFAULT_DOMAIN_SLUG ? { domain: domainSlug } : {}),
+                    direction: d.id,
+                  }).toString()
+                }
                 className="cmd-row-link"
                 onClick={() => setSearchOpen(false)}
               >
@@ -448,7 +544,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
             {searchResults.datasets.map((ds) => (
               <Link
                 key={'ds-' + ds.id}
-                href="/datasets"
+                href={'/datasets' + domainQuery}
                 className="cmd-row-link"
                 onClick={() => setSearchOpen(false)}
               >

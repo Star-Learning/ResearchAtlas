@@ -10,9 +10,10 @@
 
 Open-source, zero-login scientific literature knowledge atlas for researchers — unifying an interactive **Research Landscape Knowledge Graph**, **Multi-Lane Technical Evolution Timeline**, **Institutional Output & Quality Analytics**, and browsable **Papers**, **Datasets**, and **Benchmarks** catalogs.
 
-- **Active domain**: Remote Sensing Image Segmentation (`773` verified CCF-A & CAS Q1 papers · `6,951` citation & technical evolution links · `586` verified institutions · `16` datasets · `10` benchmarks)
-- **Upcoming domain slot**: Time Series Forecasting (modular multi-domain selector in `lib/domains.ts`)
-- **Monthly corpus sync**: Automated via `.github/workflows/monthly-update.yml`
+- **Active domains (2 live, switchable in-app)**:
+  - **Remote Sensing Image Segmentation**: `773` verified CCF-A & CAS Q1 papers · `6,951` citation & lineage links · `586` verified institutions · `16` datasets · `10` benchmarks
+  - **Time Series Forecasting**: `619` verified CCF-A / ICLR / CAS Q1 papers · `6,151` citation & lineage links · `495` verified institutions · `14` datasets · `10` benchmarks
+- **Monthly corpus sync**: Automated for both domains via `.github/workflows/monthly-update.yml`
 - **Permanent engagement metrics**: Unique **Visitors** (deduplicated), total **Visits** (person-times), and **Likes** persisted independently of code releases via **Cloudflare D1** (or Upstash Redis / local disk fallback) and dynamically reflected in the README badges above
 
 ## Run locally (Cloudflare Workers runtime via vinext)
