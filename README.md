@@ -138,13 +138,19 @@
 
 ```mermaid
 flowchart LR
-  S["6 Official Sources<br/>CVF · ECVA · NeurIPS/PMLR/IJCAI<br/>arXiv · Crossref · OpenAlex"] --> H["Monthly 6-Source Sweeps<br/>& Institution Enrichment"]
-  H --> F["Verified Fixtures<br/>prisma/fixtures/*.json"]
-  F --> B["Static Atlas Compiler<br/>npm run build:atlas"]
-  B --> A["Edge Static JSON Assets<br/>public/atlas/&lt;slug&gt;.json<br/>(162–916 KB gzip)"]
-  A --> CF["Cloudflare Workers<br/>vinext + env.ASSETS"]
-  A --> MS["ModelScope Studio<br/>Docker Mirror (国内直连)"]
-  CF <--> D1[("Cloudflare D1<br/>Permanent Visitors / Visits / Likes")]
+  S["6 Official Sources\nCVF · ECVA · NeurIPS / PMLR / IJCAI\narXiv · Crossref · OpenAlex"]
+  H["Monthly 6-Source Sweeps\nInstitution and Lineage Sync"]
+  F["Verified Fixtures\nprisma/fixtures JSON"]
+  B["Static Atlas Compiler\nnpm run build:atlas"]
+  A["Edge Static Assets\npublic/atlas/slug.json\n162-916 KB gzip"]
+  CF["Cloudflare Workers\nvinext + env.ASSETS"]
+  MS["ModelScope Studio\nDocker Mirror (国内直连)"]
+  D1[("Cloudflare D1\nPermanent Visitors / Visits / Likes")]
+
+  S --> H --> F --> B --> A
+  A --> CF
+  A --> MS
+  CF <--> D1
   MS <--> D1
 ```
 
