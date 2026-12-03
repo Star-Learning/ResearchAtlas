@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Satellite Video Moving Object Detection",
+    "color": "#38BDF8",
+    "description": "Detecting extremely small, low-contrast moving vehicles, ships, and aircraft across gigapixel Jilin-1 and SkySat satellite videos via spatio-temporal difference and motion modeling.",
+    "children": [
+      "Tiny Moving Target Detection (MOVD)",
+      "Background Modeling & Temporal Difference",
+      "Motion-Appearance Joint Satellite Video Nets"
+    ]
+  },
+  {
+    "name": "Satellite Video Single & Multi-Object Tracking",
+    "color": "#A78BFA",
+    "description": "Long-term tracking and trajectory association of low-resolution moving targets in satellite video under camera jitter, occlusion, and dense traffic corridors.",
+    "children": [
+      "Satellite Video Single Object Tracking (Sat-SOT)",
+      "Satellite Video Multi-Object Tracking (Sat-MOT)",
+      "Motion-Prior & Cross-Frame Association"
+    ]
+  },
+  {
+    "name": "UAV & Drone Single Object Tracking",
+    "color": "#2DD4BF",
+    "description": "Real-time Siamese, Transformer, and correlation-filter visual trackers engineered for onboard UAV processors under rapid viewpoint shifts, scale changes, and occlusion.",
+    "children": [
+      "Siamese & Correlation-Filter UAV Trackers",
+      "Transformer & Vision-Language UAV Tracking",
+      "Lightweight Onboard Real-Time UAV Tracking",
+      "Nighttime & Low-Light Aerial Tracking"
+    ]
+  },
+  {
+    "name": "UAV Multi-Object, RGB-T & Anti-UAV Tracking",
+    "color": "#F472B6",
+    "description": "Multi-object tracking from moving drones (VisDrone-MOT), RGB-Thermal dual-modality aerial tracking, and counter-UAS infrared/visible Anti-UAV detection and tracking.",
+    "children": [
+      "UAV Multi-Object Tracking (Drone-MOT)",
+      "RGB-Thermal (RGB-T) Aerial Tracking",
+      "Anti-UAV & Counter-Drone Tracking"
+    ]
+  },
+  {
+    "name": "Multi-Drone Collaborative & Video Understanding",
+    "color": "#FBBF24",
+    "description": "Cross-camera multi-drone cooperative perception, aerial video segmentation, satellite video super-resolution, and dynamic scene understanding.",
+    "children": [
+      "Multi-UAV Collaborative Perception & Tracking",
+      "Aerial Video Segmentation & Action Analysis",
+      "Satellite Video Enhancement & Stabilization"
+    ]
+  },
+  {
+    "name": "Satellite Video & UAV Tracking Benchmarks",
+    "color": "#60A5FA",
+    "description": "Standardized Jilin-1 satellite video tracking, oblique UAV SOT/MOT, thermal nighttime, and Anti-UAV evaluation datasets.",
+    "children": [
+      "Satellite Video Detection & Tracking Benchmarks",
+      "UAV SOT & MOT Benchmarks",
+      "Anti-UAV & Thermal Tracking Benchmarks"
+    ]
+  }
+]

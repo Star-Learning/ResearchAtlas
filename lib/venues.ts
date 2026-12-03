@@ -134,6 +134,50 @@ const RULES: [RegExp, VenueMeta][] = [
     { acronym: 'Nat. Mach. Intell.', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
   ],
   [
+    /nature communications/i,
+    { acronym: 'Nat. Commun.', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /nature geoscience/i,
+    { acronym: 'Nat. Geosci.', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /nature ecology\s*&\s*evolution/i,
+    { acronym: 'Nat. Ecol. Evol.', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /^nature$/i,
+    { acronym: 'Nature', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /^science$/i,
+    { acronym: 'Science', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /earth system science data|\bessd\b/i,
+    { acronym: 'ESSD', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /journal of advances in modeling earth systems|\bjames\b/i,
+    { acronym: 'JAMES', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /geophysical research letters|\bgrl\b/i,
+    { acronym: 'GRL', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /computers and electronics in agriculture|\bcompag\b/i,
+    { acronym: 'COMPAG', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on aerospace and electronic systems|\btaes\b/i,
+    { acronym: 'IEEE TAES', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on visualization and computer graphics|\btvcg\b/i,
+    { acronym: 'IEEE TVCG', tier: 'CCF-A & CAS Q1', isCcfA: true, isCasQ1: true, category: 'journal' },
+  ],
+  [
     /transactions on intelligent transportation systems|\btits\b/i,
     { acronym: 'IEEE TITS', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
   ],

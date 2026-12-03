@@ -1,0 +1,242 @@
+{
+  "datasets": [
+    {
+      "name": "CVUSA & CVACT",
+      "category": "Cross-View Geo-Localization Benchmarks",
+      "description": "Canonical ground-to-satellite cross-view geo-localization benchmarks pairing 360° street-view panoramas with north-aligned overhead satellite tiles across rural/suburban USA (CVUSA, 44K pairs) and Canberra, Australia (CVACT, 128K pairs).",
+      "modality": "360° Street-View Panorama + Overhead Satellite RGB",
+      "resolution": "Oriented ground panoramas paired with ~0.12–0.6 m satellite tiles",
+      "numberOfImages": 128334,
+      "classes": ["aligned ground–satellite location pairs"],
+      "annotationType": "GPS coordinates & camera orientation alignment",
+      "geographicCoverage": "United States (CVUSA) & Canberra, Australia (CVACT)",
+      "officialSource": "https://github.com/Liumouliu/OriCNN",
+      "papers": [
+        ["CVACT", "Introducing publication (CVACT)"],
+        ["CVM-Net", "Foundational NetVLAD CVGL evaluation"],
+        ["SAFA", "Polar transform & spatial-aware benchmark"],
+        ["DSM (CVGL)", "Joint location & orientation estimation benchmark"],
+        ["L2LTR", "Layer-to-layer Transformer CVGL benchmark"],
+        ["TransGeo", "Pure Transformer CVGL evaluation"],
+        ["Sample4Geo", "Symmetric InfoNCE SOTA benchmark"]
+      ]
+    },
+    {
+      "name": "VIGOR",
+      "category": "Cross-View Geo-Localization Benchmarks",
+      "description": "Large-scale urban cross-view geo-localization benchmark across four US cities breaking the one-to-one center-aligned assumption with seamless satellite grids and meter-level offset regression.",
+      "modality": "Urban Street-View Panorama + Seamless Satellite Grid",
+      "resolution": "0.11 m satellite patches (90,618 satellite / 105,214 street images)",
+      "numberOfImages": 105214,
+      "classes": ["same-area split", "cross-area split", "meter-level localization"],
+      "annotationType": "Continuous GPS offsets & overlapping positive satellite tiles",
+      "geographicCoverage": "New York, Seattle, San Francisco & Chicago",
+      "officialSource": "https://github.com/Jeff-Zilence/VIGOR",
+      "papers": [
+        ["VIGOR", "Introducing publication"],
+        ["TransGeo", "Same-area & cross-area Transformer evaluation"],
+        ["SliceMatch", "Geometry-guided cross-view 3-DoF pose benchmark"],
+        ["Sample4Geo", "Cross-area retrieval & localization benchmark"]
+      ]
+    },
+    {
+      "name": "University-1652",
+      "category": "Drone Localization Benchmarks",
+      "description": "First multi-view multi-source drone-based geo-localization benchmark containing 1,652 university buildings across 72 universities worldwide captured from drone, satellite, and ground viewpoints.",
+      "modality": "Oblique Drone + Satellite + Ground Views",
+      "resolution": "Multi-view 512 × 512 building-centered imagery",
+      "numberOfImages": 50218,
+      "classes": ["1,652 distinct university building landmarks"],
+      "annotationType": "Cross-view building IDs for Drone→Satellite & Satellite→Drone tasks",
+      "geographicCoverage": "72 universities worldwide",
+      "officialSource": "https://github.com/layumi/University1652-Baseline",
+      "papers": [
+        ["University-1652", "Introducing publication"],
+        ["LPN", "Square-ring local pattern partition benchmark"],
+        ["FSRA", "Transformer region-alignment UAV benchmark"],
+        ["Sample4Geo", "Hard-negative drone-satellite CVGL benchmark"]
+      ]
+    },
+    {
+      "name": "SUES-200",
+      "category": "Drone Localization Benchmarks",
+      "description": "Real-world multi-altitude drone–satellite cross-view benchmark collected across 200 scenes at four flight heights (150 m, 200 m, 250 m, 300 m) covering parks, lakes, campuses, and urban blocks.",
+      "modality": "Multi-Height Real UAV RGB + Satellite RGB",
+      "resolution": "Four flight altitudes (150 m–300 m)",
+      "numberOfImages": 24120,
+      "classes": ["200 multi-height real-world aerial scenes"],
+      "annotationType": "Altitude-tagged drone-satellite cross-view pairs",
+      "geographicCoverage": "Shanghai University of Engineering Science & surrounding urban areas",
+      "officialSource": "https://github.com/Reza-Zhu/SUES-200-Benchmark",
+      "papers": [
+        ["SUES-200", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "NWPU-RESISC45",
+      "category": "Scene Classification & Retrieval Benchmarks",
+      "description": "Widely adopted remote sensing scene classification benchmark containing 31,500 images across 45 scene classes (700 images per class) with high within-class diversity and between-class similarity.",
+      "modality": "Optical Satellite RGB (Google Earth)",
+      "resolution": "0.2–30 m (256 × 256 px)",
+      "numberOfImages": 31500,
+      "classes": ["airplane", "airport", "baseball diamond", "beach", "bridge", "chapel", "circular farmland", "cloud", "commercial area", "dense residential", "forest", "freeway", "harbor", "industrial area", "intersection", "island", "overpass", "railway", "runway", "ship"],
+      "annotationType": "45-class single-label scene categories",
+      "geographicCoverage": "Over 100 countries worldwide",
+      "officialSource": "https://gcheng-nwpu.github.io/",
+      "papers": [
+        ["NWPU-RESISC45", "Introducing publication"],
+        ["D-CNN (Scene)", "Discriminative metric-learning CNN benchmark"],
+        ["EMTCAL", "Multiscale scene Transformer evaluation"],
+        ["RS-Mamba-Scene", "State-space scene classification benchmark"],
+        ["SPNet (Few-Shot)", "Few-shot scene classification benchmark"]
+      ]
+    },
+    {
+      "name": "AID (Aerial Image Dataset)",
+      "category": "Scene Classification & Retrieval Benchmarks",
+      "description": "Multi-source aerial scene classification benchmark comprising 10,000 high-resolution images across 30 scene categories collected under varying seasons and imaging conditions.",
+      "modality": "Multi-Source Optical Aerial RGB",
+      "resolution": "0.5–8 m (600 × 600 px)",
+      "numberOfImages": 10000,
+      "classes": ["airport", "bare land", "baseball field", "beach", "bridge", "center", "church", "commercial", "dense residential", "desert", "farmland", "forest", "industrial", "meadow", "park", "parking", "playground", "pond", "port", "railway station"],
+      "annotationType": "30-class scene classification labels",
+      "geographicCoverage": "Global multi-sensor Google Earth archives",
+      "officialSource": "https://captain-whu.github.io/AID/",
+      "papers": [
+        ["AID", "Introducing publication"],
+        ["D-CNN (Scene)", "Standard 20%/50% split benchmark"],
+        ["EMTCAL", "Cross-level attention Transformer benchmark"],
+        ["RS-Mamba-Scene", "Mamba scene classification evaluation"]
+      ]
+    },
+    {
+      "name": "Million-AID",
+      "category": "Scene Classification & Retrieval Benchmarks",
+      "description": "Million-scale remote sensing scene classification benchmark spanning 1,000,848 images organized into a 3-level semantic hierarchy with 51 fine-grained leaf categories.",
+      "modality": "Optical Satellite RGB",
+      "resolution": "0.5–153 m",
+      "numberOfImages": 1000848,
+      "classes": ["agriculture", "commercial", "industrial", "public service", "residential", "transportation", "unutilized", "water (51 leaf classes)"],
+      "annotationType": "3-level hierarchical scene taxonomy",
+      "geographicCoverage": "Global multi-resolution satellite imagery",
+      "officialSource": "https://captain-whu.github.io/DiRS/",
+      "papers": [
+        ["Million-AID", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "BigEarthNet & MLRSNet (Multi-Label)",
+      "category": "Scene Classification & Retrieval Benchmarks",
+      "description": "Large-scale multi-label remote sensing scene understanding archives pairing Sentinel-2 multispectral patches (BigEarthNet, 590K) and high-resolution optical imagery (MLRSNet, 109K, 60 labels).",
+      "modality": "Sentinel-2 Multispectral & VHR Optical RGB",
+      "resolution": "0.1–10 m",
+      "numberOfImages": 590326,
+      "classes": ["urban fabric", "arable land", "forests", "wetlands", "water bodies", "60 fine-grained MLRSNet labels"],
+      "annotationType": "Multi-label scene & land-cover tags",
+      "geographicCoverage": "Europe (BigEarthNet) & Global (MLRSNet)",
+      "officialSource": "https://bigearth.net/",
+      "papers": [
+        ["BigEarthNet", "Introducing BigEarthNet multi-label archive"],
+        ["MLRSNet", "Introducing MLRSNet multi-label benchmark"]
+      ]
+    },
+    {
+      "name": "PatternNet",
+      "category": "Scene Classification & Retrieval Benchmarks",
+      "description": "Dedicated content-based remote sensing image retrieval (CBRSIR) and deep hashing benchmark consisting of 30,400 high-resolution images across 38 geospatial classes.",
+      "modality": "High-Resolution Optical RGB",
+      "resolution": "0.06–4.7 m (256 × 256 px)",
+      "numberOfImages": 30400,
+      "classes": ["38 geospatial classes (800 images each)"],
+      "annotationType": "Retrieval-curated class labels",
+      "geographicCoverage": "US cities via Google Maps / USGS",
+      "officialSource": "https://sites.google.com/view/zhouwx/dataset",
+      "papers": [
+        ["PatternNet", "Introducing publication"],
+        ["MIHash / DHNN", "Deep hashing retrieval evaluation"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Ground-to-Satellite Geo-Localization (CVUSA & CVACT)",
+      "task": "Ground-to-Satellite Cross-View Geo-Localization",
+      "datasetIds": ["CVUSA & CVACT"],
+      "evaluationProtocol": "Evaluates street-to-satellite top-K retrieval Recall@1, Recall@5, Recall@10, and Recall@1% under aligned and unknown-orientation protocols.",
+      "metrics": ["R@1", "R@5", "R@10", "R@1%"],
+      "officialUrl": "https://github.com/Liumouliu/OriCNN",
+      "papers": ["CVM-Net", "CVACT", "SAFA", "DSM (CVGL)", "L2LTR", "TransGeo", "Sample4Geo"]
+    },
+    {
+      "name": "Beyond One-to-One Urban CVGL & 3-DoF Pose (VIGOR)",
+      "task": "Ground-to-Satellite Cross-View Geo-Localization",
+      "datasetIds": ["VIGOR"],
+      "evaluationProtocol": "Tests both same-area and unseen-city cross-area retrieval plus continuous meter-level position and orientation estimation.",
+      "metrics": ["R@1", "Hit Rate", "Median Pose Error (m)", "Yaw Error (°)"],
+      "officialUrl": "https://github.com/Jeff-Zilence/VIGOR",
+      "papers": ["VIGOR", "TransGeo", "SliceMatch", "OrienterNet", "Sample4Geo"]
+    },
+    {
+      "name": "Drone-to-Satellite Localization (University-1652 & SUES-200)",
+      "task": "Drone-to-Satellite & UAV Visual Navigation",
+      "datasetIds": ["University-1652", "SUES-200"],
+      "evaluationProtocol": "Evaluates bidirectional Drone→Satellite target localization and Satellite→Drone navigation across multiple flight altitudes.",
+      "metrics": ["R@1", "AP", "R@5", "Multi-Height R@1"],
+      "officialUrl": "https://github.com/layumi/University1652-Baseline",
+      "papers": ["University-1652", "LPN", "FSRA", "SUES-200", "Sample4Geo"]
+    },
+    {
+      "name": "Aerial Scene Classification (NWPU-RESISC45 / AID / Million-AID)",
+      "task": "Remote Sensing Scene Classification",
+      "datasetIds": ["NWPU-RESISC45", "AID (Aerial Image Dataset)", "Million-AID"],
+      "evaluationProtocol": "Standardized low-training-ratio splits (10%/20% on NWPU-RESISC45, 20%/50% on AID) reporting Overall Accuracy and confusion matrices.",
+      "metrics": ["OA (10%/20%)", "OA (50%)", "Kappa"],
+      "officialUrl": "https://gcheng-nwpu.github.io/",
+      "papers": ["NWPU-RESISC45", "AID", "Million-AID", "D-CNN (Scene)", "EMTCAL", "RS-Mamba-Scene"]
+    },
+    {
+      "name": "Multi-Label Scene Understanding (BigEarthNet & MLRSNet)",
+      "task": "Remote Sensing Scene Classification",
+      "datasetIds": ["BigEarthNet & MLRSNet (Multi-Label)"],
+      "evaluationProtocol": "Evaluates multi-label macro/micro F1 and mean Average Precision across co-occurring land-cover categories.",
+      "metrics": ["Micro-F1", "Macro-F1", "mAP"],
+      "officialUrl": "https://bigearth.net/",
+      "papers": ["BigEarthNet", "MLRSNet"]
+    },
+    {
+      "name": "Content-Based & Cross-Modal RS Image Retrieval",
+      "task": "Remote Sensing Image Retrieval & Hashing",
+      "datasetIds": ["PatternNet", "NWPU-RESISC45"],
+      "evaluationProtocol": "Evaluates binary hash code search (16/32/64 bits) and cross-modal text/image retrieval via mAP, ANMRR, and Recall@K.",
+      "metrics": ["mAP", "ANMRR", "R@1 / R@5 / R@10"],
+      "officialUrl": "https://sites.google.com/view/zhouwx/dataset",
+      "papers": ["PatternNet", "MIHash / DHNN", "AMFMN"]
+    },
+    {
+      "name": "Few-Shot & Zero-Shot Worldwide Geo-Recognition",
+      "task": "Few-Shot, Zero-Shot & Cross-Domain Scene Learning",
+      "datasetIds": ["NWPU-RESISC45", "AID (Aerial Image Dataset)"],
+      "evaluationProtocol": "5-way 1-shot / 5-shot episodic scene classification and zero-shot global coordinate-image alignment.",
+      "metrics": ["5-Way 1-Shot Acc", "5-Way 5-Shot Acc", "Geo-Error (km)"],
+      "officialUrl": "https://gcheng-nwpu.github.io/",
+      "papers": ["SPNet (Few-Shot)", "GeoCLIP"]
+    }
+  ],
+  "relations": [
+    { "source": "SAFA", "target": "CVM-Net", "relationType": "IMPROVES", "evidence": "Introduces polar transformation and spatial-aware feature aggregation to bridge severe ground-to-satellite geometric distortion beyond CVM-Net." },
+    { "source": "DSM (CVGL)", "target": "SAFA", "relationType": "EXTENDS", "evidence": "Extends SAFA's polar matching to unknown-orientation panoramas via dynamic similarity matching for joint location and heading estimation." },
+    { "source": "L2LTR", "target": "SAFA", "relationType": "IMPROVES", "evidence": "Uses layer-to-layer Vision Transformer self-attention to learn global cross-view correspondences without relying purely on polar warping." },
+    { "source": "TransGeo", "target": "L2LTR", "relationType": "IMPROVES", "evidence": "Eliminates polar transforms via an attention-guided non-uniform cropping pure Transformer across CVUSA, CVACT, and VIGOR." },
+    { "source": "Sample4Geo", "target": "TransGeo", "relationType": "OUTPERFORMS", "evidence": "Demonstrates that symmetric InfoNCE contrastive learning with GPS/visual hard-negative mining surpasses complex specialized CVGL heads across ground and drone benchmarks." },
+    { "source": "SliceMatch", "target": "VIGOR", "relationType": "IMPROVES", "evidence": "Introduces geometry-guided cross-view slice aggregation for accurate 3-DoF camera pose estimation on VIGOR." },
+    { "source": "OrienterNet", "target": "VIGOR", "relationType": "EXTENDS", "evidence": "Lifts ground images into neural BEV features aligned against 2D public semantic maps for sub-meter visual geo-localization." },
+    { "source": "LPN", "target": "University-1652", "relationType": "IMPROVES", "evidence": "Introduces square-ring contextual partitioning to exploit surrounding environmental cues in drone-to-satellite matching." },
+    { "source": "FSRA", "target": "LPN", "relationType": "IMPROVES", "evidence": "Replaces fixed geometric ring partitions in LPN with Transformer heat-map region alignment for UAV geo-localization." },
+    { "source": "SUES-200", "target": "University-1652", "relationType": "EXTENDS", "evidence": "Expands drone geo-localization from synthetic Google Earth renders to real multi-altitude UAV imagery at 150–300 m." },
+    { "source": "D-CNN (Scene)", "target": "NWPU-RESISC45", "relationType": "BENCHMARKS", "evidence": "Couples metric learning with CNN classification to overcome high inter-class similarity on NWPU-RESISC45 and AID." },
+    { "source": "EMTCAL", "target": "D-CNN (Scene)", "relationType": "IMPROVES", "evidence": "Replaces single-scale CNN representations with multiscale Transformer cross-level attention for aerial scene classification." },
+    { "source": "RS-Mamba-Scene", "target": "EMTCAL", "relationType": "EXTENDS", "evidence": "Introduces omnidirectional selective state-space scanning (Mamba) for global aerial scene classification." },
+    { "source": "Million-AID", "target": "AID", "relationType": "EXTENDS", "evidence": "Scales aerial scene classification benchmarks by 100× from 10K images in AID to over 1M hierarchically annotated scenes." },
+    { "source": "AMFMN", "target": "PatternNet", "relationType": "EXTENDS", "evidence": "Advances remote sensing image retrieval from unimodal CBRSIR on PatternNet to multiscale cross-modal text–image retrieval." }
+  ]
+}

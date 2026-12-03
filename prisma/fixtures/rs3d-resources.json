@@ -1,0 +1,260 @@
+{
+  "datasets": [
+    {
+      "name": "DFC2019 US3D",
+      "category": "Satellite MVS & Height Benchmarks",
+      "description": "Large-scale multi-view WorldView-3 satellite stereo benchmark across Jacksonville and Omaha pairing RPC multi-date RGB imagery with airborne LiDAR DSMs and 6-class semantic masks.",
+      "modality": "Multi-View WorldView-3 RGB + Airborne LiDAR DSM",
+      "resolution": "0.3 m GSD (26–50 views per scene)",
+      "numberOfImages": 4292,
+      "classes": ["ground", "high vegetation", "building", "water", "elevated road", "bridge"],
+      "annotationType": "Multi-view RPC imagery, semantic labels, pairwise disparity & LiDAR DSM",
+      "geographicCoverage": "Jacksonville & Omaha, United States (~100 km²)",
+      "officialSource": "https://ieee-dataport.org/open-access/data-fusion-contest-2019-dfc2019",
+      "papers": [
+        ["US3D", "Introducing publication"],
+        ["SatMVS", "Primary RPC multi-view stereo benchmark"],
+        ["Sat-NeRF", "Multi-view satellite NeRF & DSM evaluation"],
+        ["S-NeRF", "Shadow-aware satellite radiance evaluation"]
+      ]
+    },
+    {
+      "name": "DALES",
+      "category": "Airborne & Urban LiDAR Benchmarks",
+      "description": "Large-scale Dayton Annotated LiDAR Earth Scan dataset spanning over 505 million hand-labeled airborne laser scanning points across 40 tiles covering urban, suburban, rural, and commercial landscapes.",
+      "modality": "Airborne Laser Scanning (ALS) Point Cloud",
+      "resolution": "~50 pts/m²",
+      "numberOfImages": 40,
+      "classes": ["ground", "vegetation", "cars", "trucks", "power lines", "fences", "poles", "buildings"],
+      "annotationType": "Point-wise 8-class 3D semantic segmentation",
+      "geographicCoverage": "City of Surrey, British Columbia, Canada (10 km²)",
+      "officialSource": "https://udayton.edu/engineering/research/centers/vision_lab/research/las_data_sets/",
+      "papers": [
+        ["DALES", "Introducing publication"],
+        ["RandLA-Net", "Large-scale ALS semantic segmentation baseline"],
+        ["SCF-Net", "Spatial contextual point cloud evaluation"]
+      ]
+    },
+    {
+      "name": "SensatUrban",
+      "category": "Airborne & Urban LiDAR Benchmarks",
+      "description": "Urban-scale photogrammetric 3D point cloud dataset totaling nearly 3 billion richly colored points reconstructed from UAV imagery across three UK cities.",
+      "modality": "UAV Photogrammetric RGB 3D Point Cloud",
+      "resolution": "Dense UAV photogrammetric point cloud (~3B pts)",
+      "numberOfImages": 43,
+      "classes": ["ground", "vegetation", "building", "wall", "bridge", "parking", "rail", "traffic road", "street furniture", "car", "footpath", "bike", "water"],
+      "annotationType": "Point-wise 13-class urban 3D semantic labels",
+      "geographicCoverage": "Birmingham, Cambridge & York, United Kingdom (7.6 km²)",
+      "officialSource": "https://github.com/QingyongHu/SensatUrban",
+      "papers": [
+        ["SensatUrban", "Introducing publication"],
+        ["RandLA-Net", "Urban-scale point cloud parsing baseline"],
+        ["SCF-Net", "Urban 3D semantic segmentation evaluation"]
+      ]
+    },
+    {
+      "name": "Toronto-3D",
+      "category": "Airborne & Urban LiDAR Benchmarks",
+      "description": "Large-scale urban roadway mobile laser scanning (MLS) benchmark containing 78.3 million points along a 1 km corridor in Toronto with intensity, RGB, and GPS timestamps.",
+      "modality": "Mobile Laser Scanning (MLS) Point Cloud + RGB",
+      "resolution": "~1,000 pts/m²",
+      "numberOfImages": 4,
+      "classes": ["road", "road marking", "natural", "building", "utility line", "pole", "car", "fence"],
+      "annotationType": "Point-wise 8-class roadway semantic labels",
+      "geographicCoverage": "Avenue Road, Toronto, Canada",
+      "officialSource": "https://github.com/WeikaiTan/Toronto-3D",
+      "papers": [
+        ["Toronto-3D", "Introducing publication"],
+        ["RandLA-Net", "MLS urban semantic segmentation benchmark"]
+      ]
+    },
+    {
+      "name": "Hessigheim 3D (H3D)",
+      "category": "Airborne & Urban LiDAR Benchmarks",
+      "description": "Ultra-high-density multi-epoch UAV LiDAR point cloud (~800 pts/m²) and 3D textured photogrammetric mesh benchmark for joint 3D point and mesh semantic segmentation.",
+      "modality": "UAV LiDAR Point Cloud + Textured 3D Mesh",
+      "resolution": "~800 pts/m² & 2–3 cm textured mesh",
+      "numberOfImages": 3,
+      "classes": ["low vegetation", "impervious surface", "vehicle", "urban furniture", "roof", "facade", "shrub", "tree", "soil/gravel", "vertical surface", "chimney"],
+      "annotationType": "11-class point cloud and mesh face semantic annotations",
+      "geographicCoverage": "Hessigheim village, Germany",
+      "officialSource": "https://ifpwww.ifp.uni-stuttgart.de/benchmark/hessigheim/",
+      "papers": [
+        ["Hessigheim 3D", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "STPLS3D",
+      "category": "Airborne & Urban LiDAR Benchmarks",
+      "description": "Large-scale synthetic and real aerial photogrammetry 3D point cloud benchmark spanning 16 km² with 18 fine-grained semantic and instance classes.",
+      "modality": "Aerial Photogrammetry 3D Point Cloud",
+      "resolution": "Dense UAV photogrammetric clouds (16 km²)",
+      "numberOfImages": 67,
+      "classes": ["ground", "building", "low vegetation", "medium vegetation", "high vegetation", "vehicle", "truck", "aircraft", "military vehicle", "bike", "motorcycle", "light pole", "street sign", "clutter", "fence"],
+      "annotationType": "Semantic and instance 3D point annotations",
+      "geographicCoverage": "Real US urban campuses & procedural synthetic cities",
+      "officialSource": "https://www.stpls3d.com/",
+      "papers": [
+        ["STPLS3D", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "Building3D",
+      "category": "3D Building & Forest Benchmarks",
+      "description": "Urban-scale benchmark of over 160,000 real-world buildings in Estonia pairing airborne LiDAR point clouds with vectorized 3D roof wireframes and LoD2 polygonal meshes.",
+      "modality": "Airborne LiDAR Point Cloud + 3D Roof Wireframes & Meshes",
+      "resolution": "~30 pts/m²",
+      "numberOfImages": 160000,
+      "classes": ["roof vertices", "roof edges", "roof facets", "LoD2 building meshes"],
+      "annotationType": "3D roof wireframe corners, edges & watertight polygonal meshes",
+      "geographicCoverage": "16 cities across Estonia (~998 km²)",
+      "officialSource": "https://building3d.ucalgary.ca/",
+      "papers": [
+        ["Building3D", "Introducing publication"],
+        ["Point2Roof", "End-to-end 3D roof modeling comparison"],
+        ["PolyFit", "Polygonal building reconstruction baseline"]
+      ]
+    },
+    {
+      "name": "WHU-ALS & ISPRS Vaihingen 3D",
+      "category": "Airborne & Urban LiDAR Benchmarks",
+      "description": "Canonical airborne laser scanning semantic labeling benchmarks used across graph-convolutional and directional point-cloud classifiers.",
+      "modality": "Airborne Laser Scanning (ALS)",
+      "resolution": "4–8 pts/m²",
+      "numberOfImages": 12,
+      "classes": ["powerline", "low vegetation", "impervious surfaces", "car", "fence/hedge", "roof", "facade", "shrub", "tree"],
+      "annotationType": "Point-wise 9-class airborne LiDAR semantic labels",
+      "geographicCoverage": "Vaihingen (Germany) & Wuhan (China)",
+      "officialSource": "https://www.isprs.org/education/benchmarks/UrbanSemLab/",
+      "papers": [
+        ["WHU-ALS", "Airborne LiDAR graph-CNN benchmark"],
+        ["PointNet++", "Foundational hierarchical point-set baseline"]
+      ]
+    },
+    {
+      "name": "FOR-instance",
+      "category": "3D Building & Forest Benchmarks",
+      "description": "Cross-biome UAV laser scanning benchmark dataset of 1,130 manually annotated individual trees across five geographic forest types for 3D semantic and instance tree segmentation.",
+      "modality": "UAV Laser Scanning (ULS) 3D Point Cloud",
+      "resolution": "400–10,000 pts/m²",
+      "numberOfImages": 67,
+      "classes": ["ground", "low vegetation", "stem", "live branches", "woody branches", "individual tree instances"],
+      "annotationType": "Per-point forest semantic & individual tree instance IDs",
+      "geographicCoverage": "Norway, Czechia, Austria, Australia & New Zealand",
+      "officialSource": "https://zenodo.org/records/8287792",
+      "papers": [
+        ["FOR-instance", "Introducing publication"],
+        ["TreeIso", "3D individual tree segmentation comparison"]
+      ]
+    },
+    {
+      "name": "Mega-NeRF & MatrixCity Aerial Suites",
+      "category": "Satellite MVS & Height Benchmarks",
+      "description": "Large-scale drone and aerial multi-view imagery benchmarks designed for evaluating scalable NeRFs and city-scale 3D Gaussian Splatting real-time rendering.",
+      "modality": "Multi-View Oblique & Nadir Aerial RGB",
+      "resolution": "Up to 4K multi-altitude UAV imagery",
+      "numberOfImages": 6000,
+      "classes": ["urban blocks", "residential campuses", "rubble", "industrial zones"],
+      "annotationType": "Calibrated SfM camera poses & dense multi-view image sequences",
+      "geographicCoverage": "Large-scale urban & synthetic aerial environments",
+      "officialSource": "https://github.com/cmusatyalab/mega-nerf",
+      "papers": [
+        ["Mega-NeRF", "Introducing large-scale aerial NeRF benchmark"],
+        ["CityGaussian", "City-scale real-time 3DGS evaluation"],
+        ["VastGaussian", "Partitioned large-scene 3DGS evaluation"],
+        ["BungeeNeRF", "Extreme multi-scale aerial view synthesis"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "US3D Multi-View Satellite 3D Reconstruction",
+      "task": "Satellite Multi-View Stereo & Height Estimation",
+      "datasetIds": ["DFC2019 US3D"],
+      "evaluationProtocol": "Multi-date RPC satellite views evaluated against airborne LiDAR DSMs using Median Altitude Error (MAE), completeness (<1 m / <2.5 m), and semantic 3D mIoU.",
+      "metrics": ["MAE (m)", "RMSE (m)", "Completeness < 1m", "3D mIoU"],
+      "officialUrl": "https://ieee-dataport.org/open-access/data-fusion-contest-2019-dfc2019",
+      "papers": ["US3D", "SatMVS", "Sat-NeRF", "S-NeRF"]
+    },
+    {
+      "name": "Urban-Scale 3D Point Cloud Parsing (SensatUrban & DALES)",
+      "task": "Airborne & Mobile LiDAR Point Cloud Parsing",
+      "datasetIds": ["SensatUrban", "DALES", "Toronto-3D"],
+      "evaluationProtocol": "Standardized tile-level train/test splits evaluating per-class IoU, mean IoU, and overall accuracy across hundreds of millions of urban and airborne LiDAR points.",
+      "metrics": ["mIoU", "OA", "Per-class IoU"],
+      "officialUrl": "https://github.com/QingyongHu/SensatUrban",
+      "papers": ["SensatUrban", "DALES", "Toronto-3D", "RandLA-Net", "SCF-Net"]
+    },
+    {
+      "name": "City-Scale Aerial Neural Rendering (NeRF & 3DGS)",
+      "task": "Aerial & Satellite Neural 3D (NeRF & 3DGS)",
+      "datasetIds": ["Mega-NeRF & MatrixCity Aerial Suites", "DFC2019 US3D"],
+      "evaluationProtocol": "Held-out aerial camera viewpoints evaluated for photometric fidelity (PSNR, SSIM, LPIPS), geometric DSM accuracy, and real-time rendering FPS.",
+      "metrics": ["PSNR", "SSIM", "LPIPS", "FPS"],
+      "officialUrl": "https://github.com/cmusatyalab/mega-nerf",
+      "papers": ["Mega-NeRF", "BungeeNeRF", "Sat-NeRF", "VastGaussian", "CityGaussian"]
+    },
+    {
+      "name": "LoD2 3D Building & Roof Wireframe Reconstruction",
+      "task": "3D Building, Urban & Forest Reconstruction",
+      "datasetIds": ["Building3D"],
+      "evaluationProtocol": "Evaluates reconstructed 3D roof corners, edges, and watertight polygonal meshes against ground-truth CAD LoD2 wireframes using corner/edge F1 and RMSE.",
+      "metrics": ["Corner F1", "Edge F1", "3D RMSE", "IoU"],
+      "officialUrl": "https://building3d.ucalgary.ca/",
+      "papers": ["Building3D", "Point2Roof", "PolyFit", "City3D"]
+    },
+    {
+      "name": "UAV 3D Textured Mesh & Point Cloud Benchmark (H3D)",
+      "task": "2D-3D Multimodal Fusion & Registration",
+      "datasetIds": ["Hessigheim 3D (H3D)", "STPLS3D"],
+      "evaluationProtocol": "Multi-epoch UAV LiDAR point clouds and textured meshes scored on 11 urban classes using mean F1 and mIoU.",
+      "metrics": ["Mean F1", "mIoU", "OA"],
+      "officialUrl": "https://ifpwww.ifp.uni-stuttgart.de/benchmark/hessigheim/",
+      "papers": ["Hessigheim 3D", "STPLS3D"]
+    },
+    {
+      "name": "3D Individual Tree Instance Segmentation (FOR-instance)",
+      "task": "3D Building, Urban & Forest Reconstruction",
+      "datasetIds": ["FOR-instance"],
+      "evaluationProtocol": "Cross-biome UAV laser scanning plots scored on individual tree detection F1, stem/crown IoU, and structural completeness.",
+      "metrics": ["Tree F1", "mIoU", "Precision / Recall"],
+      "officialUrl": "https://zenodo.org/records/8287792",
+      "papers": ["FOR-instance", "TreeIso"]
+    },
+    {
+      "name": "Monocular Satellite Height & DSM Simulation",
+      "task": "Satellite Multi-View Stereo & Height Estimation",
+      "datasetIds": ["DFC2019 US3D", "WHU-ALS & ISPRS Vaihingen 3D"],
+      "evaluationProtocol": "Single-image height regression evaluated against airborne LiDAR nDSM ground truth via RMSE, MAE, and δ-threshold accuracy.",
+      "metrics": ["RMSE (m)", "MAE (m)", "δ < 1.25"],
+      "officialUrl": "https://www.isprs.org/education/benchmarks/UrbanSemLab/",
+      "papers": ["IMG2DSM", "US3D"]
+    },
+    {
+      "name": "Classic ALS Point Cloud Classification (Vaihingen 3D & WHU-ALS)",
+      "task": "Airborne & Mobile LiDAR Point Cloud Parsing",
+      "datasetIds": ["WHU-ALS & ISPRS Vaihingen 3D"],
+      "evaluationProtocol": "ISPRS benchmark test tiles evaluated with Overall Accuracy and Average F1 across 9 urban land-cover categories.",
+      "metrics": ["Avg F1", "OA", "mIoU"],
+      "officialUrl": "https://www.isprs.org/education/benchmarks/UrbanSemLab/",
+      "papers": ["WHU-ALS", "PointNet++"]
+    }
+  ],
+  "relations": [
+    { "source": "Sat-NeRF", "target": "S-NeRF", "relationType": "EXTENDS", "evidence": "Extends S-NeRF by integrating RPC satellite camera models and transient-object uncertainty into shadow-aware satellite radiance fields." },
+    { "source": "Sat-NeRF", "target": "SatMVS", "relationType": "COMPARES_WITH", "evidence": "Benchmarks neural radiance field multi-view satellite DSM reconstruction directly against RPC multi-view stereo matching on US3D." },
+    { "source": "CityGaussian", "target": "VastGaussian", "relationType": "IMPROVES", "evidence": "Introduces divide-and-conquer training and Level-of-Detail (LoD) rendering for real-time city-scale 3D Gaussian Splatting beyond VastGaussian." },
+    { "source": "VastGaussian", "target": "Mega-NeRF", "relationType": "OUTPERFORMS", "evidence": "Replaces partitioned implicit Mega-NeRF models with explicit partitioned 3D Gaussians for orders-of-magnitude faster large-scene rendering." },
+    { "source": "BungeeNeRF", "target": "Mega-NeRF", "relationType": "SAME_FAMILY", "evidence": "Co-develops scalable multi-resolution neural radiance fields capable of rendering city-to-satellite extreme zoom transitions." },
+    { "source": "RandLA-Net", "target": "PointNet++", "relationType": "IMPROVES", "evidence": "Replaces computationally expensive farthest-point sampling in PointNet++ with random sampling and local feature aggregation for million-point urban LiDAR." },
+    { "source": "SCF-Net", "target": "RandLA-Net", "relationType": "EXTENDS", "evidence": "Augments RandLA-Net's local aggregation with polar spatial representations and global contextual pooling on SensatUrban and DALES." },
+    { "source": "SensatUrban", "target": "DALES", "relationType": "EXTENDS", "evidence": "Scales urban aerial 3D semantic benchmarks from 505M ALS points in DALES to nearly 3B photogrammetric RGB points across UK cities." },
+    { "source": "STPLS3D", "target": "SensatUrban", "relationType": "BENCHMARKS", "evidence": "Extends aerial photogrammetry 3D point cloud benchmarks with both real UAV scenes and procedurally generated synthetic training data." },
+    { "source": "Point2Roof", "target": "PolyFit", "relationType": "IMPROVES", "evidence": "Replaces optimization-heavy PolyFit hypothesis selection with an end-to-end neural 3D building roof keypoint and edge reconstruction pipeline." },
+    { "source": "City3D", "target": "PolyFit", "relationType": "EXTENDS", "evidence": "Scales PolyFit's polygonal reconstruction framework to city-wide LoD2 building models guided by building footprints and ALS point clouds." },
+    { "source": "Building3D", "target": "Point2Roof", "relationType": "BENCHMARKS", "evidence": "Provides 160,000 real Estonian building roofs to benchmark learning-based roof wireframe and mesh reconstruction methods." },
+    { "source": "WHU-ALS", "target": "PointNet++", "relationType": "EXTENDS", "evidence": "Adapts hierarchical point-set learning with multi-scale graph convolutions specialized for airborne laser scanning geometry." },
+    { "source": "FOR-instance", "target": "TreeIso", "relationType": "BENCHMARKS", "evidence": "Establishes a multi-biome UAV laser scanning benchmark for comparing geometric and deep individual tree segmentation pipelines." },
+    { "source": "SatMVS", "target": "US3D", "relationType": "BENCHMARKS", "evidence": "Introduces differentiable RPC warping for deep satellite MVS and validates elevation accuracy on the DFC2019 US3D suite." }
+  ]
+}

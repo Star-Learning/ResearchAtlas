@@ -1,0 +1,64 @@
+[
+  {
+    "name": "AI Global Weather Models & Satellite Assimilation",
+    "color": "#38BDF8",
+    "description": "Data-driven global and regional numerical weather prediction foundation models (FourCastNet, Pangu-Weather, GraphCast, Aurora) and neural assimilation of satellite observations.",
+    "children": [
+      "Global AI Weather Forecasting Models",
+      "Probabilistic & Ensemble Weather Diffusion",
+      "Neural Satellite Data Assimilation",
+      "Climate Emulation & Earth System Foundation Models"
+    ]
+  },
+  {
+    "name": "Satellite Precipitation Nowcasting & Cloud Dynamics",
+    "color": "#A78BFA",
+    "description": "Short-term rainfall nowcasting, geostationary satellite cloud-motion extrapolation, convective storm tracking, and multi-satellite precipitation estimation.",
+    "children": [
+      "Radar & Satellite Precipitation Nowcasting",
+      "Geostationary Cloud & Storm Tracking",
+      "Satellite Precipitation & Tropical Cyclone Forecasting"
+    ]
+  },
+  {
+    "name": "Ocean Remote Sensing & Marine Intelligence",
+    "color": "#2DD4BF",
+    "description": "AI-driven ocean observation spanning Arctic/Antarctic sea ice charting, mesoscale eddy identification, sea surface temperature/chlorophyll forecasting, and marine oil spill detection.",
+    "children": [
+      "Sea Ice Concentration & Polar Monitoring",
+      "Ocean Mesoscale Eddy & Current Analysis",
+      "Marine Oil Spill, Sargassum & Coastal Hazards",
+      "Sea Surface Temperature & Ocean Color Forecasting"
+    ]
+  },
+  {
+    "name": "Flood, Typhoon & Hydrological Disaster Monitoring",
+    "color": "#F472B6",
+    "description": "Rapid all-weather flood inundation mapping from SAR and optical imagery, post-flood UAV assessment, and tropical cyclone intensity and track prediction.",
+    "children": [
+      "SAR & Optical Rapid Flood Mapping",
+      "Tropical Cyclone Intensity & Track Estimation",
+      "Post-Flood & Coastal Storm Surge Assessment"
+    ]
+  },
+  {
+    "name": "Wildfire, Landslide & Geological Hazard AI",
+    "color": "#FBBF24",
+    "description": "Active wildfire detection, burned-area mapping, next-day fire spread forecasting, and multi-sensor landslide and earthquake hazard detection.",
+    "children": [
+      "Wildfire Detection & Burned-Area Mapping",
+      "Wildfire Spread & Smoke Plume Forecasting",
+      "Landslide & Earthquake Hazard Detection"
+    ]
+  },
+  {
+    "name": "Weather, Ocean & Disaster Benchmarks",
+    "color": "#60A5FA",
+    "description": "Standardized global reanalysis weather suites, geostationary nowcasting benchmarks, Arctic sea ice datasets, and multi-hazard disaster EO corpora.",
+    "children": [
+      "Weather & Nowcasting Benchmarks",
+      "Flood & Wildfire EO Benchmarks",
+      "Ocean, Sea Ice & Landslide Benchmarks"
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Bitemporal Binary Change Detection",
+    "color": "#38BDF8",
+    "description": "Siamese CNNs, temporal difference attention, Vision Transformers, and Mamba state-space models detecting structural building and surface changes between bitemporal image pairs.",
+    "children": [
+      "Siamese CNN & Difference Networks",
+      "Transformer & Attention Change Detection",
+      "Mamba & State-Space Change Detection",
+      "Lightweight & High-Resolution Building CD"
+    ]
+  },
+  {
+    "name": "Semantic & Multi-Temporal Change Detection",
+    "color": "#A78BFA",
+    "description": "Joint land-cover classification and from-to transition modeling across bitemporal semantic change detection (SCD) and dense multi-temporal time-series change trajectories.",
+    "children": [
+      "Semantic Change Detection (SCD)",
+      "Multi-Temporal & Time-Series CD",
+      "Instance & Object-Level Change Detection",
+      "Urban Expansion & Land-Use Transition"
+    ]
+  },
+  {
+    "name": "Heterogeneous & Multimodal Change Detection",
+    "color": "#2DD4BF",
+    "description": "Cross-sensor change detection bridging optical, SAR, multispectral, and hyperspectral modalities via structural graph alignment, image translation, and domain-invariant features.",
+    "children": [
+      "Optical–SAR Heterogeneous CD",
+      "Cross-Sensor & Graph-Based HCD",
+      "SAR & PolSAR Change Detection",
+      "Hyperspectral Change Detection"
+    ]
+  },
+  {
+    "name": "Disaster Damage & 3D Change Detection",
+    "color": "#F472B6",
+    "description": "Post-disaster building damage assessment (xBD), off-nadir view-invariant change localization, and 3D elevation/point-cloud volumetric change detection.",
+    "children": [
+      "Post-Disaster Building Damage Assessment",
+      "3D & Elevation Change Detection",
+      "Off-Nadir & Misregistration-Robust CD"
+    ]
+  },
+  {
+    "name": "Foundation Models & Label-Efficient CD",
+    "color": "#FBBF24",
+    "description": "SAM/VLM/CLIP-adapted change detection, open-vocabulary and text-guided change localization, plus unsupervised, weakly-supervised, and semi-supervised change learning.",
+    "children": [
+      "SAM, Foundation Model & VLM Change Detection",
+      "Unsupervised & Self-Supervised CD",
+      "Semi-Supervised & Weakly-Supervised CD",
+      "Open-Vocabulary & Cross-Domain CD"
+    ]
+  },
+  {
+    "name": "Change Detection Benchmarks & Datasets",
+    "color": "#60A5FA",
+    "description": "Standardized high-resolution binary, semantic, off-nadir, disaster-damage, and multi-temporal Earth observation change detection benchmarks.",
+    "children": [
+      "Binary & Building CD Benchmarks",
+      "Semantic & Multi-Temporal CD Benchmarks",
+      "Disaster & Heterogeneous CD Benchmarks"
+    ]
+  }
+]

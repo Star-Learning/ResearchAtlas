@@ -11,9 +11,17 @@ import path from 'node:path';
 const DOMAINS = [
   { slug: 'remote-sensing-image-segmentation', name: 'Remote Sensing Image Segmentation', bib: 'bibliography.json', tax: 'taxonomy.json', res: 'resources.json' },
   { slug: 'remote-sensing-object-detection', name: 'Remote Sensing Object Detection', bib: 'rsod-bibliography.json', tax: 'rsod-taxonomy.json', res: 'rsod-resources.json' },
+  { slug: 'remote-sensing-change-detection', name: 'Remote Sensing Change Detection', bib: 'rscd-bibliography.json', tax: 'rscd-taxonomy.json', res: 'rscd-resources.json' },
   { slug: 'remote-sensing-vlm-foundation-models', name: 'Remote Sensing VLMs & Foundation Models', bib: 'rsvlm-bibliography.json', tax: 'rsvlm-taxonomy.json', res: 'rsvlm-resources.json' },
   { slug: 'hyperspectral-image-analysis', name: 'Hyperspectral Image Analysis', bib: 'hsi-bibliography.json', tax: 'hsi-taxonomy.json', res: 'hsi-resources.json' },
   { slug: 'remote-sensing-image-restoration-fusion', name: 'RS Restoration, Super-Resolution & Fusion', bib: 'rsrf-bibliography.json', tax: 'rsrf-taxonomy.json', res: 'rsrf-resources.json' },
+  { slug: 'remote-sensing-3d-photogrammetry-lidar', name: '3D Remote Sensing, Photogrammetry & LiDAR', bib: 'rs3d-bibliography.json', tax: 'rs3d-taxonomy.json', res: 'rs3d-resources.json' },
+  { slug: 'sar-polsar-insar-intelligence', name: 'SAR, PolSAR & InSAR Intelligence', bib: 'rssar-bibliography.json', tax: 'rssar-taxonomy.json', res: 'rssar-resources.json' },
+  { slug: 'remote-sensing-geolocalization-scene', name: 'Cross-View Geo-Localization, Scene & Retrieval', bib: 'rsgeo-bibliography.json', tax: 'rsgeo-taxonomy.json', res: 'rsgeo-resources.json' },
+  { slug: 'satellite-image-time-series-agriculture', name: 'Satellite Image Time Series & Agricultural EO', bib: 'sits-bibliography.json', tax: 'sits-taxonomy.json', res: 'sits-resources.json' },
+  { slug: 'quantitative-remote-sensing-retrieval', name: 'Quantitative Remote Sensing & Physical Retrieval', bib: 'qrs-bibliography.json', tax: 'qrs-taxonomy.json', res: 'qrs-resources.json' },
+  { slug: 'satellite-video-uav-tracking', name: 'Satellite Video & Aerial/UAV Tracking', bib: 'rsvt-bibliography.json', tax: 'rsvt-taxonomy.json', res: 'rsvt-resources.json' },
+  { slug: 'weather-ocean-disaster-eo', name: 'Weather, Ocean & Disaster EO AI', bib: 'rswod-bibliography.json', tax: 'rswod-taxonomy.json', res: 'rswod-resources.json' },
   { slug: 'time-series-forecasting', name: 'Time Series Forecasting', bib: 'tsf-bibliography.json', tax: 'tsf-taxonomy.json', res: 'tsf-resources.json' },
 ];
 

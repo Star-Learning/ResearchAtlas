@@ -1,0 +1,243 @@
+{
+  "datasets": [
+    {
+      "name": "MSTAR (Moving & Stationary Target Acquisition)",
+      "category": "SAR ATR & Maritime Benchmarks",
+      "description": "Canonical X-band spotlight SAR automatic target recognition benchmark (0.3 m resolution) covering 10 military vehicle classes under standard (SOC) and extended operating conditions (EOC).",
+      "modality": "X-Band Spotlight SAR (0.3 m)",
+      "resolution": "0.3 m × 0.3 m (128 × 128 chips)",
+      "numberOfImages": 14500,
+      "classes": ["BMP2", "BTR70", "T72", "BTR60", "2S1", "BRDM2", "D7", "T62", "ZIL131", "ZSU23/4"],
+      "annotationType": "Target class, azimuth angle & depression angle metadata",
+      "geographicCoverage": "AFRL / DARPA X-band field collections",
+      "officialSource": "https://www.sdms.afrl.af.mil/",
+      "papers": [
+        ["A-ConvNets", "Foundational all-convolutional SAR ATR benchmark"],
+        ["SAR-ATR-Survey", "SOC/EOC pitfall & evaluation analysis"],
+        ["MSFA-SAR", "Scattering-center fusion ATR benchmark"],
+        ["SARATR-X", "SAR foundation model downstream ATR evaluation"],
+        ["SAR-JEPA", "Self-supervised SAR ATR benchmark"]
+      ]
+    },
+    {
+      "name": "SAMPLE (Synthetic & Measured Paired SAR)",
+      "category": "SAR ATR & Maritime Benchmarks",
+      "description": "Public AFRL paired measured-and-synthetic X-band SAR vehicle dataset specifically built to benchmark sim-to-real domain adaptation and zero-real-sample SAR ATR.",
+      "modality": "Measured + Synthetic X-Band SAR",
+      "resolution": "0.3 m (128 × 128 chips)",
+      "numberOfImages": 2690,
+      "classes": ["2S1", "BMP2", "BTR70", "M1", "M2", "M35", "M548", "M60", "T72", "ZSU23/4"],
+      "annotationType": "Matched real and CAD-simulated radar chips across azimuth/elevation",
+      "geographicCoverage": "AFRL paired synthetic/measured testbed",
+      "officialSource": "https://github.com/benjaminlewis-afrl/SAMPLE_dataset_public",
+      "papers": [
+        ["SAMPLE-Sim2Real", "Sim-to-real SAR domain adaptation benchmark"],
+        ["SARATR-X", "Cross-domain SAR foundation transfer evaluation"]
+      ]
+    },
+    {
+      "name": "FUSAR-Ship",
+      "category": "SAR ATR & Maritime Benchmarks",
+      "description": "High-resolution Gaofen-3 C-band SAR–AIS matched maritime dataset containing over 5,000 ship chips across 15 primary vessel categories and 98 fine-grained subcategories.",
+      "modality": "Gaofen-3 C-Band Quad/Dual-Pol SAR",
+      "resolution": "1.124 m × 1.728 m",
+      "numberOfImages": 16144,
+      "classes": ["cargo", "tanker", "fishing", "tug", "passenger", "dredger", "law enforcement", "other vessels"],
+      "annotationType": "AIS-verified fine-grained ship class chips",
+      "geographicCoverage": "Major ports, coasts & waterways worldwide",
+      "officialSource": "https://radars.ac.cn/",
+      "papers": [
+        ["FUSAR-Ship", "Introducing publication"],
+        ["SARATR-X", "Maritime fine-grained SAR recognition evaluation"]
+      ]
+    },
+    {
+      "name": "OpenSARShip",
+      "category": "SAR ATR & Maritime Benchmarks",
+      "description": "Sentinel-1 interferometric wide-swath (IW) maritime dataset providing 11,346 AIS-verified ship chips in both GRD and complex SLC formats for dual-pol ship classification.",
+      "modality": "Sentinel-1 C-Band Dual-Pol SAR (VV/VH, SLC & GRD)",
+      "resolution": "10–20 m",
+      "numberOfImages": 11346,
+      "classes": ["bulk carrier", "container ship", "tanker", "cargo", "tug", "fishing", "passenger"],
+      "annotationType": "AIS-matched ship category & physical dimensions",
+      "geographicCoverage": "Five busiest global shipping lanes & ports",
+      "officialSource": "https://opensar.sjtu.edu.cn/",
+      "papers": [
+        ["OpenSARShip", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "SARDet-100K",
+      "category": "SAR ATR & Maritime Benchmarks",
+      "description": "Large-scale open-source multi-sensor SAR benchmark unifying 116,598 images and 245,653 target instances across aircraft, ships, cars, bridges, tanks, and harbors to unlock SAR foundation pretraining.",
+      "modality": "Multi-Sensor Spaceborne & Airborne SAR",
+      "resolution": "0.3–10 m",
+      "numberOfImages": 116598,
+      "classes": ["ship", "aircraft", "car", "tank", "bridge", "harbor"],
+      "annotationType": "Standardized multi-category SAR detection & pretraining labels",
+      "geographicCoverage": "Global multi-sensor SAR archives",
+      "officialSource": "https://github.com/zcablii/SARDet_100K",
+      "papers": [
+        ["SARDet-100K", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "Flevoland & San Francisco PolSAR",
+      "category": "PolSAR Classification Benchmarks",
+      "description": "Canonical AIRSAR L-band and RADARSAT-2 C-band full-polarimetric SAR scenes with coherency/covariance matrices used to benchmark complex-valued CNNs, PolSAR-GCNs, and target decomposition.",
+      "modality": "Full-Polarimetric SAR (HH/HV/VH/VV Complex Coherency)",
+      "resolution": "6–12 m",
+      "numberOfImages": 4,
+      "classes": ["water", "forest", "urban", "barley", "peas", "lucerne", "wheat", "beet", "potatoes", "bare soil", "grass", "rapeseed", "stembeans"],
+      "annotationType": "Pixel-wise full-polarimetric land-cover ground truth",
+      "geographicCoverage": "Flevoland (Netherlands) & San Francisco Bay (USA)",
+      "officialSource": "https://earth.esa.int/eogateway/tools/polsarpro",
+      "papers": [
+        ["CV-CNN (PolSAR)", "Complex-valued PolSAR CNN benchmark"],
+        ["PolSAR-3D-CNN", "3D polarimetric CNN evaluation"],
+        ["PolSAR-GCN", "Superpixel PolSAR graph network evaluation"],
+        ["CV-ViT (PolSAR)", "Complex-valued Vision Transformer evaluation"],
+        ["PolSAR-Decomp-Survey", "Polarimetric scattering decomposition review"]
+      ]
+    },
+    {
+      "name": "AIR-PolSAR-Seg",
+      "category": "PolSAR Classification Benchmarks",
+      "description": "Large-scale Gaofen-3 full-polarimetric terrain segmentation dataset of 2,000 complex-valued patches covering industrial, natural, water, housing, and agricultural landscapes.",
+      "modality": "Gaofen-3 C-Band Full-Polarimetric SAR",
+      "resolution": "8 m (512 × 512 patches)",
+      "numberOfImages": 2000,
+      "classes": ["industrial", "natural", "land use", "water", "other", "housing"],
+      "annotationType": "6-class pixel-wise PolSAR semantic segmentation masks",
+      "geographicCoverage": "Multiple regions across China",
+      "officialSource": "https://radars.ac.cn/",
+      "papers": [
+        ["AIR-PolSAR-Seg", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "BigEarthNet-MM (Sentinel-1 + Sentinel-2)",
+      "category": "PolSAR Classification Benchmarks",
+      "description": "590,326 paired Sentinel-1 dual-pol SAR and Sentinel-2 multispectral patches across 10 European countries with CORINE multi-label land-cover annotations.",
+      "modality": "Sentinel-1 Dual-Pol SAR + Sentinel-2 Multispectral",
+      "resolution": "10 m",
+      "numberOfImages": 590326,
+      "classes": ["urban fabric", "arable land", "permanent crops", "pastures", "forests", "wetlands", "inland waters", "marine waters"],
+      "annotationType": "19-class CORINE multi-label annotations",
+      "geographicCoverage": "10 European countries",
+      "officialSource": "https://bigearth.net/",
+      "papers": [
+        ["BigEarthNet-MM", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "InSAR Phase Unwrapping & Volcanic Deformation Suites",
+      "category": "InSAR & Geohazard Benchmarks",
+      "description": "Paired noisy wrapped interferograms, unwrapped phase ground truth, and Sentinel-1 global volcano/subsidence interferograms used to evaluate deep InSAR phase unwrapping and hazard detection.",
+      "modality": "Interferometric SAR (Sentinel-1 / TerraSAR-X Wrapped Phase)",
+      "resolution": "5–20 m interferometric phase grids",
+      "numberOfImages": 30000,
+      "classes": ["wrapped phase", "unwrapped phase", "coherence", "volcanic deformation", "subsidence", "landslide"],
+      "annotationType": "Dense continuous unwrapped phase & deformation bounding masks",
+      "geographicCoverage": "Global volcanic arcs & subsiding metropolitan basins",
+      "officialSource": "https://comet.nerc.ac.uk/comet-lics-portal/",
+      "papers": [
+        ["PhaseNet 2.0", "Noisy InSAR phase unwrapping benchmark"],
+        ["PU-GAN", "One-step 2D InSAR phase unwrapping evaluation"],
+        ["DeepInSAR", "Joint phase restoration & coherence estimation"],
+        ["InSAR-Volcano-CNN", "Global volcanic deformation detection"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MSTAR SOC & EOC SAR Automatic Target Recognition",
+      "task": "SAR Automatic Target Recognition (ATR)",
+      "datasetIds": ["MSTAR (Moving & Stationary Target Acquisition)"],
+      "evaluationProtocol": "Evaluates 10-class recognition accuracy under Standard Operating Conditions (17°→15° depression) and Extended Operating Conditions (large depression shift, target variants, occlusion).",
+      "metrics": ["SOC Accuracy", "EOC-D Accuracy", "EOC-V Accuracy"],
+      "officialUrl": "https://www.sdms.afrl.af.mil/",
+      "papers": ["A-ConvNets", "SAR-ATR-Survey", "MSFA-SAR", "HDANet (SAR-ATR)", "SAR-FewShot-Meta", "SARATR-X", "SAR-JEPA"]
+    },
+    {
+      "name": "Sim-to-Real & Few-Shot SAR Transfer (SAMPLE)",
+      "task": "Label-Efficient & SAR Foundation Models",
+      "datasetIds": ["SAMPLE (Synthetic & Measured Paired SAR)", "MSTAR (Moving & Stationary Target Acquisition)"],
+      "evaluationProtocol": "Trains exclusively on CAD-simulated SAR chips (or 1–10 measured shots) and tests zero-real/few-shot generalization on measured X-band targets.",
+      "metrics": ["Sim-to-Real Acc", "5-Shot Acc", "Open-Set AUROC"],
+      "officialUrl": "https://github.com/benjaminlewis-afrl/SAMPLE_dataset_public",
+      "papers": ["SAMPLE-Sim2Real", "SAR-FewShot-Meta", "SAR-OpenSet", "SARATR-X"]
+    },
+    {
+      "name": "Full-Polarimetric SAR Terrain Classification",
+      "task": "Polarimetric SAR (PolSAR) Analysis",
+      "datasetIds": ["Flevoland & San Francisco PolSAR", "AIR-PolSAR-Seg"],
+      "evaluationProtocol": "Evaluates complex-valued, 3D-CNN, superpixel-GCN, and ViT classifiers on coherency matrices (T3) under limited labeled ratios (1%–5%).",
+      "metrics": ["OA", "AA", "Kappa", "mIoU"],
+      "officialUrl": "https://radars.ac.cn/",
+      "papers": ["CV-CNN (PolSAR)", "PolSAR-3D-CNN", "PolSAR-GCN", "CV-ViT (PolSAR)", "AIR-PolSAR-Seg"]
+    },
+    {
+      "name": "Deep InSAR Phase Unwrapping & Filtering",
+      "task": "Interferometric SAR (InSAR) & Deformation",
+      "datasetIds": ["InSAR Phase Unwrapping & Volcanic Deformation Suites"],
+      "evaluationProtocol": "Measures unwrapped phase RMSE, residue reduction, and coherence accuracy across low-SNR and steep-topography wrapped interferograms.",
+      "metrics": ["Phase RMSE (rad)", "PSNR", "Residue Rate"],
+      "officialUrl": "https://comet.nerc.ac.uk/comet-lics-portal/",
+      "papers": ["PhaseNet 2.0", "PU-GAN", "DeepInSAR"]
+    },
+    {
+      "name": "Maritime SAR-AIS Fine-Grained Ship Recognition",
+      "task": "SAR Automatic Target Recognition (ATR)",
+      "datasetIds": ["FUSAR-Ship", "OpenSARShip"],
+      "evaluationProtocol": "Evaluates fine-grained vessel classification under strong class imbalance, azimuth rotation, and speckle noise.",
+      "metrics": ["Top-1 Acc", "Macro-F1", "Balanced Acc"],
+      "officialUrl": "https://opensar.sjtu.edu.cn/",
+      "papers": ["FUSAR-Ship", "OpenSARShip", "SARATR-X"]
+    },
+    {
+      "name": "Large-Scale SAR Foundation Pretraining (SARDet-100K)",
+      "task": "Label-Efficient & SAR Foundation Models",
+      "datasetIds": ["SARDet-100K", "BigEarthNet-MM (Sentinel-1 + Sentinel-2)"],
+      "evaluationProtocol": "Benchmarks multi-stage and self-supervised SAR pretraining transfer across detection, ATR, and multi-label scene classification.",
+      "metrics": ["mAP50", "Top-1 Acc", "Linear Probe F1"],
+      "officialUrl": "https://github.com/zcablii/SARDet_100K",
+      "papers": ["SARDet-100K", "SARATR-X", "SAR-JEPA", "BigEarthNet-MM"]
+    },
+    {
+      "name": "InSAR Geohazard & Surface Deformation Detection",
+      "task": "Interferometric SAR (InSAR) & Deformation",
+      "datasetIds": ["InSAR Phase Unwrapping & Volcanic Deformation Suites"],
+      "evaluationProtocol": "Assesses automated detection of rapid volcanic inflation, urban subsidence bowls, and active slope deformation across thousands of Sentinel-1 interferograms.",
+      "metrics": ["Detection F1", "False Alarm Rate", "AUC"],
+      "officialUrl": "https://comet.nerc.ac.uk/comet-lics-portal/",
+      "papers": ["InSAR-Volcano-CNN", "DeepInSAR"]
+    },
+    {
+      "name": "Sparse SAR Imaging & RFI Mitigation",
+      "task": "SAR Imaging, Autofocus & Reconstruction",
+      "datasetIds": ["MSTAR (Moving & Stationary Target Acquisition)"],
+      "evaluationProtocol": "Evaluates reconstructed SAR image quality under sub-Nyquist sampling and narrowband/wideband radio-frequency interference via NMSE, ENL, and SINR gain.",
+      "metrics": ["NMSE (dB)", "PSLR / ISLR", "SINR Gain"],
+      "officialUrl": "https://www.sdms.afrl.af.mil/",
+      "papers": ["ADMM-CSNet (SAR)", "RFI-Net (SAR)", "ISAR-DeepImaging"]
+    }
+  ],
+  "relations": [
+    { "source": "SARATR-X", "target": "A-ConvNets", "relationType": "EXTENDS", "evidence": "Evolves SAR ATR from small task-specific A-ConvNets to a large-scale self-supervised foundation model transferring across vehicle and maritime benchmarks." },
+    { "source": "SAR-JEPA", "target": "SARATR-X", "relationType": "SAME_FAMILY", "evidence": "Co-advances self-supervised SAR ATR pretraining by predicting multi-scale gradient targets in a joint-embedding predictive architecture to resist speckle." },
+    { "source": "MSFA-SAR", "target": "A-ConvNets", "relationType": "IMPROVES", "evidence": "Fuses electromagnetic attributed scattering centers with deep visual features to improve EOC robustness over pure CNNs." },
+    { "source": "HDANet (SAR-ATR)", "target": "MSFA-SAR", "relationType": "EXTENDS", "evidence": "Deepens physics-guided SAR recognition by coupling electromagnetic scattering topology with hierarchical deep representations." },
+    { "source": "SAR-ATR-Survey", "target": "A-ConvNets", "relationType": "BENCHMARKS", "evidence": "Critically audits data leakage, background correlation, and EOC pitfalls in deep SAR ATR architectures following A-ConvNets." },
+    { "source": "SARDet-100K", "target": "SARATR-X", "relationType": "COMPLEMENTS", "evidence": "Supplies a 100K-scale multi-sensor SAR benchmark enabling unified SAR foundation pretraining and cross-task transfer." },
+    { "source": "CV-ViT (PolSAR)", "target": "CV-CNN (PolSAR)", "relationType": "EXTENDS", "evidence": "Extends complex-valued radar convolutions to complex-valued self-attention Transformers preserving PolSAR amplitude and phase coherence." },
+    { "source": "PolSAR-GCN", "target": "PolSAR-3D-CNN", "relationType": "IMPROVES", "evidence": "Replaces fixed-grid 3D patches with superpixel graph convolutions to preserve sharp terrain boundaries with sparse PolSAR annotations." },
+    { "source": "PolSAR-3D-CNN", "target": "CV-CNN (PolSAR)", "relationType": "COMPARES_WITH", "evidence": "Explores joint spatial-polarimetric 3D convolutions alongside complex-valued 2D CNNs on Flevoland and San Francisco PolSAR benchmarks." },
+    { "source": "AIR-PolSAR-Seg", "target": "PolSAR-Decomp-Survey", "relationType": "EXTENDS", "evidence": "Provides a large-scale Gaofen-3 full-polarimetric segmentation benchmark grounded in classical polarimetric scattering mechanisms." },
+    { "source": "PU-GAN", "target": "PhaseNet 2.0", "relationType": "IMPROVES", "evidence": "Replaces multi-stage wrap-count classification in PhaseNet 2.0 with one-step conditional adversarial 2D InSAR phase unwrapping." },
+    { "source": "DeepInSAR", "target": "PhaseNet 2.0", "relationType": "COMPLEMENTS", "evidence": "Jointly performs interferometric phase filtering and coherence estimation upstream of deep InSAR phase unwrapping." },
+    { "source": "FUSAR-Ship", "target": "OpenSARShip", "relationType": "EXTENDS", "evidence": "Upgrades AIS-matched maritime SAR benchmarks from 10 m Sentinel-1 chips to meter-level Gaofen-3 high-resolution ship categories." },
+    { "source": "SAMPLE-Sim2Real", "target": "SAR-FewShot-Meta", "relationType": "SAME_FAMILY", "evidence": "Addresses measured SAR data scarcity via synthetic-to-measured adaptation alongside few-shot prototypical SAR ATR." },
+    { "source": "SAR-OpenSet", "target": "SAR-FewShot-Meta", "relationType": "COMPLEMENTS", "evidence": "Extends realistic SAR ATR evaluation from limited-shot known classes to rejecting unknown out-of-distribution radar targets." }
+  ]
+}

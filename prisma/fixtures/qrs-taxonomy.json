@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Physics-Guided ML & Radiative Transfer Inversion",
+    "color": "#38BDF8",
+    "description": "Hybrid frameworks embedding physical radiative transfer models (PROSAIL, MODTRAN) and conservation laws into neural networks for accurate, generalizable biophysical retrieval.",
+    "children": [
+      "Physics-Informed & Hybrid RTM Inversion",
+      "LAI, Chlorophyll & Vegetation Trait Retrieval",
+      "Radiometric Calibration & Atmospheric Correction"
+    ]
+  },
+  {
+    "name": "Land Surface Temperature, Radiation & Energy Balance",
+    "color": "#A78BFA",
+    "description": "Thermal infrared land surface temperature (LST) retrieval, all-weather LST reconstruction, surface albedo, solar irradiance, and evapotranspiration (ET) estimation.",
+    "children": [
+      "Land Surface Temperature (LST) Retrieval",
+      "All-Weather & Spatio-Temporal LST Downscaling",
+      "Surface Albedo, Radiation & Evapotranspiration"
+    ]
+  },
+  {
+    "name": "Soil Moisture, Hydrology & Cryosphere Retrieval",
+    "color": "#2DD4BF",
+    "description": "Microwave-optical synergy for high-resolution soil moisture retrieval and downscaling (SMAP/SMOS), snow water equivalent, permafrost, and terrestrial water storage.",
+    "children": [
+      "Soil Moisture Retrieval & Downscaling",
+      "Snow, Ice & Cryosphere Parameter Retrieval",
+      "Terrestrial Hydrology & Surface Water"
+    ]
+  },
+  {
+    "name": "Forest Biomass, Canopy Height & Carbon Estimation",
+    "color": "#F472B6",
+    "description": "Global and regional canopy height mapping and aboveground biomass (AGB) carbon stock estimation fusing spaceborne LiDAR (GEDI/ICESat-2) with optical and radar observations.",
+    "children": [
+      "Global Canopy Height & GEDI Fusion",
+      "Aboveground Biomass (AGB) & Carbon Mapping",
+      "Gross Primary Productivity & Flux Upscaling"
+    ]
+  },
+  {
+    "name": "Atmospheric Composition, Aerosols & Water Quality",
+    "color": "#FBBF24",
+    "description": "Satellite retrieval of aerosol optical depth (AOD), surface PM2.5, trace gases (NO2, O3, methane plumes), and inland/coastal water color and quality parameters.",
+    "children": [
+      "Aerosol (AOD) & Surface PM2.5 Retrieval",
+      "Greenhouse Gas & Trace Gas Inversion",
+      "Ocean Color & Inland Water Quality Retrieval"
+    ]
+  },
+  {
+    "name": "Quantitative Retrieval Benchmarks & Products",
+    "color": "#60A5FA",
+    "description": "Global ground-truth flux networks, spaceborne LiDAR validation archives, microwave soil moisture suites, and radiative transfer benchmarks.",
+    "children": [
+      "Biomass, Canopy & Vegetation Benchmarks",
+      "Thermal, Soil Moisture & Hydrology Benchmarks",
+      "Atmospheric & Water Quality Benchmarks"
+    ]
+  }
+]

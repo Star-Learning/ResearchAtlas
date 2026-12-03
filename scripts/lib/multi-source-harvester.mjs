@@ -629,6 +629,19 @@ export const RS_BASE_JOURNALS = [
   { issn: '2522-5839', venue: 'Nature Machine Intelligence', label: 'Nat. Mach. Intell.', rsNative: false },
 ];
 
+export const RS_SPECIALTY_JOURNALS = {
+  taes: { issn: '0018-9251', venue: 'IEEE Transactions on Aerospace and Electronic Systems', label: 'IEEE TAES', rsNative: false },
+  tvcg: { issn: '1077-2626', venue: 'IEEE Transactions on Visualization and Computer Graphics', label: 'IEEE TVCG', rsNative: false },
+  compag: { issn: '0168-1699', venue: 'Computers and Electronics in Agriculture', label: 'COMPAG', rsNative: false },
+  natCommun: { issn: '2041-1723', venue: 'Nature Communications', label: 'Nat. Commun.', rsNative: false },
+  natGeosci: { issn: '1752-0894', venue: 'Nature Geoscience', label: 'Nat. Geosci.', rsNative: false },
+  nature: { issn: '0028-0836', venue: 'Nature', label: 'Nature', rsNative: false },
+  science: { issn: '0036-8075', venue: 'Science', label: 'Science', rsNative: false },
+  essd: { issn: '1866-3516', venue: 'Earth System Science Data', label: 'ESSD', rsNative: false },
+  grl: { issn: '0094-8276', venue: 'Geophysical Research Letters', label: 'GRL', rsNative: false },
+  james: { issn: '1942-2466', venue: 'Journal of Advances in Modeling Earth Systems', label: 'JAMES', rsNative: false },
+};
+
 export const RS_CONF_PROCS = [
   {
     label: 'ACM MM',

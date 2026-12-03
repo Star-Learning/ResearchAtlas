@@ -13,6 +13,14 @@ const DEFAULT_PAIRS = [
   ['prisma/fixtures/rsvlm-bibliography.json', 'prisma/fixtures/rsvlm-resources.json'],
   ['prisma/fixtures/hsi-bibliography.json', 'prisma/fixtures/hsi-resources.json'],
   ['prisma/fixtures/rsrf-bibliography.json', 'prisma/fixtures/rsrf-resources.json'],
+  ['prisma/fixtures/rscd-bibliography.json', 'prisma/fixtures/rscd-resources.json'],
+  ['prisma/fixtures/rs3d-bibliography.json', 'prisma/fixtures/rs3d-resources.json'],
+  ['prisma/fixtures/rssar-bibliography.json', 'prisma/fixtures/rssar-resources.json'],
+  ['prisma/fixtures/rsgeo-bibliography.json', 'prisma/fixtures/rsgeo-resources.json'],
+  ['prisma/fixtures/sits-bibliography.json', 'prisma/fixtures/sits-resources.json'],
+  ['prisma/fixtures/qrs-bibliography.json', 'prisma/fixtures/qrs-resources.json'],
+  ['prisma/fixtures/rsvt-bibliography.json', 'prisma/fixtures/rsvt-resources.json'],
+  ['prisma/fixtures/rswod-bibliography.json', 'prisma/fixtures/rswod-resources.json'],
 ];
 
 const STOP = new Set([

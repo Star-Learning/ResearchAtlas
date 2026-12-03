@@ -4,14 +4,22 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
+  Box,
   CalendarClock,
   Check,
   ChevronDown,
   Clock,
+  CloudRain,
   Compass,
   Crosshair,
+  GitCompare,
   Layers,
+  MapPin,
+  Radar,
   Sparkles,
+  Sprout,
+  Thermometer,
+  Video,
   Wand2,
 } from 'lucide-react';
 import {
@@ -40,12 +48,28 @@ function DomainIcon({ icon }: { icon: AtlasDomainEntry['icon'] }) {
   switch (icon) {
     case 'detection':
       return <Crosshair size={20} color="#f8fafc" />;
+    case 'change':
+      return <GitCompare size={20} color="#f8fafc" />;
     case 'vlm':
       return <Sparkles size={20} color="#f8fafc" />;
     case 'hyperspectral':
       return <Layers size={20} color="#f8fafc" />;
     case 'restoration':
       return <Wand2 size={20} color="#f8fafc" />;
+    case 'lidar':
+      return <Box size={20} color="#f8fafc" />;
+    case 'sar':
+      return <Radar size={20} color="#f8fafc" />;
+    case 'geoloc':
+      return <MapPin size={20} color="#f8fafc" />;
+    case 'sits':
+      return <Sprout size={20} color="#f8fafc" />;
+    case 'quantitative':
+      return <Thermometer size={20} color="#f8fafc" />;
+    case 'tracking':
+      return <Video size={20} color="#f8fafc" />;
+    case 'weather':
+      return <CloudRain size={20} color="#f8fafc" />;
     case 'timeseries':
       return <Activity size={20} color="#f8fafc" />;
     default:

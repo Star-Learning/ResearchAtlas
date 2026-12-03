@@ -20,19 +20,32 @@ test('Open-source Domain Selector, Knowledge Graph, Zero-Jitter Timeline, Instit
     await page.getByTestId('domain-selector-btn').click();
     await expect(page.getByRole('listbox', { name: /Select research domain/i })).toBeVisible();
     await expect(page.getByTestId('domain-option-remote-sensing-object-detection')).toBeVisible();
+    await expect(page.getByTestId('domain-option-remote-sensing-change-detection')).toBeVisible();
     await expect(page.getByTestId('domain-option-remote-sensing-vlm-foundation-models')).toBeVisible();
     await expect(page.getByTestId('domain-option-hyperspectral-image-analysis')).toBeVisible();
     await expect(page.getByTestId('domain-option-remote-sensing-image-restoration-fusion')).toBeVisible();
+    await expect(page.getByTestId('domain-option-remote-sensing-3d-photogrammetry-lidar')).toBeVisible();
+    await expect(page.getByTestId('domain-option-sar-polsar-insar-intelligence')).toBeVisible();
+    await expect(page.getByTestId('domain-option-remote-sensing-geolocalization-scene')).toBeVisible();
+    await expect(page.getByTestId('domain-option-satellite-image-time-series-agriculture')).toBeVisible();
+    await expect(page.getByTestId('domain-option-quantitative-remote-sensing-retrieval')).toBeVisible();
+    await expect(page.getByTestId('domain-option-satellite-video-uav-tracking')).toBeVisible();
+    await expect(page.getByTestId('domain-option-weather-ocean-disaster-eo')).toBeVisible();
     await expect(page.getByTestId('domain-option-time-series-forecasting')).toBeVisible();
 
-    await page.getByTestId('domain-option-remote-sensing-object-detection').click();
-    await expect(page.getByTestId('domain-selector-btn')).toContainText('Remote Sensing Object Detection');
-    await expect(page.getByText(/DOTA|Oriented R-CNN|LSKNet/).first()).toBeVisible();
+    await page.getByTestId('domain-option-remote-sensing-3d-photogrammetry-lidar').click();
+    await expect(page.getByTestId('domain-selector-btn')).toContainText('3D Remote Sensing, Photogrammetry & LiDAR');
+    await expect(page.getByText(/Sat-NeRF|CityGaussian|DALES|RandLA-Net/).first()).toBeVisible();
 
     await page.getByTestId('domain-selector-btn').click();
-    await page.getByTestId('domain-option-hyperspectral-image-analysis').click();
-    await expect(page.getByTestId('domain-selector-btn')).toContainText('Hyperspectral Image Analysis');
-    await expect(page.getByText(/SpectralFormer|SpectralGPT|SSRN/).first()).toBeVisible();
+    await page.getByTestId('domain-option-sar-polsar-insar-intelligence').click();
+    await expect(page.getByTestId('domain-selector-btn')).toContainText('SAR, PolSAR & InSAR Intelligence');
+    await expect(page.getByText(/A-ConvNets|SARATR-X|PolSAR|PhaseNet/).first()).toBeVisible();
+
+    await page.getByTestId('domain-selector-btn').click();
+    await page.getByTestId('domain-option-weather-ocean-disaster-eo').click();
+    await expect(page.getByTestId('domain-selector-btn')).toContainText('Weather, Ocean & Disaster EO AI');
+    await expect(page.getByText(/Pangu-Weather|GraphCast|Aurora|Sen1Floods11/).first()).toBeVisible();
 
     await page.getByTestId('domain-selector-btn').click();
     await page.getByTestId('domain-option-time-series-forecasting').click();

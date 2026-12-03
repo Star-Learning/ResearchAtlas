@@ -1,0 +1,66 @@
+[
+  {
+    "name": "SAR Automatic Target Recognition (ATR)",
+    "color": "#38BDF8",
+    "description": "Deep learning and scattering-informed recognition of military vehicles, aircraft, and maritime ships in Synthetic Aperture Radar imagery under aspect variation and depression-angle shifts.",
+    "children": [
+      "SAR Vehicle & Aircraft ATR",
+      "SAR Ship Recognition & Classification",
+      "Complex-Valued Neural Networks (CVNN)",
+      "Scattering-Aware & Physics-Guided ATR"
+    ]
+  },
+  {
+    "name": "Polarimetric SAR (PolSAR) Analysis",
+    "color": "#A78BFA",
+    "description": "Target scattering decomposition, polarimetric covariance representation, and terrain/land-cover classification across full-polarimetric and compact-polarimetric SAR data.",
+    "children": [
+      "PolSAR Land-Cover Classification",
+      "Polarimetric Target Decomposition",
+      "PolSAR Superpixel & Graph Networks",
+      "Multi-Frequency & Dual-Pol Fusion"
+    ]
+  },
+  {
+    "name": "Interferometric SAR (InSAR) & Deformation",
+    "color": "#2DD4BF",
+    "description": "Deep phase unwrapping, interferogram denoising, coherence estimation, and multi-temporal DInSAR / PS-InSAR monitoring of land subsidence, earthquakes, and landslides.",
+    "children": [
+      "InSAR Phase Unwrapping & Filtering",
+      "Surface Deformation & Subsidence Monitoring",
+      "InSAR Landslide & Geohazard Detection",
+      "Coherence & Atmospheric Delay Correction"
+    ]
+  },
+  {
+    "name": "SAR Imaging, Autofocus & Reconstruction",
+    "color": "#F472B6",
+    "description": "Sparse microwave imaging, deep unfolding compressed-sensing SAR reconstruction, phase-error autofocus, and radio-frequency interference (RFI) mitigation.",
+    "children": [
+      "Sparse & Deep Unfolding SAR Imaging",
+      "SAR Autofocus & Motion Compensation",
+      "RFI Mitigation & Clutter Suppression",
+      "ISAR Imaging & Space Target Analysis"
+    ]
+  },
+  {
+    "name": "Label-Efficient & SAR Foundation Models",
+    "color": "#FBBF24",
+    "description": "Few-shot, zero-shot, open-set, cross-sensor domain adaptation, and large-scale self-supervised SAR foundation models bridging simulated and measured radar imagery.",
+    "children": [
+      "Few-Shot & Open-Set SAR Recognition",
+      "Sim-to-Real & Cross-Domain SAR Adaptation",
+      "SAR Self-Supervised & Foundation Models"
+    ]
+  },
+  {
+    "name": "SAR, PolSAR & InSAR Benchmarks",
+    "color": "#60A5FA",
+    "description": "Standardized measured/synthetic SAR ATR, maritime ship, polarimetric terrain, and interferometric phase-unwrapping datasets and evaluation protocols.",
+    "children": [
+      "SAR ATR & Maritime Benchmarks",
+      "PolSAR Classification Benchmarks",
+      "InSAR & Geohazard Benchmarks"
+    ]
+  }
+]

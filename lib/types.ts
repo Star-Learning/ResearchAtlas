@@ -8,7 +8,7 @@ export interface Paper {
  venue:string|null;doi:string|null;url:string|null;pdfUrl?:string|null;codeUrl?:string|null;arxivId?:string|null;openAlexId?:string|null;semanticScholarId?:string|null;keywords:string[];paperType?:string|null;citationCount?:number|null;
  metadataSource?:string;metadataVerifiedAt?:string|null;verificationStatus?:string;visibility?:string;directionIds:ID[];methodIds:ID[];datasetIds:ID[];tagIds:ID[];classifications?:{directionId:ID;classificationSource:string;confirmed:boolean}[]
 }
-export interface Relation {id:ID;sourcePaperId:ID;targetPaperId:ID;relationType:string;evidence?:string|null;evidenceSource?:string|null;confidence?:number|null;verificationStatus?:string;visibility?:string}
+export interface Relation {id:ID;sourcePaperId:ID;targetPaperId:ID;relationType:string;evidence?:string|null;evidenceSource?:string|null;deltaTag?:string|null;deltaTagZh?:string|null;confidence?:number|null;verificationStatus?:string;visibility?:string}
 export interface Dataset extends Named {category?:string|null;modality?:string|null;resolution?:string|null;numberOfImages?:number|null;classes:string[];annotationType?:string|null;geographicCoverage?:string|null;url?:string|null;officialSource?:string|null;metadataSource?:string|null;verificationStatus?:string;paperIds?:ID[];paperUsage?:{paperId:ID;usage:string|null}[]}
 export interface Benchmark extends Named {task?:string|null;evaluationProtocol?:string|null;metrics:string[];officialUrl?:string|null;datasetIds:ID[];paperIds:ID[]}
 export interface Note {id:ID;title:string;body:string;paperId?:ID|null;kind:string;updatedAt:string}

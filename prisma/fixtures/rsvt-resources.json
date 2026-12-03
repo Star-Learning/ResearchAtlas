@@ -1,0 +1,192 @@
+{
+  "datasets": [
+    {
+      "name": "SatSOT",
+      "category": "Satellite Video Detection & Tracking Benchmarks",
+      "description": "First dedicated satellite video single-object tracking benchmark containing 105 sequences (27,664 frames) captured by Jilin-1, Carbonite-2, and SkySat covering cars, trains, planes, and ships.",
+      "modality": "Spaceborne Optical Satellite Video (Jilin-1 / SkySat)",
+      "resolution": "0.9–1.2 m GSD (10–25 fps)",
+      "numberOfImages": 105,
+      "classes": ["car", "train", "plane", "ship"],
+      "annotationType": "Frame-by-frame bounding boxes & 11 satellite-video challenge attributes",
+      "geographicCoverage": "Global urban highways, harbors & rail corridors",
+      "officialSource": "https://github.com/zqcraft/SatSOT",
+      "papers": [
+        ["SatSOT", "Introducing publication"],
+        ["CFME", "Motion-compensated satellite correlation filter benchmark"],
+        ["HRSiam", "High-resolution Siamese satellite video tracker"],
+        ["PASiam", "Predicting-attention satellite video tracker"]
+      ]
+    },
+    {
+      "name": "VISO / WAMI Satellite Moving Object Suites",
+      "category": "Satellite Video Detection & Tracking Benchmarks",
+      "description": "Large-scale Jilin-1 satellite video and wide-area motion imagery (WAMI) benchmark suite containing tens of thousands of tiny low-contrast moving vehicles, ships, trains, and airplanes.",
+      "modality": "Jilin-1 Satellite Video & Aerial WAMI",
+      "resolution": "0.92 m GSD (10 fps, tiny 4×4–15×15 px targets)",
+      "numberOfImages": 47,
+      "classes": ["car", "airplane", "ship", "train"],
+      "annotationType": "Dense moving-object detection boxes & multi-object trajectory IDs",
+      "geographicCoverage": "Major global cities, ports & airports",
+      "officialSource": "https://github.com/QingyongHu/VISO",
+      "papers": [
+        ["ClusterNet (SatVid)", "Foundational spatio-temporal tiny moving-target detector"],
+        ["SatVid-SR", "Satellite video super-resolution & enhancement"]
+      ]
+    },
+    {
+      "name": "UAV123 & UAV20L",
+      "category": "UAV SOT & MOT Benchmarks",
+      "description": "Canonical low-altitude aerial single-object tracking benchmark comprising 123 HD drone video sequences (110K+ frames) including 20 long-term sequences with severe occlusion and aspect changes.",
+      "modality": "Low-Altitude UAV Optical RGB Video",
+      "resolution": "720p HD (30 fps)",
+      "numberOfImages": 123,
+      "classes": ["car", "truck", "person", "boat", "wakeboard", "building", "UAV"],
+      "annotationType": "Axis-aligned bounding boxes & 12 challenge attributes",
+      "geographicCoverage": "Outdoor campus, coastal & roadway UAV flights",
+      "officialSource": "https://cemse.kaust.edu.sa/ivul/uav123",
+      "papers": [
+        ["UAV123", "Introducing publication"],
+        ["ARCF", "Aberrance-repressed real-time DCF evaluation"],
+        ["AutoTrack", "Spatio-temporal regularized UAV tracker"],
+        ["HiFT", "Hierarchical aerial Transformer tracker"],
+        ["TCTrack", "Temporal-context UAV Transformer tracker"],
+        ["AVTrack", "Adaptive view-invariant real-time ViT tracker"]
+      ]
+    },
+    {
+      "name": "UAVDT (UAV Detection & Tracking)",
+      "category": "UAV SOT & MOT Benchmarks",
+      "description": "100 complex urban drone video sequences (~80,000 frames) annotated for vehicle detection, single-object tracking (SOT), and multi-object tracking (MOT) across daylight, fog, and nighttime weather.",
+      "modality": "Oblique Urban UAV RGB Video",
+      "resolution": "1024 × 540 px (30 fps)",
+      "numberOfImages": 100,
+      "classes": ["car", "truck", "bus"],
+      "annotationType": "Bounding boxes, track IDs, weather, altitude & camera-view tags",
+      "geographicCoverage": "Urban expressways, T-junctions & squares",
+      "officialSource": "https://sites.google.com/view/grli-uavdt/",
+      "papers": [
+        ["UAVDT", "Introducing publication"],
+        ["AutoTrack", "Urban UAV SOT evaluation"],
+        ["HiFT", "Aerial Transformer tracking benchmark"],
+        ["TCTrack", "Temporal aerial tracking evaluation"]
+      ]
+    },
+    {
+      "name": "VisDrone-SOT & VisDrone-MOT",
+      "category": "UAV SOT & MOT Benchmarks",
+      "description": "Flagship large-scale drone benchmark featuring 167 SOT sequences and 96 dense urban MOT videos captured across 14 Chinese cities with hundreds of crowded moving pedestrians and vehicles.",
+      "modality": "Oblique UAV Optical RGB Video",
+      "resolution": "Up to 3840 × 2160 px",
+      "numberOfImages": 263,
+      "classes": ["pedestrian", "people", "bicycle", "car", "van", "truck", "tricycle", "bus", "motor"],
+      "annotationType": "Dense multi-object tracking trajectories & occlusion levels",
+      "geographicCoverage": "14 Chinese cities across day & night conditions",
+      "officialSource": "https://github.com/VisDrone/VisDrone-Dataset",
+      "papers": [
+        ["VisDrone-Track", "Introducing publication"],
+        ["UAVMOT", "Drone multi-object tracking benchmark"],
+        ["SAM-DA (Night UAV)", "Nighttime domain-adaptive UAV tracking"]
+      ]
+    },
+    {
+      "name": "Anti-UAV & Anti-UAV410",
+      "category": "Anti-UAV & Thermal Tracking Benchmarks",
+      "description": "Dedicated counter-drone multi-modal (RGB + Thermal Infrared) and wild thermal infrared tracking benchmarks (318 dual-modal videos in Anti-UAV; 410 challenging thermal sequences in Anti-UAV410) for tiny agile UAV targets.",
+      "modality": "Dual-Modal RGB + Thermal Infrared (TIR) Video",
+      "resolution": "640 × 512 TIR & 1920 × 1080 RGB",
+      "numberOfImages": 410,
+      "classes": ["rotary-wing UAV", "fixed-wing tiny drone"],
+      "annotationType": "Bounding boxes, target visibility flags & tiny/out-of-view attributes",
+      "geographicCoverage": "Complex sky, urban skyline, mountain & nighttime backgrounds",
+      "officialSource": "https://github.com/ZhaoJ9014/Anti-UAV",
+      "papers": [
+        ["Anti-UAV", "Introducing dual-modal Anti-UAV benchmark"],
+        ["Anti-UAV410", "Introducing wild thermal Anti-UAV410 benchmark"]
+      ]
+    },
+    {
+      "name": "MOR-UAV",
+      "category": "UAV SOT & MOT Benchmarks",
+      "description": "Aerial moving object recognition benchmark of 30 UAV video sequences (10,948 frames, 89,783 moving object instances) captured from moving drone platforms under camera motion.",
+      "modality": "Moving-Camera UAV RGB Video",
+      "resolution": "1280 × 720 to 1920 × 1080 px",
+      "numberOfImages": 30,
+      "classes": ["moving car", "moving heavy vehicle"],
+      "annotationType": "Axis-aligned moving-object boxes under ego-motion",
+      "geographicCoverage": "Diverse traffic, roundabout & highway scenes",
+      "officialSource": "https://github.com/vision-iitrpr/MOR-UAV",
+      "papers": [
+        ["MOR-UAV", "Introducing publication"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Satellite Video Single Object Tracking (SatSOT)",
+      "task": "Satellite Video Single & Multi-Object Tracking",
+      "datasetIds": ["SatSOT"],
+      "evaluationProtocol": "One-Pass Evaluation (OPE) measuring Precision (at 20 px & tight 5 px thresholds) and Success AUC on 105 spaceborne sequences.",
+      "metrics": ["Success AUC", "Precision (20px)", "Precision (5px)"],
+      "officialUrl": "https://github.com/zqcraft/SatSOT",
+      "papers": ["SatSOT", "CFME", "HRSiam", "PASiam"]
+    },
+    {
+      "name": "Real-Time Onboard UAV Single Object Tracking (UAV123 & UAVDT)",
+      "task": "UAV & Drone Single Object Tracking",
+      "datasetIds": ["UAV123 & UAV20L", "UAVDT (UAV Detection & Tracking)"],
+      "evaluationProtocol": "Evaluates tracking Success AUC, Precision, and onboard CPU/edge FPS across rapid UAV camera motion and scale variation.",
+      "metrics": ["Success AUC", "Precision", "FPS (CPU/Edge)"],
+      "officialUrl": "https://cemse.kaust.edu.sa/ivul/uav123",
+      "papers": ["UAV123", "UAVDT", "ARCF", "AutoTrack", "HiFT", "TCTrack", "AVTrack"]
+    },
+    {
+      "name": "Dense Drone Multi-Object Tracking (VisDrone-MOT)",
+      "task": "UAV Multi-Object, RGB-T & Anti-UAV Tracking",
+      "datasetIds": ["VisDrone-SOT & VisDrone-MOT", "UAVDT (UAV Detection & Tracking)"],
+      "evaluationProtocol": "CLEAR MOT and HOTA protocols measuring MOTA, IDF1, HOTA, and ID switches across dense aerial traffic.",
+      "metrics": ["MOTA", "IDF1", "HOTA", "IDs"],
+      "officialUrl": "https://github.com/VisDrone/VisDrone-Dataset",
+      "papers": ["VisDrone-Track", "UAVMOT"]
+    },
+    {
+      "name": "Thermal & Multi-Modal Counter-Drone Tracking (Anti-UAV)",
+      "task": "UAV Multi-Object, RGB-T & Anti-UAV Tracking",
+      "datasetIds": ["Anti-UAV & Anti-UAV410"],
+      "evaluationProtocol": "State accuracy combining IoU on visible frames with absence-prediction penalty when agile drones exit the thermal field of view.",
+      "metrics": ["State Accuracy (SA)", "Success AUC", "Precision"],
+      "officialUrl": "https://github.com/ZhaoJ9014/Anti-UAV",
+      "papers": ["Anti-UAV", "Anti-UAV410"]
+    },
+    {
+      "name": "Satellite Video Tiny Moving Object Detection (MOVD)",
+      "task": "Satellite Video Moving Object Detection",
+      "datasetIds": ["VISO / WAMI Satellite Moving Object Suites", "MOR-UAV"],
+      "evaluationProtocol": "Evaluates pixel-tiny moving target recall, precision, and F1 score under global satellite ego-motion and low SNR.",
+      "metrics": ["F1-Score", "Precision", "Recall", "mAP"],
+      "officialUrl": "https://github.com/QingyongHu/VISO",
+      "papers": ["ClusterNet (SatVid)", "MOR-UAV"]
+    },
+    {
+      "name": "Nighttime & Low-Light UAV Visual Tracking",
+      "task": "UAV & Drone Single Object Tracking",
+      "datasetIds": ["VisDrone-SOT & VisDrone-MOT"],
+      "evaluationProtocol": "Evaluates day-to-night domain adaptation and low-light enhancement robustness on dark aerial tracking benchmarks.",
+      "metrics": ["Success AUC", "Precision", "Norm. Precision"],
+      "officialUrl": "https://github.com/vision4robotics",
+      "papers": ["SAM-DA (Night UAV)"]
+    }
+  ],
+  "relations": [
+    { "source": "AutoTrack", "target": "ARCF", "relationType": "IMPROVES", "evidence": "Replaces fixed spatio-temporal regularization weights in ARCF with automatic local-global response-variation regularization for onboard CPU UAV tracking." },
+    { "source": "HiFT", "target": "AutoTrack", "relationType": "OUTPERFORMS", "evidence": "Introduces hierarchical multi-scale Vision Transformer feature fusion tailored specifically for aerial UAV tracking beyond correlation filters." },
+    { "source": "TCTrack", "target": "HiFT", "relationType": "EXTENDS", "evidence": "Injects online temporal context encoding and adaptive temporal Transformer refinement into HiFT for drone motion continuity." },
+    { "source": "AVTrack", "target": "TCTrack", "relationType": "IMPROVES", "evidence": "Introduces adaptive token pruning and view-invariant mutual-information ViT learning to achieve fast, accurate real-time UAV tracking." },
+    { "source": "SAM-DA (Night UAV)", "target": "TCTrack", "relationType": "EXTENDS", "evidence": "Bridges severe day-to-night domain gaps in aerial tracking by generating SAM-powered nighttime target domain adaptation samples." },
+    { "source": "Anti-UAV410", "target": "Anti-UAV", "relationType": "EXTENDS", "evidence": "Scales counter-drone benchmarks to 410 wild thermal infrared sequences featuring tiny scale, thermal crossover, and frequent target disappearance." },
+    { "source": "UAVMOT", "target": "VisDrone-Track", "relationType": "BENCHMARKS", "evidence": "Introduces ID feature update and adaptive motion filtering to tackle nonlinear drone camera motion on VisDrone-MOT." },
+    { "source": "HRSiam", "target": "PASiam", "relationType": "IMPROVES", "evidence": "Preserves high-resolution spatial details alongside motion fusion to track sub-10-pixel vehicles in Jilin-1 satellite videos." },
+    { "source": "SatSOT", "target": "CFME", "relationType": "BENCHMARKS", "evidence": "Establishes the standardized 105-sequence spaceborne video benchmark evaluating motion-compensated correlation filters and Siamese satellite trackers." },
+    { "source": "UAVDT", "target": "UAV123", "relationType": "EXTENDS", "evidence": "Extends low-altitude UAV benchmarks from single-object tracking in UAV123 to joint urban detection, SOT, and multi-object tracking across weather conditions." }
+  ]
+}

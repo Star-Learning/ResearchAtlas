@@ -110,7 +110,16 @@ const TOP_VENUE_LANES: { acronym: string; color: string; tier: string }[] = [
   { acronym: 'GSIS', color: '#38bdf8', tier: 'CAS Q1' },
   { acronym: 'TCSVT', color: '#818cf8', tier: 'CAS Q1' },
   { acronym: 'TMM', color: '#f472b6', tier: 'CAS Q1' },
+  { acronym: 'IEEE TVCG', color: '#a78bfa', tier: 'CCF-A · Q1' },
+  { acronym: 'IEEE TAES', color: '#22d3ee', tier: 'CAS Q1' },
+  { acronym: 'COMPAG', color: '#4ade80', tier: 'CAS Q1' },
+  { acronym: 'Nature', color: '#fbbf24', tier: 'CAS Q1' },
+  { acronym: 'Science', color: '#f59e0b', tier: 'CAS Q1' },
+  { acronym: 'Nat. Commun.', color: '#fb923c', tier: 'CAS Q1' },
   { acronym: 'Nat. Mach. Intell.', color: '#fbbf24', tier: 'CAS Q1' },
+  { acronym: 'ESSD', color: '#34d399', tier: 'CAS Q1' },
+  { acronym: 'JAMES', color: '#38bdf8', tier: 'CAS Q1' },
+  { acronym: 'GRL', color: '#60a5fa', tier: 'CAS Q1' },
   { acronym: 'IEEE TITS', color: '#2dd4bf', tier: 'CAS Q1' },
   { acronym: 'IEEE TSG', color: '#14b8a6', tier: 'CAS Q1' },
   { acronym: 'IEEE TII', color: '#06b6d4', tier: 'CAS Q1' },
@@ -225,6 +234,102 @@ function paradigmBucket(
       return 'p3';
     }
     if (/gan\b|adversarial|multi[- ]temporal|multi[- ]frame|uncertainty|sar[- ]guided|sar[- ]to[- ]optical|cloud/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'remote-sensing-change-detection') {
+    if (/mamba|state[- ]space|\bsam\b|segment anything|foundation|zero[- ]shot|open[- ]vocabulary|vision[- ]language|anychange|\bban\b/i.test(txt)) {
+      return 'p4';
+    }
+    if (/heterogeneous|optical[- ]sar|cross[- ]sensor|semantic change|\bscd\b|damage|3d/i.test(txt)) {
+      return 'p3';
+    }
+    if (/transformer|attention|swin|\bvit\b|\bbit\b|changeformer|stanet/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'remote-sensing-3d-photogrammetry-lidar') {
+    if (/gaussian splatting|3dgs\b|nerf\b|neural radiance|novel view|digital twin|neural surface/i.test(txt)) {
+      return 'p4';
+    }
+    if (/3d building|roof|lod[23]|fusion|registration|individual tree|forest/i.test(txt)) {
+      return 'p3';
+    }
+    if (/point cloud|lidar|laser scanning|als\b|mls\b|randla|sensaturban|dales/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'sar-polsar-insar-intelligence') {
+    if (/foundation|self[- ]supervised|jepa|few[- ]shot|open[- ]set|sim[- ]to[- ]real|saratr-x|contrastive/i.test(txt)) {
+      return 'p4';
+    }
+    if (/insar|interferometr|phase unwrapping|deformation|subsidence|scattering|physics[- ]guided/i.test(txt)) {
+      return 'p3';
+    }
+    if (/complex[- ]valued|cvnn|polsar|polarimetric|graph|gcn\b|superpixel/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'remote-sensing-geolocalization-scene') {
+    if (/contrastive|infonce|hard negative|sample4geo|geoclip|\bclip\b|zero[- ]shot|few[- ]shot|foundation/i.test(txt)) {
+      return 'p4';
+    }
+    if (/transformer|\bvit\b|swin|mamba|cross[- ]modal|text[- ]image/i.test(txt)) {
+      return 'p3';
+    }
+    if (/polar|bev\b|pose|orientation|part|lpn\b|fsra\b|drone|uav|cross[- ]view|geo[- ]?locali/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'satellite-image-time-series-agriculture') {
+    if (/foundation|self[- ]supervised|pre[- ]train|masked autoencoder|presto|croma|anysat|sits-bert|sits-former/i.test(txt)) {
+      return 'p4';
+    }
+    if (/sentinel[- ]?1.*sentinel[- ]?2|optical.*sar|yield|boundary|parcel|phenology|spatio[- ]?temporal.*fusion/i.test(txt)) {
+      return 'p3';
+    }
+    if (/transformer|temporal attention|u-tae|l-tae|tsvit|self[- ]attention/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'quantitative-remote-sensing-retrieval') {
+    if (/physics[- ]informed|physics[- ]guided|physics[- ]constrained|transformer|\bvit\b|self[- ]supervised|foundation/i.test(txt)) {
+      return 'p4';
+    }
+    if (/gedi|biomass|canopy height|carbon|flux|gpp\b/i.test(txt)) {
+      return 'p3';
+    }
+    if (/land surface temperature|\blst\b|soil moisture|smap|methane|aerosol|pm2\.5|water quality/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'satellite-video-uav-tracking') {
+    if (/transformer|\bvit\b|mamba|vision[- ]language|\bsam\b|adaptive|hift\b|tctrack|avtrack/i.test(txt)) {
+      return 'p4';
+    }
+    if (/anti[- ]uav|rgb[- ]t|thermal|night|low[- ]light|multi[- ]drone|collaborative/i.test(txt)) {
+      return 'p3';
+    }
+    if (/satellite video|viso\b|satsot|tracklet|multi[- ]object track|\bmot\b/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'weather-ocean-disaster-eo') {
+    if (/diffusion|foundation|gencast|prediff|climax|aurora|neuralgcm|aardvark|probabilistic/i.test(txt)) {
+      return 'p4';
+    }
+    if (/global.*weather|pangu|graphcast|fourcastnet|fengwu|fuxi|weatherbench|assimilation/i.test(txt)) {
+      return 'p3';
+    }
+    if (/nowcast|dgmr|nowcastnet|earthformer|sevir|metnet|cyclone|storm|cloud/i.test(txt)) {
       return 'p2';
     }
     return 'p1';

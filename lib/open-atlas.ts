@@ -8,12 +8,19 @@ export interface InstitutionRef {
   type: string | null;
 }
 
+export type PaperRole = 'foundation' | 'method' | 'dataset' | 'survey';
+
 export interface EnrichedPaper extends Paper {
   venueAcronym: string;
   venueTier: 'CCF-A & CAS Q1' | 'CCF-A' | 'CAS Q1' | 'Top Venue' | null;
   isCcfA: boolean;
   isCasQ1: boolean;
   institutions: InstitutionRef[];
+  paperRole?: PaperRole;
+  methodFamily?: string;
+  citationVelocity?: number;
+  isRisingStar?: boolean;
+  crossDomains?: AtlasDomainSlug[];
 }
 
 export interface DomainCorpusSummary {

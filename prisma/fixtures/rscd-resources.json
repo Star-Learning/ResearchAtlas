@@ -1,0 +1,265 @@
+{
+  "datasets": [
+    {
+      "name": "LEVIR-CD & LEVIR-CD+",
+      "category": "Binary & Building CD Benchmarks",
+      "description": "Flagship bitemporal VHR Google Earth building change detection dataset (637 pairs in LEVIR-CD, expanded to 985 pairs and 80,000+ changed buildings in LEVIR-CD+) spanning 5–14 year intervals.",
+      "modality": "Bi-Temporal Optical RGB (Google Earth)",
+      "resolution": "0.5 m (1024 × 1024 px)",
+      "numberOfImages": 985,
+      "classes": ["building construction", "building demolition", "unchanged"],
+      "annotationType": "Pixel-level binary building change masks",
+      "geographicCoverage": "20 regions across Texas, United States",
+      "officialSource": "https://justchenhao.github.io/LEVIR/",
+      "papers": [
+        ["STANet", "Introducing publication"],
+        ["BIT", "Primary Transformer CD benchmark"],
+        ["ChangeFormer", "Siamese Transformer CD evaluation"],
+        ["ChangeMamba", "Mamba state-space CD benchmark"],
+        ["BAN", "Foundation-adapted CD evaluation"],
+        ["AnyChange", "Zero-shot SAM CD evaluation"]
+      ]
+    },
+    {
+      "name": "WHU-CD",
+      "category": "Binary & Building CD Benchmarks",
+      "description": "Ultra-high-resolution aerial building change detection dataset capturing post-earthquake urban reconstruction in Christchurch, New Zealand between 2012 and 2016.",
+      "modality": "Bi-Temporal Aerial RGB",
+      "resolution": "0.075 m (32,507 × 15,354 px mosaic)",
+      "numberOfImages": 7620,
+      "classes": ["changed building", "unchanged"],
+      "annotationType": "High-precision vector-rasterized building change masks",
+      "geographicCoverage": "Christchurch, New Zealand (20.5 km²)",
+      "officialSource": "https://gpcv.whu.edu.cn/data/building_dataset.html",
+      "papers": [
+        ["WHU-CD", "Introducing publication"],
+        ["BIT", "Standard building CD evaluation"],
+        ["ChangeMamba", "High-resolution building CD benchmark"],
+        ["Changer", "Feature-exchange CD evaluation"]
+      ]
+    },
+    {
+      "name": "SYSU-CD",
+      "category": "Binary & Building CD Benchmarks",
+      "description": "20,000 bitemporal 0.5 m aerial image pairs collected over Hong Kong covering diverse urban construction, suburban expansion, groundwork, vegetation change, road widening, and sea construction.",
+      "modality": "Bi-Temporal Aerial RGB",
+      "resolution": "0.5 m (256 × 256 px)",
+      "numberOfImages": 20000,
+      "classes": ["newly built urban buildings", "suburban dilation", "groundwork", "vegetation change", "road expansion", "sea construction"],
+      "annotationType": "Binary multi-type urban change masks",
+      "geographicCoverage": "Hong Kong (2007–2014)",
+      "officialSource": "https://github.com/liumency/SYSU-CD",
+      "papers": [
+        ["SYSU-CD", "Introducing publication"],
+        ["ChangeMamba", "Multi-scene binary CD evaluation"],
+        ["SAM-CD", "SAM-adapted CD benchmark"]
+      ]
+    },
+    {
+      "name": "DSIFN-CD",
+      "category": "Binary & Building CD Benchmarks",
+      "description": "High-resolution bitemporal urban change detection dataset spanning six major Chinese cities with complex illumination, seasonal vegetation, and multi-object structural changes.",
+      "modality": "Bi-Temporal Optical RGB",
+      "resolution": "2 m (512 × 512 px)",
+      "numberOfImages": 3988,
+      "classes": ["changed", "unchanged"],
+      "annotationType": "Manually delineated pixel-level change masks",
+      "geographicCoverage": "Beijing, Chengdu, Shenzhen, Chongqing, Wuhan & Xi'an",
+      "officialSource": "https://github.com/GeoZcx/A-deeply-supervised-image-fusion-network-for-change-detection-in-remote-sensing-images",
+      "papers": [
+        ["DSIFN", "Introducing publication"],
+        ["ChangeFormer", "Standard CD evaluation"]
+      ]
+    },
+    {
+      "name": "SECOND",
+      "category": "Semantic & Multi-Temporal CD Benchmarks",
+      "description": "Canonical bitemporal semantic change detection dataset of 4,662 aerial image pairs annotated with 6 land-cover classes and 30 directed from-to land-cover transition types.",
+      "modality": "Bi-Temporal Optical RGB",
+      "resolution": "0.5–3 m (512 × 512 px)",
+      "numberOfImages": 4662,
+      "classes": ["non-vegetated ground", "tree", "low vegetation", "water", "building", "playground"],
+      "annotationType": "Dual-temporal semantic labels (30 directed transitions)",
+      "geographicCoverage": "Hangzhou, Chengdu & Shanghai, China",
+      "officialSource": "https://captain-whu.github.io/project/SCD/",
+      "papers": [
+        ["SECOND", "Introducing publication"],
+        ["Bi-SRNet", "Primary semantic change reasoning benchmark"],
+        ["ChangeMamba", "Semantic change detection benchmark"],
+        ["ChangeMask", "Multi-task semantic CD benchmark"]
+      ]
+    },
+    {
+      "name": "S2Looking",
+      "category": "Binary & Building CD Benchmarks",
+      "description": "5,000 side-looking satellite image pairs with large off-nadir viewing angles, illumination variance, and geometric parallax across rural global regions.",
+      "modality": "Side-Looking Optical Satellite RGB",
+      "resolution": "0.5–0.8 m (1024 × 1024 px)",
+      "numberOfImages": 5000,
+      "classes": ["newly built building", "demolished building"],
+      "annotationType": "Separate built/demolished building polygons under large parallax",
+      "geographicCoverage": "Global rural scenes across multiple continents",
+      "officialSource": "https://github.com/S2Looking/Dataset",
+      "papers": [
+        ["S2Looking", "Introducing publication"],
+        ["Changer", "Off-nadir parallax-robust CD evaluation"],
+        ["AnyChange", "Zero-shot off-nadir CD evaluation"]
+      ]
+    },
+    {
+      "name": "xBD (Disaster Building Damage)",
+      "category": "Disaster & Heterogeneous CD Benchmarks",
+      "description": "Largest pre/post-disaster satellite building damage assessment benchmark spanning 22,068 images and 850,736 building polygons across 19 natural disaster events worldwide.",
+      "modality": "Pre/Post-Disaster Maxar Optical RGB",
+      "resolution": "0.3–0.8 m (1024 × 1024 px)",
+      "numberOfImages": 22068,
+      "classes": ["no damage", "minor damage", "major damage", "destroyed"],
+      "annotationType": "Building footprints + 4-level joint damage severity scale",
+      "geographicCoverage": "19 global earthquakes, tsunamis, wildfires, floods & hurricanes",
+      "officialSource": "https://xview2.org/",
+      "papers": [
+        ["xBD", "Introducing publication"],
+        ["ChangeOS", "Object-based disaster damage CD benchmark"],
+        ["ChangeMamba", "Building damage assessment evaluation"]
+      ]
+    },
+    {
+      "name": "OSCD (Onera Satellite Change Detection)",
+      "category": "Binary & Building CD Benchmarks",
+      "description": "Multispectral Sentinel-2 urban change detection dataset covering 24 global cities with 13 spectral bands for benchmarking Siamese CNNs and unsupervised change detectors.",
+      "modality": "Sentinel-2 13-Band Multispectral",
+      "resolution": "10–60 m",
+      "numberOfImages": 24,
+      "classes": ["urban change", "unchanged"],
+      "annotationType": "Pixel-level urban construction & expansion masks",
+      "geographicCoverage": "24 cities across Europe, Americas, Asia & Middle East",
+      "officialSource": "https://rcdaudt.github.io/oscd/",
+      "papers": [
+        ["OSCD", "Introducing publication"],
+        ["FC-Siam-Diff", "Foundational Siamese CNN benchmark"]
+      ]
+    },
+    {
+      "name": "DynamicEarthNet",
+      "category": "Semantic & Multi-Temporal CD Benchmarks",
+      "description": "Daily PlanetFusion 3 m multispectral satellite time-series dataset spanning 75 global areas of interest over 24 months with monthly 7-class semantic change labels.",
+      "modality": "Daily 4-Band PlanetScope + Sentinel-2 Time Series",
+      "resolution": "3 m (1024 × 1024 px, 24 months)",
+      "numberOfImages": 54750,
+      "classes": ["impervious surface", "agriculture", "forest", "wetlands", "soil", "water", "snow/ice"],
+      "annotationType": "Monthly pixel-wise 7-class semantic segmentation trajectories",
+      "geographicCoverage": "75 geographically stratified areas worldwide",
+      "officialSource": "https://github.com/aysim/dynnet",
+      "papers": [
+        ["DynamicEarthNet", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "Heterogeneous Optical–SAR CD Benchmarks",
+      "category": "Disaster & Heterogeneous CD Benchmarks",
+      "description": "Co-registered pre/post-event multimodal pairs combining Sentinel-1/TerraSAR-X/RADARSAT-2 radar with Landsat/Sentinel-2/QuickBird optical scenes for unsupervised heterogeneous change detection.",
+      "modality": "Heterogeneous Optical + SAR",
+      "resolution": "3–30 m",
+      "numberOfImages": 12,
+      "classes": ["flood/disaster change", "urban construction", "burned area", "lake overflow"],
+      "annotationType": "Pixel-wise binary cross-sensor change reference maps",
+      "geographicCoverage": "California, Gloucester, Shuguang, Sardinia & Toulouse",
+      "officialSource": "https://github.com/yulisun/HCD",
+      "papers": [
+        ["HCD-Graph", "Graph-based heterogeneous CD benchmark"],
+        ["X-Net / ACE-Net", "Unsupervised multimodal translation CD benchmark"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "VHR Binary Building Change Detection (LEVIR-CD / WHU-CD / SYSU-CD)",
+      "task": "Bitemporal Binary Change Detection",
+      "datasetIds": ["LEVIR-CD & LEVIR-CD+", "WHU-CD", "SYSU-CD", "DSIFN-CD"],
+      "evaluationProtocol": "Evaluates bitemporal changed-pixel precision, recall, F1, and IoU under strong seasonal illumination, shadow, and architectural diversity.",
+      "metrics": ["F1-Score", "IoU", "Precision / Recall", "OA"],
+      "officialUrl": "https://justchenhao.github.io/LEVIR/",
+      "papers": ["FC-Siam-Diff", "STANet", "DSIFN", "BIT", "ChangeFormer", "SNUNet-CD", "SwinSUNet", "Changer", "ChangeMamba", "CDMamba"]
+    },
+    {
+      "name": "Semantic Change Detection Protocol (SECOND)",
+      "task": "Semantic & Multi-Temporal Change Detection",
+      "datasetIds": ["SECOND"],
+      "evaluationProtocol": "Jointly scores binary change separation (mIoU) and directed from-to semantic transition accuracy via Separated Kappa (SeK) and F_scd.",
+      "metrics": ["SeK", "mIoU", "F_scd", "OA"],
+      "officialUrl": "https://captain-whu.github.io/project/SCD/",
+      "papers": ["SECOND", "Bi-SRNet", "ChangeMask", "ChangeMamba"]
+    },
+    {
+      "name": "Zero-Shot & Foundation-Adapted Change Detection",
+      "task": "Foundation Models & Label-Efficient CD",
+      "datasetIds": ["LEVIR-CD & LEVIR-CD+", "S2Looking", "SECOND"],
+      "evaluationProtocol": "Measures zero-shot, single-temporal, and parameter-efficient SAM/CLIP/VLM adaptation without dense bitemporal training pairs.",
+      "metrics": ["Zero-Shot F1", "IoU", "mIoU"],
+      "officialUrl": "https://github.com/Z-Zheng/pytorch-change-models",
+      "papers": ["ChangeStar", "BAN", "SAM-CD", "AnyChange", "ChangeCLIP", "SemiCD"]
+    },
+    {
+      "name": "xBD Multi-Hazard Building Damage Assessment",
+      "task": "Disaster Damage & 3D Change Detection",
+      "datasetIds": ["xBD (Disaster Building Damage)"],
+      "evaluationProtocol": "xView2 official harmonic-mean score combining building localization F1 (30%) and 4-class damage classification macro-F1 (70%).",
+      "metrics": ["Overall xView2 F1", "Localization F1", "Damage F1"],
+      "officialUrl": "https://xview2.org/",
+      "papers": ["xBD", "ChangeOS", "ChangeMamba"]
+    },
+    {
+      "name": "Off-Nadir Side-Looking Building CD (S2Looking)",
+      "task": "Disaster Damage & 3D Change Detection",
+      "datasetIds": ["S2Looking"],
+      "evaluationProtocol": "Tests building change detectors against severe roof-to-footprint displacement, large viewing angles, and registration offsets.",
+      "metrics": ["F1-Score", "IoU", "Precision / Recall"],
+      "officialUrl": "https://github.com/S2Looking/Dataset",
+      "papers": ["S2Looking", "Changer", "AnyChange"]
+    },
+    {
+      "name": "Unsupervised Heterogeneous Optical–SAR CD",
+      "task": "Heterogeneous & Multimodal Change Detection",
+      "datasetIds": ["Heterogeneous Optical–SAR CD Benchmarks"],
+      "evaluationProtocol": "Evaluates label-free cross-sensor change detection across optical–SAR pairs using Kappa, F1, OA, and AUC.",
+      "metrics": ["Kappa", "F1-Score", "AUC", "OA"],
+      "officialUrl": "https://github.com/yulisun/HCD",
+      "papers": ["HCD-Graph", "X-Net / ACE-Net"]
+    },
+    {
+      "name": "Daily Multi-Temporal Semantic Change (DynamicEarthNet)",
+      "task": "Semantic & Multi-Temporal Change Detection",
+      "datasetIds": ["DynamicEarthNet"],
+      "evaluationProtocol": "Evaluates Semantic Change Segmentation (SCS) combining binary change accuracy and semantic class accuracy over 24-month daily series.",
+      "metrics": ["SCS", "BC", "SC", "mIoU"],
+      "officialUrl": "https://github.com/aysim/dynnet",
+      "papers": ["DynamicEarthNet"]
+    },
+    {
+      "name": "Hyperspectral & Multispectral CD (OSCD & GETNET)",
+      "task": "Heterogeneous & Multimodal Change Detection",
+      "datasetIds": ["OSCD (Onera Satellite Change Detection)"],
+      "evaluationProtocol": "Benchmarks spectral-spatial change representation across 13-band Sentinel-2 and hyperspectral scenes.",
+      "metrics": ["F1-Score", "Kappa", "OA"],
+      "officialUrl": "https://rcdaudt.github.io/oscd/",
+      "papers": ["OSCD", "FC-Siam-Diff", "GETNET"]
+    }
+  ],
+  "relations": [
+    { "source": "BIT", "target": "FC-Siam-Diff", "relationType": "IMPROVES", "evidence": "Introduces compact semantic token Transformers atop Siamese CNN backbones to model long-range spatio-temporal context beyond local differencing." },
+    { "source": "ChangeFormer", "target": "BIT", "relationType": "EXTENDS", "evidence": "Replaces CNN encoders in BIT with a pure hierarchical Siamese Vision Transformer paired with a multi-scale MLP difference decoder." },
+    { "source": "SwinSUNet", "target": "SNUNet-CD", "relationType": "EXTENDS", "evidence": "Upgrades nested Siamese U-Net skip connections in SNUNet-CD to a pure Swin Transformer Siamese architecture." },
+    { "source": "TransUNetCD", "target": "BIT", "relationType": "COMPARES_WITH", "evidence": "Combines hybrid CNN-Transformer encoders with multi-scale difference enhancement for optical remote sensing CD." },
+    { "source": "ChangeMamba", "target": "ChangeFormer", "relationType": "OUTPERFORMS", "evidence": "Introduces linear-complexity visual Mamba spatio-temporal interaction across binary, semantic, and disaster damage CD benchmarks." },
+    { "source": "CDMamba", "target": "ChangeMamba", "relationType": "SAME_FAMILY", "evidence": "Co-pioneers local-global scaled Mamba state-space architectures for high-resolution remote sensing change detection." },
+    { "source": "AnyChange", "target": "SAM-CD", "relationType": "EXTENDS", "evidence": "Advances SAM-based change detection from fine-tuned adaptation to training-free zero-shot bitemporal latent matching." },
+    { "source": "BAN", "target": "SAM-CD", "relationType": "SAME_FAMILY", "evidence": "Designs a universal bi-temporal adapter framework enabling frozen vision foundation models to boost diverse CD decoders." },
+    { "source": "ChangeCLIP", "target": "BAN", "relationType": "EXTENDS", "evidence": "Injects multimodal CLIP vision-language semantics into bitemporal feature differencing for fine-grained change detection." },
+    { "source": "ChangeStar", "target": "FC-Siam-Diff", "relationType": "IMPROVES", "evidence": "Proves object change detectors can be trained solely from unpaired single-temporal segmentation labels via pseudo-bitemporal synthesis." },
+    { "source": "Bi-SRNet", "target": "SECOND", "relationType": "IMPROVES", "evidence": "Adds cross-temporal semantic reasoning blocks on SECOND to enforce consistent from-to land-cover transition prediction." },
+    { "source": "ChangeMask", "target": "SECOND", "relationType": "IMPROVES", "evidence": "Unifies semantic segmentation and temporal change detection in a multi-task semantic-change causal architecture." },
+    { "source": "Changer", "target": "STANet", "relationType": "IMPROVES", "evidence": "Shows simple spatial/channel feature exchange during encoding outperforms heavy post-encoding attention under off-nadir shifts." },
+    { "source": "ChangeOS", "target": "xBD", "relationType": "BENCHMARKS", "evidence": "Proposes deep object-based semantic change detection on xBD uniting building localization and multi-level disaster damage grading." },
+    { "source": "HCD-Graph", "target": "X-Net / ACE-Net", "relationType": "IMPROVES", "evidence": "Replaces fragile cross-modal image translation with modality-invariant structural graph consistency for Optical–SAR change detection." }
+  ]
+}

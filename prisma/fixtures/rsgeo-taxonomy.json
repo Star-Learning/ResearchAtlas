@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Ground-to-Satellite Cross-View Geo-Localization",
+    "color": "#38BDF8",
+    "description": "Matching ground-level panoramas and street-view imagery against overhead satellite reference maps via polar transforms, BEV projection, symmetric InfoNCE, and pose estimation.",
+    "children": [
+      "Polar Transform & Geometry-Guided CVGL",
+      "Contrastive & Transformer Cross-View Matching",
+      "Fine-Grained Cross-View Pose & Orientation",
+      "BEV & Layout-Aware Geo-Localization"
+    ]
+  },
+  {
+    "name": "Drone-to-Satellite & UAV Visual Navigation",
+    "color": "#A78BFA",
+    "description": "Cross-view matching between oblique UAV drone feeds and satellite orthophotos enabling GNSS-denied visual localization, target geo-localization, and altitude-invariant matching.",
+    "children": [
+      "Drone-View Target & Navigation Localization",
+      "Part-Based & Multi-Scale UAV Matching",
+      "GNSS-Denied Visual Localization & Matching",
+      "Cross-Altitude & All-Weather UAV CVGL"
+    ]
+  },
+  {
+    "name": "Remote Sensing Scene Classification",
+    "color": "#2DD4BF",
+    "description": "Discriminative multi-scale CNNs, Vision Transformers, attention pooling, and metric learning for high-resolution aerial scene categorization and multi-label scene understanding.",
+    "children": [
+      "CNN & Multi-Scale Scene Classification",
+      "Transformer & Mamba Scene Classification",
+      "Multi-Label & Fine-Grained Scene Recognition",
+      "Noisy-Label & Long-Tailed Scene Learning"
+    ]
+  },
+  {
+    "name": "Few-Shot, Zero-Shot & Cross-Domain Scene Learning",
+    "color": "#F472B6",
+    "description": "Generalizing aerial scene recognition across unseen categories, sensors, and geographies via meta-learning, CLIP prompting, domain adaptation, and continual learning.",
+    "children": [
+      "Few-Shot & Meta-Learning Scene Classification",
+      "Zero-Shot & CLIP-Prompted Scene Recognition",
+      "Cross-Domain & Open-Set Scene Adaptation"
+    ]
+  },
+  {
+    "name": "Remote Sensing Image Retrieval & Hashing",
+    "color": "#FBBF24",
+    "description": "Content-based remote sensing image retrieval (CBRSIR), deep binary hashing, and cross-modal optical–SAR and text–image geospatial archive search.",
+    "children": [
+      "Content-Based RS Image Retrieval (CBRSIR)",
+      "Deep Hashing & Metric Learning Retrieval",
+      "Cross-Modal Optical–SAR & Text Retrieval"
+    ]
+  },
+  {
+    "name": "Geo-Localization, Scene & Retrieval Benchmarks",
+    "color": "#60A5FA",
+    "description": "Standardized ground-satellite, drone-satellite, large-scale scene classification, and cross-modal geospatial retrieval datasets and protocols.",
+    "children": [
+      "Cross-View Geo-Localization Benchmarks",
+      "Drone Localization Benchmarks",
+      "Scene Classification & Retrieval Benchmarks"
+    ]
+  }
+]

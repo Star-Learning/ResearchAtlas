@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Satellite Image Time Series (SITS) Crop Mapping",
+    "color": "#38BDF8",
+    "description": "Temporal attention encoders (L-TAE, U-TAE), spatio-temporal Transformers (TSViT), and recurrent-convolutional architectures for parcel- and pixel-level crop type classification.",
+    "children": [
+      "Temporal Attention & Transformer SITS",
+      "Panoptic & Parcel-Level Crop Segmentation",
+      "Spatio-Temporal CNN & Recurrent SITS",
+      "Early-Season & In-Season Crop Mapping"
+    ]
+  },
+  {
+    "name": "Multi-Sensor & Irregular Time Series Fusion",
+    "color": "#A78BFA",
+    "description": "Continuous-time and cross-modal fusion combining cloud-penetrating Sentinel-1 SAR with optical Sentinel-2/Landsat/MODIS time series under irregular sampling and missing observations.",
+    "children": [
+      "Optical + SAR Time Series Fusion",
+      "Irregular Sampling & Cloud-Gap Modeling",
+      "Multi-Scale Spatio-Temporal Data Fusion"
+    ]
+  },
+  {
+    "name": "Crop Growth, Yield & Precision Agriculture",
+    "color": "#2DD4BF",
+    "description": "Satellite- and UAV-driven crop yield forecasting, field boundary delineation, irrigation/drought stress detection, and crop growth parameter monitoring.",
+    "children": [
+      "Crop Yield Prediction & Forecasting",
+      "Agricultural Field Boundary Delineation",
+      "Crop Stress, Drought & Disease Monitoring",
+      "UAV & High-Resolution Precision Agriculture"
+    ]
+  },
+  {
+    "name": "Phenology, Forest Disturbance & Ecosystem Dynamics",
+    "color": "#F472B6",
+    "description": "Vegetation phenology extraction, continuous land-cover trajectory monitoring, deforestation detection, and multi-year ecosystem dynamics from Landsat/Sentinel archives.",
+    "children": [
+      "Vegetation Phenology & Growth Trajectories",
+      "Forest Disturbance & Deforestation Monitoring",
+      "Long-Term Land-Cover Trajectory Analysis"
+    ]
+  },
+  {
+    "name": "Temporal Self-Supervised & Foundation Models",
+    "color": "#FBBF24",
+    "description": "Self-supervised pretraining, temporal masked autoencoders (Presto, CROMA, AnySat), and cross-region domain adaptation for global multi-temporal Earth observation.",
+    "children": [
+      "SITS Self-Supervised & Foundation Models",
+      "Cross-Region & Cross-Year Crop Transfer",
+      "Few-Shot & Semi-Supervised SITS Learning"
+    ]
+  },
+  {
+    "name": "SITS & Agricultural EO Benchmarks",
+    "color": "#60A5FA",
+    "description": "Standardized multi-temporal Sentinel-1/2 crop mapping, panoptic agricultural parcel, yield forecasting, and global phenology datasets.",
+    "children": [
+      "Crop Type & Parcel SITS Benchmarks",
+      "Multi-Sensor & Global Agriculture Benchmarks",
+      "Phenology & Yield Benchmarks"
+    ]
+  }
+]

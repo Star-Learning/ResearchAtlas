@@ -1,0 +1,224 @@
+{
+  "datasets": [
+    {
+      "name": "PASTIS & PASTIS-R",
+      "category": "Crop Type & Parcel SITS Benchmarks",
+      "description": "Flagship panoptic agricultural satellite image time series benchmark spanning 2,433 multi-temporal patches and 124,422 parcels across four French climatic regions with Sentinel-2 optical and Sentinel-1 ascending/descending SAR series.",
+      "modality": "Sentinel-2 Multispectral + Sentinel-1 SAR Time Series",
+      "resolution": "10 m (128 × 128 px, 38–61 dates/yr)",
+      "numberOfImages": 2433,
+      "classes": ["meadow", "soft winter wheat", "corn", "winter barley", "winter rapeseed", "spring barley", "sunflower", "grapevine", "beet", "winter triticale", "soy", "orchard", "sorghum", "void/background"],
+      "annotationType": "Pixel-level semantic & instance panoptic parcel masks (18 crop classes)",
+      "geographicCoverage": "Four French agricultural regions (~4,000 km²)",
+      "officialSource": "https://github.com/VSainteuf/pastis-benchmark",
+      "papers": [
+        ["U-TAE / PASTIS", "Introducing PASTIS benchmark & U-TAE"],
+        ["PASTIS-R", "Multimodal Sentinel-1+2 extension"],
+        ["TSViT", "Spatio-temporal Vision Transformer benchmark"],
+        ["AnySat", "Multi-resolution SITS foundation evaluation"]
+      ]
+    },
+    {
+      "name": "EuroCrops",
+      "category": "Crop Type & Parcel SITS Benchmarks",
+      "description": "Largest harmonized open agricultural parcel dataset combining self-declared national LPIS crop registries across 16 European Union countries into a standardized hierarchical crop taxonomy (HCAT).",
+      "modality": "Harmonized Parcel Vectors + Sentinel-2 Time Series",
+      "resolution": "10 m Sentinel-2 paired with vector parcels",
+      "numberOfImages": 25000000,
+      "classes": ["cereals", "winter wheat", "maize", "barley", "rapeseed", "grassland", "vineyards", "orchards", "root crops", "legumes"],
+      "annotationType": "Hierarchical HCAT crop parcel polygons across EU nations",
+      "geographicCoverage": "16 European Union member states",
+      "officialSource": "https://www.eurocrops.tum.de/",
+      "papers": [
+        ["EuroCrops", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "TimeSen2Crop",
+      "category": "Crop Type & Parcel SITS Benchmarks",
+      "description": "Pixel-level Sentinel-2 multi-temporal dataset of over 1.2 million labeled crop time series covering 16 crop types in Austria across an entire growing season.",
+      "modality": "Sentinel-2 9-Band Multispectral Time Series",
+      "resolution": "10–20 m (~30 dates/year)",
+      "numberOfImages": 1212224,
+      "classes": ["legumes", "soy", "summer grain", "winter grain", "corn", "sunflower", "forage", "sugar beet", "winter rapeseed", "potatoes", "vineyard", "orchards", "meadow", "pasture"],
+      "annotationType": "Parcel-sampled Sentinel-2 temporal reflectance series",
+      "geographicCoverage": "Austria (2017–2018)",
+      "officialSource": "https://rslab.disi.unitn.it/timesen2crop/",
+      "papers": [
+        ["TimeSen2Crop", "Introducing publication"],
+        ["SITS-Former", "Pretrained spatio-spectral-temporal SITS benchmark"]
+      ]
+    },
+    {
+      "name": "Fields of The World (FTW)",
+      "category": "Multi-Sensor & Global Agriculture Benchmarks",
+      "description": "Geographically diverse global machine learning benchmark of over 70,000 Sentinel-2 multi-date planting/harvest image pairs and 1.6 million agricultural field polygons across 24 countries.",
+      "modality": "Bi-Seasonal Sentinel-2 Multispectral (Window A/B)",
+      "resolution": "10 m (256 × 256 px)",
+      "numberOfImages": 70462,
+      "classes": ["field interior", "field boundary", "non-cropland"],
+      "annotationType": "Instance agricultural parcel polygons across 4 continents",
+      "geographicCoverage": "24 countries across Europe, Africa, Asia & South America",
+      "officialSource": "https://fieldsofthe.world/",
+      "papers": [
+        ["Fields of The World", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "Sen4AgriNet",
+      "category": "Multi-Sensor & Global Agriculture Benchmarks",
+      "description": "Harmonized multi-year (2019–2020) Sentinel-1 and Sentinel-2 agricultural Earth observation dataset spanning 40+ million parcels across France and Catalonia in NetCDF cubes.",
+      "modality": "Sentinel-1 SAR + Sentinel-2 Multispectral Cubes",
+      "resolution": "10–60 m multi-year sequences",
+      "numberOfImages": 225000,
+      "classes": ["168 FAO-aligned crop types"],
+      "annotationType": "Pixel-level crop maps & parcel IDs",
+      "geographicCoverage": "France & Catalonia (Spain)",
+      "officialSource": "https://github.com/Orion-AI-Lab/S4A",
+      "papers": [
+        ["Sen4AgriNet", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "DynamicEarthNet",
+      "category": "Multi-Sensor & Global Agriculture Benchmarks",
+      "description": "Daily 3 m PlanetScope multi-temporal satellite archive across 75 global sites over two full years capturing seasonal phenology, cropland cycles, and land-cover trajectories.",
+      "modality": "Daily 4-Band PlanetScope + Sentinel-2 Time Series",
+      "resolution": "3 m (daily cadence × 24 months)",
+      "numberOfImages": 54750,
+      "classes": ["impervious surface", "agriculture", "forest", "wetlands", "soil", "water", "snow/ice"],
+      "annotationType": "Monthly dense pixel-level semantic trajectories",
+      "geographicCoverage": "75 geographically stratified global AOIs",
+      "officialSource": "https://github.com/aysim/dynnet",
+      "papers": [
+        ["DynamicEarthNet", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "US County-Level Crop Yield Satellite Benchmark",
+      "category": "Phenology & Yield Benchmarks",
+      "description": "Multi-decade MODIS/Landsat surface reflectance, thermal, and weather time series paired with USDA county-level soybean, corn, and wheat yield records across the US Corn Belt.",
+      "modality": "MODIS Multi-Spectral & Thermal Time Series + Climate",
+      "resolution": "500 m (8-day composite series)",
+      "numberOfImages": 12000,
+      "classes": ["soybean yield", "corn yield", "winter wheat yield"],
+      "annotationType": "County-year continuous harvest yield ground truth (bu/acre)",
+      "geographicCoverage": "US Corn Belt & major agricultural states",
+      "officialSource": "https://quickstats.nass.usda.gov/",
+      "papers": [
+        ["DeepCropYield", "Foundational deep Gaussian process yield benchmark"],
+        ["GNN-RNN Yield", "Geospatial graph-temporal crop yield benchmark"]
+      ]
+    },
+    {
+      "name": "Harmonized Landsat–Sentinel-2 (HLS) Phenology Archive",
+      "category": "Phenology & Yield Benchmarks",
+      "description": "30 m / 10 m harmonized multi-year Landsat-8 and Sentinel-2 surface reflectance time series validated against PhenoCam networks for start/peak/end-of-season vegetation phenology and forest disturbance.",
+      "modality": "Harmonized Landsat-8 + Sentinel-2 Time Series",
+      "resolution": "10–30 m (2–4 day revisit)",
+      "numberOfImages": 8500,
+      "classes": ["green-up", "maturity", "senescence", "dormancy", "forest disturbance"],
+      "annotationType": "Continuous phenological transition dates & disturbance masks",
+      "geographicCoverage": "North America & global terrestrial biomes",
+      "officialSource": "https://hls.gsfc.nasa.gov/",
+      "papers": [
+        ["Global-Phenology-DL", "10 m land surface phenology benchmark"],
+        ["Forest-Disturbance-SITS", "Multi-sensor forest disturbance monitoring"]
+      ]
+    },
+    {
+      "name": "MODIS–Landsat Spatiotemporal Fusion Benchmarks (CIA / LGC)",
+      "category": "Multi-Sensor & Global Agriculture Benchmarks",
+      "description": "Co-registered coarse-daily MODIS and fine-16-day Landsat-7/8 image pairs over heterogeneous irrigated agricultural areas (Coleambally, Lower Gwydir) for deep spatiotemporal image blending.",
+      "modality": "MODIS (500 m) + Landsat (30 m) Multi-Temporal Pairs",
+      "resolution": "30 m target / 500 m daily input",
+      "numberOfImages": 31,
+      "classes": ["irrigated rice", "cropland", "flooded plain", "vegetation"],
+      "annotationType": "Fine-resolution target dates for quantitative reflectance fidelity",
+      "geographicCoverage": "New South Wales, Australia",
+      "officialSource": "https://data.csiro.au/",
+      "papers": [
+        ["STARFM / STDF", "Deep CNN spatiotemporal satellite fusion benchmark"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Panoptic Agricultural Parcel Segmentation (PASTIS & PASTIS-R)",
+      "task": "Satellite Image Time Series (SITS) Crop Mapping",
+      "datasetIds": ["PASTIS & PASTIS-R"],
+      "evaluationProtocol": "5-fold regional cross-validation evaluating semantic mIoU and panoptic quality (PQ = SQ × RQ) across 18 crop types on optical-only and Sentinel-1+2 multimodal time series.",
+      "metrics": ["mIoU", "Panoptic Quality (PQ)", "OA", "SQ / RQ"],
+      "officialUrl": "https://github.com/VSainteuf/pastis-benchmark",
+      "papers": ["U-TAE / PASTIS", "PASTIS-R", "TSViT", "PSE+TAE", "L-TAE", "AnySat"]
+    },
+    {
+      "name": "Multi-Sensor SITS Self-Supervised & Foundation Transfer",
+      "task": "Temporal Self-Supervised & Foundation Models",
+      "datasetIds": ["PASTIS & PASTIS-R", "TimeSen2Crop", "EuroCrops"],
+      "evaluationProtocol": "Evaluates frozen linear-probe and few-shot fine-tuning transfer of pretrained temporal EO encoders across crop classification and multimodal Sentinel-1/2 fusion.",
+      "metrics": ["Macro-F1", "mIoU", "Few-Shot OA"],
+      "officialUrl": "https://github.com/antofuller/CROMA",
+      "papers": ["SITS-BERT", "SITS-Former", "CROMA", "AnySat", "TempCNN"]
+    },
+    {
+      "name": "Global Agricultural Field Boundary Delineation (FTW)",
+      "task": "Crop Growth, Yield & Precision Agriculture",
+      "datasetIds": ["Fields of The World (FTW)"],
+      "evaluationProtocol": "Zero-shot cross-country and fine-tuned evaluation measuring parcel interior IoU, boundary F1, and object-level polygon accuracy across 24 nations.",
+      "metrics": ["Object IoU", "Boundary F1", "Pixel mIoU"],
+      "officialUrl": "https://fieldsofthe.world/",
+      "papers": ["Fields of The World"]
+    },
+    {
+      "name": "Satellite-Driven Crop Yield Forecasting",
+      "task": "Crop Growth, Yield & Precision Agriculture",
+      "datasetIds": ["US County-Level Crop Yield Satellite Benchmark"],
+      "evaluationProtocol": "Leave-one-year-out out-of-sample county yield forecasting across multi-year growing seasons evaluated by RMSE, R², and early-season lead accuracy.",
+      "metrics": ["RMSE (bu/ac)", "R²", "MAPE"],
+      "officialUrl": "https://quickstats.nass.usda.gov/",
+      "papers": ["DeepCropYield", "GNN-RNN Yield"]
+    },
+    {
+      "name": "Continental Cross-Region Crop Mapping (EuroCrops & Sen4AgriNet)",
+      "task": "Satellite Image Time Series (SITS) Crop Mapping",
+      "datasetIds": ["EuroCrops", "Sen4AgriNet", "TimeSen2Crop"],
+      "evaluationProtocol": "Evaluates temporal classifiers under cross-country and cross-year climatic/phenological shifts.",
+      "metrics": ["Weighted F1", "Macro-F1", "OA"],
+      "officialUrl": "https://www.eurocrops.tum.de/",
+      "papers": ["EuroCrops", "Sen4AgriNet", "TimeSen2Crop", "TempCNN"]
+    },
+    {
+      "name": "Spatiotemporal Satellite Image Fusion (MODIS–Landsat)",
+      "task": "Multi-Sensor & Irregular Time Series Fusion",
+      "datasetIds": ["MODIS–Landsat Spatiotemporal Fusion Benchmarks (CIA / LGC)"],
+      "evaluationProtocol": "Synthesizes missing 30 m Landsat scenes from daily 500 m MODIS and reference dates, scored on RMSE, SSIM, ERGAS, and SAM.",
+      "metrics": ["RMSE", "SSIM", "ERGAS", "SAM"],
+      "officialUrl": "https://data.csiro.au/",
+      "papers": ["STARFM / STDF"]
+    },
+    {
+      "name": "Vegetation Phenology & Forest Disturbance Monitoring",
+      "task": "Phenology, Forest Disturbance & Ecosystem Dynamics",
+      "datasetIds": ["Harmonized Landsat–Sentinel-2 (HLS) Phenology Archive", "DynamicEarthNet"],
+      "evaluationProtocol": "Evaluates start/end-of-season phenology RMSE (in days) and forest disturbance F1/timeliness against ground flux and PhenoCam records.",
+      "metrics": ["Phenology RMSE (days)", "Disturbance F1", "mIoU"],
+      "officialUrl": "https://hls.gsfc.nasa.gov/",
+      "papers": ["Global-Phenology-DL", "Forest-Disturbance-SITS", "DynamicEarthNet"]
+    }
+  ],
+  "relations": [
+    { "source": "L-TAE", "target": "PSE+TAE", "relationType": "IMPROVES", "evidence": "Streamlines PSE+TAE's temporal self-attention via shared channel-grouped lightweight queries for faster and more accurate SITS classification." },
+    { "source": "U-TAE / PASTIS", "target": "L-TAE", "relationType": "EXTENDS", "evidence": "Embeds L-TAE at the bottleneck of a multi-scale U-Net to unlock dense pixel-level and panoptic agricultural parcel segmentation on PASTIS." },
+    { "source": "PASTIS-R", "target": "U-TAE / PASTIS", "relationType": "EXTENDS", "evidence": "Pairs Sentinel-1 ascending/descending radar time series with PASTIS optical sequences for all-weather multimodal crop segmentation." },
+    { "source": "TSViT", "target": "U-TAE / PASTIS", "relationType": "OUTPERFORMS", "evidence": "Introduces temporal-then-spatial Vision Transformer factorization that surpasses convolutional U-TAE on dense SITS crop mapping." },
+    { "source": "PSE+TAE", "target": "TempCNN", "relationType": "OUTPERFORMS", "evidence": "Replaces 1D temporal convolutions in TempCNN with permutation-invariant pixel-set encoders and temporal self-attention." },
+    { "source": "SITS-Former", "target": "SITS-BERT", "relationType": "EXTENDS", "evidence": "Extends pixel-wise masked temporal BERT pretraining in SITS-BERT to joint spatio-spectral-temporal 3D patch Transformers." },
+    { "source": "CROMA", "target": "SITS-Former", "relationType": "IMPROVES", "evidence": "Unifies cross-modal optical–radar contrastive alignment with masked autoencoding for strong multi-sensor EO foundation representations." },
+    { "source": "AnySat", "target": "CROMA", "relationType": "EXTENDS", "evidence": "Generalizes multi-modal EO foundation pretraining to arbitrary spatial resolutions, sensor counts, and temporal lengths including PASTIS-R." },
+    { "source": "GNN-RNN Yield", "target": "DeepCropYield", "relationType": "IMPROVES", "evidence": "Replaces county-independent Gaussian processes in DeepCropYield with geospatial graph message passing over neighboring agricultural counties." },
+    { "source": "EuroCrops", "target": "TimeSen2Crop", "relationType": "EXTENDS", "evidence": "Scales national crop time-series inventories from Austria in TimeSen2Crop to 16 harmonized European Union member states." },
+    { "source": "Fields of The World", "target": "EuroCrops", "relationType": "COMPLEMENTS", "evidence": "Pairs global 24-country agricultural field boundary polygons with bi-seasonal Sentinel-2 imagery to complement crop-type labels." },
+    { "source": "DynamicEarthNet", "target": "Sen4AgriNet", "relationType": "COMPLEMENTS", "evidence": "Adds 3 m daily PlanetScope multi-temporal semantic cubes complementing 10 m Sentinel-1/2 regional agricultural archives." }
+  ]
+}

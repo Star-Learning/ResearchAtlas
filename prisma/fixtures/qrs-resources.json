@@ -1,0 +1,207 @@
+{
+  "datasets": [
+    {
+      "name": "NASA GEDI L2A/L4A Global Waveform LiDAR",
+      "category": "Biomass, Canopy & Vegetation Benchmarks",
+      "description": "Spaceborne full-waveform laser altimeter mounted on the International Space Station delivering billions of 25 m footprints measuring global forest canopy height and aboveground biomass density.",
+      "modality": "Spaceborne Waveform LiDAR (GEDI) + Sentinel-2 / Landsat",
+      "resolution": "25 m footprints (51.6°N to 51.6°S)",
+      "numberOfImages": 1000000000,
+      "classes": ["RH98 canopy height", "aboveground biomass density (AGBD)", "vertical foliage profile", "plant area index"],
+      "annotationType": "Calibrated spaceborne LiDAR height & biomass footprints",
+      "geographicCoverage": "Pan-tropical & temperate forests worldwide",
+      "officialSource": "https://gedi.umd.edu/",
+      "papers": [
+        ["Global Canopy Height", "Global 10 m Sentinel-2 + GEDI deep canopy height map"],
+        ["GEDI-Sentinel-Height", "Global 30 m Landsat + GEDI forest height integration"],
+        ["Global-AGB-GEDI", "NASA GEDI L4A aboveground biomass models"],
+        ["Biomass-DeepFusion", "GEDI + Sentinel-1/2 deep AGB fusion"],
+        ["Meta Canopy Height", "1 m high-resolution global canopy height model"]
+      ]
+    },
+    {
+      "name": "FLUXNET2015 & FLUXCOM Global Flux Suite",
+      "category": "Biomass, Canopy & Vegetation Benchmarks",
+      "description": "Global network of eddy-covariance flux towers paired with MODIS/Landsat biophysical observations and meteorological drivers for upscaling gross primary productivity (GPP), latent heat, and carbon fluxes.",
+      "modality": "Eddy-Covariance Towers + MODIS / Satellite Biophysical Drivers",
+      "resolution": "0.083°–0.5° global gridded products",
+      "numberOfImages": 212,
+      "classes": ["GPP", "TER", "NEE carbon flux", "latent heat (LE)", "sensible heat (H)", "evapotranspiration"],
+      "annotationType": "Continuous multi-year carbon, water & energy flux measurements",
+      "geographicCoverage": "212 eddy-covariance tower sites across global biomes",
+      "officialSource": "https://www.fluxcom.org/",
+      "papers": [
+        ["FLUXCOM", "Introducing global flux ensemble suite"],
+        ["Physics-Aware Earth DL", "Hybrid physics-ML Earth flux modeling framework"]
+      ]
+    },
+    {
+      "name": "NASA SMAP L3/L4 Soil Moisture & Validation Suites",
+      "category": "Thermal, Soil Moisture & Hydrology Benchmarks",
+      "description": "L-band passive radiometer and assimilated surface/root-zone soil moisture archive validated against sparse and core in-situ sensor networks (SMAPVEX) for microwave retrieval and downscaling.",
+      "modality": "L-Band Microwave Radiometer (SMAP) + Sentinel-1 / Optical",
+      "resolution": "9–36 km native; 1 km downscaled",
+      "numberOfImages": 3650,
+      "classes": ["surface soil moisture (0–5 cm)", "root-zone soil moisture", "freeze/thaw state", "vegetation optical depth"],
+      "annotationType": "Calibrated volumetric soil moisture (m³/m³) & core validation sites",
+      "geographicCoverage": "Global terrestrial land surface (2015–present)",
+      "officialSource": "https://smap.jpl.nasa.gov/",
+      "papers": [
+        ["SMAP-DL-LSTM", "Foundational deep LSTM SMAP soil moisture modeling"]
+      ]
+    },
+    {
+      "name": "MODIS / Landsat Thermal LST & SURFRAD Validation",
+      "category": "Thermal, Soil Moisture & Hydrology Benchmarks",
+      "description": "Multi-decadal thermal infrared Land Surface Temperature (LST) satellite records validated against SURFRAD, BSRN, and HiWATER ground pyrgeometer networks for split-window and all-weather reconstruction.",
+      "modality": "Thermal Infrared (MODIS / Landsat / ECOSTRESS) + Passive Microwave",
+      "resolution": "60 m–1 km (daily to diurnal)",
+      "numberOfImages": 24000,
+      "classes": ["clear-sky LST", "all-weather LST", "broadband emissivity", "urban heat island"],
+      "annotationType": "Ground pyrgeometer radiative surface temperature ground truth",
+      "geographicCoverage": "Global land surface & SURFRAD/BSRN stations",
+      "officialSource": "https://lpdaac.usgs.gov/",
+      "papers": [
+        ["LST-Review-2023", "Comprehensive satellite LST methods & products review"]
+      ]
+    },
+    {
+      "name": "PROSAIL & Imaging Spectroscopy Biophysical Validation Suites",
+      "category": "Biomass, Canopy & Vegetation Benchmarks",
+      "description": "Coupled leaf-canopy radiative transfer simulations (PROSPECT + SAIL) paired with airborne/spaceborne hyperspectral campaigns (EnMAP, PRISMA, Sentinel-2) for hybrid physics-guided LAI and chlorophyll retrieval.",
+      "modality": "Hyperspectral & Multispectral Surface Reflectance + RTM Simulations",
+      "resolution": "10–30 m (400–2500 nm)",
+      "numberOfImages": 50000,
+      "classes": ["LAI", "leaf chlorophyll (Cab)", "canopy water (EWT)", "dry matter", "fAPAR"],
+      "annotationType": "Paired physical radiative transfer simulations & destructive field plots",
+      "geographicCoverage": "Global agricultural & forest field campaigns",
+      "officialSource": "https://artmotoolbox.com/",
+      "papers": [
+        ["Hybrid-PROSAIL-LAI", "Hybrid imaging spectroscopy RTM retrieval review"],
+        ["PROSAIL-Net", "Physics-embedded PROSAIL neural network inversion"]
+      ]
+    },
+    {
+      "name": "AERONET & MODIS / Himawari AOD–PM2.5 Suites",
+      "category": "Atmospheric & Water Quality Benchmarks",
+      "description": "Global sun-photometer Aerosol Optical Depth (AERONET) and surface air-quality monitoring networks paired with MODIS, VIIRS, and geostationary satellite radiance for aerosol and PM2.5 inversion.",
+      "modality": "Multi-Spectral Polar & Geostationary Radiance + AERONET",
+      "resolution": "1 km–10 km daily/hourly",
+      "numberOfImages": 15000,
+      "classes": ["AOD 550 nm", "surface PM2.5", "fine-mode fraction", "single-scattering albedo"],
+      "annotationType": "Ground sun-photometer AOD & surface station PM2.5 concentrations",
+      "geographicCoverage": "1,000+ global AERONET sites & national air-quality networks",
+      "officialSource": "https://aeronet.gsfc.nasa.gov/",
+      "papers": [
+        ["AOD-DeepRetrieval", "Deep learning satellite aerosol optical depth retrieval"]
+      ]
+    },
+    {
+      "name": "GLORIA Global Water Quality Optical Dataset",
+      "category": "Atmospheric & Water Quality Benchmarks",
+      "description": "Globally harmonized dataset of 7,572 in-situ hyperspectral remote sensing reflectance spectra matched with laboratory chlorophyll-a, total suspended solids, Secchi depth, and CDOM measurements.",
+      "modality": "In-Situ Hyperspectral Reflectance + Sentinel-2/3 Matchups",
+      "resolution": "350–900 nm hyperspectral (450+ water bodies)",
+      "numberOfImages": 7572,
+      "classes": ["chlorophyll-a (Chl-a)", "total suspended solids (TSS)", "CDOM absorption", "Secchi disk depth"],
+      "annotationType": "Co-located radiometric spectra & biogeochemical water lab assays",
+      "geographicCoverage": "450+ inland, estuarine & coastal water bodies across 6 continents",
+      "officialSource": "https://doi.org/10.1594/PANGAEA.948492",
+      "papers": [
+        ["GLORIA-Water", "Introducing global water-quality optical dataset"],
+        ["MSI", "Seamless Sentinel-2/3 Chl-a mixture density retrieval"]
+      ]
+    },
+    {
+      "name": "Sentinel-5P TROPOMI & Spaceborne Methane Plume Archives",
+      "category": "Atmospheric & Water Quality Benchmarks",
+      "description": "Global SWIR satellite atmospheric observations (TROPOMI, PRISMA, EnMAP, EMIT) paired with controlled-release and plume annotations for automated methane super-emitter and NO2 inversion.",
+      "modality": "SWIR Atmospheric Spectrometer (TROPOMI / PRISMA / EMIT)",
+      "resolution": "30 m point-source / 5.5 km global swath",
+      "numberOfImages": 12000,
+      "classes": ["CH4 column enhancement", "methane point-source plumes", "NO2 tropospheric column", "CO2 / XCO2"],
+      "annotationType": "Calibrated trace-gas column retrievals & verified emission plume masks",
+      "geographicCoverage": "Global oil/gas basins, landfills & coal regions",
+      "officialSource": "https://dataspace.copernicus.eu/",
+      "papers": [
+        ["Physics-Aware Earth DL", "Earth-system deep learning & physical constraints"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Global Forest Canopy Height & AGB Carbon Retrieval",
+      "task": "Forest Biomass, Canopy Height & Carbon Estimation",
+      "datasetIds": ["NASA GEDI L2A/L4A Global Waveform LiDAR"],
+      "evaluationProtocol": "Validates wall-to-wall 1–30 m canopy height and aboveground biomass maps against independent airborne LiDAR and forest inventory plots via RMSE, MAE, Bias, and R².",
+      "metrics": ["RMSE (m / Mg ha⁻¹)", "MAE", "R²", "Bias"],
+      "officialUrl": "https://gedi.umd.edu/",
+      "papers": ["Global Canopy Height", "Meta Canopy Height", "GEDI-Sentinel-Height", "Global-AGB-GEDI", "Biomass-DeepFusion"]
+    },
+    {
+      "name": "Hybrid Radiative Transfer Vegetation Trait Inversion (PROSAIL)",
+      "task": "Physics-Guided ML & Radiative Transfer Inversion",
+      "datasetIds": ["PROSAIL & Imaging Spectroscopy Biophysical Validation Suites"],
+      "evaluationProtocol": "Evaluates physics-guided neural and hybrid RTM models inverting surface reflectance into LAI, leaf chlorophyll, and water content across unseen field sites.",
+      "metrics": ["RMSE", "nRMSE (%)", "R²"],
+      "officialUrl": "https://artmotoolbox.com/",
+      "papers": ["Hybrid-PROSAIL-LAI", "PROSAIL-Net", "Physics-Aware Earth DL"]
+    },
+    {
+      "name": "Satellite Land Surface Temperature (LST) & All-Weather Reconstruction",
+      "task": "Land Surface Temperature, Radiation & Energy Balance",
+      "datasetIds": ["MODIS / Landsat Thermal LST & SURFRAD Validation"],
+      "evaluationProtocol": "Validates clear-sky and cloud-covered all-weather LST retrievals against SURFRAD/BSRN ground stations in Kelvin RMSE and bias.",
+      "metrics": ["RMSE (K)", "MAE (K)", "Bias (K)", "R²"],
+      "officialUrl": "https://lpdaac.usgs.gov/",
+      "papers": ["LST-Review-2023"]
+    },
+    {
+      "name": "Microwave Soil Moisture Retrieval & Downscaling (SMAP)",
+      "task": "Soil Moisture, Hydrology & Cryosphere Retrieval",
+      "datasetIds": ["NASA SMAP L3/L4 Soil Moisture & Validation Suites"],
+      "evaluationProtocol": "Scores retrieved and 1 km downscaled volumetric soil moisture against in-situ probe networks using unbiased RMSE (ubRMSE), Pearson R, and bias.",
+      "metrics": ["ubRMSE (m³/m³)", "Pearson R", "Bias"],
+      "officialUrl": "https://smap.jpl.nasa.gov/",
+      "papers": ["SMAP-DL-LSTM"]
+    },
+    {
+      "name": "Inland & Coastal Water Quality Optical Retrieval (GLORIA)",
+      "task": "Atmospheric Composition, Aerosols & Water Quality",
+      "datasetIds": ["GLORIA Global Water Quality Optical Dataset"],
+      "evaluationProtocol": "Evaluates bio-optical machine learning retrievals of chlorophyll-a and suspended solids across optically complex Case-2 waters via median symmetric accuracy (MdSA) and SSPB.",
+      "metrics": ["MdSA (%)", "SSPB (%)", "RMSLE", "R²"],
+      "officialUrl": "https://doi.org/10.1594/PANGAEA.948492",
+      "papers": ["GLORIA-Water", "MSI"]
+    },
+    {
+      "name": "Global Carbon & Energy Flux Upscaling (FLUXCOM)",
+      "task": "Forest Biomass, Canopy Height & Carbon Estimation",
+      "datasetIds": ["FLUXNET2015 & FLUXCOM Global Flux Suite"],
+      "evaluationProtocol": "Cross-site spatial validation across eddy-covariance towers evaluating GPP and evapotranspiration upscaling fidelity.",
+      "metrics": ["R²", "RMSE (gC m⁻² d⁻¹)", "Modeling Efficiency"],
+      "officialUrl": "https://www.fluxcom.org/",
+      "papers": ["FLUXCOM", "Physics-Aware Earth DL"]
+    },
+    {
+      "name": "Satellite Aerosol (AOD) & Surface PM2.5 Inversion",
+      "task": "Atmospheric Composition, Aerosols & Water Quality",
+      "datasetIds": ["AERONET & MODIS / Himawari AOD–PM2.5 Suites"],
+      "evaluationProtocol": "Evaluates AOD within expected error envelope (EE%) against AERONET sun-photometers and out-of-station PM2.5 R²/RMSE.",
+      "metrics": ["Within EE (%)", "RMSE", "R²"],
+      "officialUrl": "https://aeronet.gsfc.nasa.gov/",
+      "papers": ["AOD-DeepRetrieval"]
+    }
+  ],
+  "relations": [
+    { "source": "Global Canopy Height", "target": "GEDI-Sentinel-Height", "relationType": "IMPROVES", "evidence": "Upgrades global GEDI-integrated canopy height mapping from 30 m Landsat tree ensembles to a 10 m probabilistic deep CNN trained on Sentinel-2." },
+    { "source": "Meta Canopy Height", "target": "Global Canopy Height", "relationType": "EXTENDS", "evidence": "Pushes global canopy height mapping from 10 m Sentinel-2 to 1 m sub-meter Maxar RGB imagery using self-supervised DINOv2 ViT features." },
+    { "source": "Biomass-DeepFusion", "target": "Global-AGB-GEDI", "relationType": "EXTENDS", "evidence": "Extends NASA GEDI L4A footprint biomass models to wall-to-wall forest AGB maps by fusing Sentinel-1 radar and Sentinel-2 optical series." },
+    { "source": "PROSAIL-Net", "target": "Hybrid-PROSAIL-LAI", "relationType": "IMPROVES", "evidence": "Embeds the differentiable PROSAIL radiative transfer physics model directly inside a neural encoder-decoder for self-supervised vegetation trait inversion." },
+    { "source": "PROSAIL-Net", "target": "Physics-Aware Earth DL", "relationType": "INSPIRED_BY", "evidence": "Operationalizes the hybrid physics-guided Earth system deep learning paradigm articulated by Reichstein et al. (Nature 2019)." },
+    { "source": "FLUXCOM", "target": "Physics-Aware Earth DL", "relationType": "COMPLEMENTS", "evidence": "Provides the global eddy-covariance machine learning flux ensemble motivating next-generation process-aware Earth ML." },
+    { "source": "GLORIA-Water", "target": "MSI", "relationType": "BENCHMARKS", "evidence": "Establishes a global 7,572-spectrum optical dataset to benchmark mixture-density and deep bio-optical water quality retrieval models." },
+    { "source": "SMAP-DL-LSTM", "target": "Physics-Aware Earth DL", "relationType": "COMPLEMENTS", "evidence": "Demonstrates deep sequence learning can faithfully emulate and prolong satellite microwave soil moisture hydrology products." },
+    { "source": "Global-AGB-GEDI", "target": "GEDI-Sentinel-Height", "relationType": "SAME_FAMILY", "evidence": "Co-anchors NASA's spaceborne GEDI LiDAR mission products for global vertical forest structure and carbon stock accounting." }
+  ]
+}

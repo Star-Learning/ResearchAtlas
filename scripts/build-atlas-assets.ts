@@ -23,6 +23,14 @@ import type {
   OpenAtlasMeta,
 } from '../lib/open-atlas';
 import type { Benchmark, Dataset, Direction, Method, Relation } from '../lib/types';
+import {
+  classifyMethodFamily,
+  classifyPaperRole,
+  CURATED_DELTA_TAGS,
+  DATASET_EXTRA_ALIASES,
+  EXTRA_SEMANTIC_RELATIONS,
+  RAW_METHOD_NORMALIZATION,
+} from '../lib/visualization/semantics';
 
 interface RawFixtureBundle {
   bibliography: {
@@ -45,7 +53,7 @@ interface RawFixtureBundle {
 }
 
 const FIXTURE_FILES: Record<
-  AtlasDomainSlug,
+  string,
   { bib: string; tax: string; res: string }
 > = {
   'remote-sensing-image-segmentation': {
@@ -72,6 +80,46 @@ const FIXTURE_FILES: Record<
     bib: 'rsrf-bibliography.json',
     tax: 'rsrf-taxonomy.json',
     res: 'rsrf-resources.json',
+  },
+  'remote-sensing-change-detection': {
+    bib: 'rscd-bibliography.json',
+    tax: 'rscd-taxonomy.json',
+    res: 'rscd-resources.json',
+  },
+  'remote-sensing-3d-photogrammetry-lidar': {
+    bib: 'rs3d-bibliography.json',
+    tax: 'rs3d-taxonomy.json',
+    res: 'rs3d-resources.json',
+  },
+  'sar-polsar-insar-intelligence': {
+    bib: 'rssar-bibliography.json',
+    tax: 'rssar-taxonomy.json',
+    res: 'rssar-resources.json',
+  },
+  'remote-sensing-geolocalization-scene': {
+    bib: 'rsgeo-bibliography.json',
+    tax: 'rsgeo-taxonomy.json',
+    res: 'rsgeo-resources.json',
+  },
+  'satellite-image-time-series-agriculture': {
+    bib: 'sits-bibliography.json',
+    tax: 'sits-taxonomy.json',
+    res: 'sits-resources.json',
+  },
+  'quantitative-remote-sensing-retrieval': {
+    bib: 'qrs-bibliography.json',
+    tax: 'qrs-taxonomy.json',
+    res: 'qrs-resources.json',
+  },
+  'satellite-video-uav-tracking': {
+    bib: 'rsvt-bibliography.json',
+    tax: 'rsvt-taxonomy.json',
+    res: 'rsvt-resources.json',
+  },
+  'weather-ocean-disaster-eo': {
+    bib: 'rswod-bibliography.json',
+    tax: 'rswod-taxonomy.json',
+    res: 'rswod-resources.json',
   },
   'time-series-forecasting': {
     bib: 'tsf-bibliography.json',
@@ -152,12 +200,13 @@ function buildDomainBase(
 
   const methods: Method[] = [];
   const methodByName = new Map<string, string>();
-  const ensureMethod = (name: string) => {
+  const ensureMethod = (rawName: string, familyName: string) => {
+    const name = RAW_METHOD_NORMALIZATION[rawName] || rawName;
     const existing = methodByName.get(name);
     if (existing) return existing;
     const id = 'met-' + slugify(name);
     methodByName.set(name, id);
-    methods.push({ id, domainId, name, category: name });
+    methods.push({ id, domainId, name, category: familyName });
     return id;
   };
 
@@ -172,9 +221,21 @@ function buildDomainBase(
       .map((name) => dirByName.get(name))
       .filter((x): x is string => Boolean(x));
     const methodName = typeof raw.method === 'string' && raw.method ? raw.method : null;
-    const methodIds = methodName ? [ensureMethod(methodName)] : [];
+    const keywords = Array.isArray(raw.keywords) ? (raw.keywords as string[]) : [];
+    const family = classifyMethodFamily(domainSlug, {
+      title: String(raw.title || ''),
+      shortTitle,
+      method: methodName,
+      keywords,
+    });
+    const methodIds = methodName ? [ensureMethod(methodName, family.name)] : [];
     const venue = typeof raw.venue === 'string' ? raw.venue : null;
     const vMeta = classifyVenue(venue);
+    const pubYear = typeof raw.publicationYear === 'number' ? raw.publicationYear : null;
+    const cites = typeof raw.citationCount === 'number' ? raw.citationCount : null;
+    const ageYears = pubYear ? Math.max(0.8, 2026.5 - pubYear) : 4;
+    const citationVelocity =
+      typeof cites === 'number' ? Math.round((cites / ageYears) * 10) / 10 : 0;
 
     const paper: EnrichedPaper = {
       id,
@@ -183,7 +244,7 @@ function buildDomainBase(
       shortTitle,
       abstract: typeof raw.abstract === 'string' ? raw.abstract : null,
       authors: Array.isArray(raw.authors) ? (raw.authors as string[]) : [],
-      publicationYear: typeof raw.publicationYear === 'number' ? raw.publicationYear : null,
+      publicationYear: pubYear,
       publicationDate: typeof raw.publicationDate === 'string' ? raw.publicationDate : null,
       preprintDate: typeof raw.preprintDate === 'string' ? raw.preprintDate : null,
       updatedAt:
@@ -200,6 +261,8 @@ function buildDomainBase(
             (x) => x && typeof x.name === 'string',
           )
         : [],
+      methodFamily: family.name,
+      citationVelocity,
       doi: typeof raw.doi === 'string' ? raw.doi : null,
       url: typeof raw.url === 'string' ? raw.url : null,
       pdfUrl: typeof raw.pdfUrl === 'string' ? raw.pdfUrl : null,
@@ -207,9 +270,9 @@ function buildDomainBase(
       arxivId: typeof raw.arxivId === 'string' ? raw.arxivId : null,
       openAlexId: typeof raw.openAlexId === 'string' ? raw.openAlexId : null,
       semanticScholarId: null,
-      keywords: Array.isArray(raw.keywords) ? (raw.keywords as string[]) : [],
+      keywords,
       paperType: typeof raw.paperType === 'string' ? raw.paperType : null,
-      citationCount: typeof raw.citationCount === 'number' ? raw.citationCount : null,
+      citationCount: cites,
       metadataSource:
         typeof raw.metadataSource === 'string' ? raw.metadataSource : undefined,
       metadataVerifiedAt:
@@ -227,6 +290,7 @@ function buildDomainBase(
     paperByShort.set(shortTitle, paper);
   });
 
+  const datasetIntroIds = new Set<string>();
   const datasetByName = new Map<string, Dataset>();
   const datasets: Dataset[] = resources.datasets.map((raw) => {
     const name = String(raw.name);
@@ -241,16 +305,25 @@ function buildDomainBase(
         paperIds.push(p.id);
         paperUsage.push({ paperId: p.id, usage });
         if (!p.datasetIds.includes(id)) p.datasetIds.push(id);
+        if (/introducing/i.test(usage || '')) datasetIntroIds.add(p.id);
       }
     }
     const baseToken = name.split('(')[0].trim();
-    if (baseToken.length >= 3 && !/^(weather|traffic)$/i.test(baseToken)) {
-      const escaped = baseToken.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const dsRegex = new RegExp(`\\b${escaped}\\b`, baseToken.length <= 4 ? '' : 'i');
+    const extraAlias = DATASET_EXTRA_ALIASES[name];
+    const baseRegex =
+      baseToken.length >= 3 && !/^(weather|traffic)$/i.test(baseToken)
+        ? new RegExp(
+            `\\b${baseToken.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`,
+            baseToken.length <= 4 ? '' : 'i',
+          )
+        : null;
+    if (baseRegex || extraAlias) {
       for (const p of papers) {
         if (paperIds.includes(p.id)) continue;
-        const text = p.title + ' ' + (p.abstract || '');
-        if (dsRegex.test(text)) {
+        const text = [p.title, p.shortTitle, p.abstract, ...(p.keywords || [])]
+          .filter(Boolean)
+          .join(' ');
+        if ((baseRegex && baseRegex.test(text)) || (extraAlias && extraAlias.test(text))) {
           paperIds.push(p.id);
           paperUsage.push({ paperId: p.id, usage: 'Referenced / evaluated in paper' });
           if (!p.datasetIds.includes(id)) p.datasetIds.push(id);
@@ -324,17 +397,73 @@ function buildDomainBase(
     };
   });
 
-  const rawEdges = [...resources.relations, ...bibliography.relations];
+  // Classify academic roles & flag recent Rising Stars (top velocity among 2023+ non-survey works)
+  for (const p of papers) {
+    p.paperRole = classifyPaperRole({
+      title: p.title,
+      shortTitle: p.shortTitle,
+      paperType: p.paperType,
+      citationCount: p.citationCount,
+      directionIds: p.directionIds,
+      datasetIds: p.datasetIds,
+      isDatasetIntro: datasetIntroIds.has(p.id),
+    });
+  }
+  const recentVelocities = papers
+    .filter((p) => (p.publicationYear || 0) >= 2023 && p.paperRole !== 'survey')
+    .map((p) => p.citationVelocity || 0)
+    .sort((a, b) => b - a);
+  const risingThreshold = Math.max(
+    45,
+    recentVelocities[Math.min(Math.max(12, Math.floor(recentVelocities.length * 0.04)), recentVelocities.length - 1)] || 60,
+  );
+  for (const p of papers) {
+    p.isRisingStar = Boolean(
+      (p.publicationYear || 0) >= 2023 &&
+        p.paperRole !== 'survey' &&
+        (p.citationVelocity || 0) >= risingThreshold,
+    );
+  }
+
+  const extraEdges = (EXTRA_SEMANTIC_RELATIONS[domainSlug] || []).map((r) => ({
+    source: r.source,
+    target: r.target,
+    relationType: r.relationType,
+    deltaTag: r.deltaTag,
+    deltaTagZh: r.deltaTagZh,
+    evidence: r.evidence,
+    evidenceSource: r.evidenceSource,
+  }));
+  const rawEdges = [...extraEdges, ...resources.relations, ...bibliography.relations];
   const relSeen = new Set<string>();
   const relations: Relation[] = [];
   rawEdges.forEach((raw, idx) => {
-    const src = paperByShort.get(String(raw.source));
-    const tgt = paperByShort.get(String(raw.target));
+    const srcName = String(raw.source);
+    const tgtName = String(raw.target);
+    const src = paperByShort.get(srcName);
+    const tgt = paperByShort.get(tgtName);
     if (!src || !tgt || src.id === tgt.id) return;
-    const type = String(raw.relationType || 'CITES');
+    const curated = CURATED_DELTA_TAGS[`${srcName}|${tgtName}`];
+    const baseType = String(raw.relationType || 'CITES');
+    const type =
+      baseType !== 'CITES' && curated?.overrideType
+        ? curated.overrideType
+        : baseType;
     const key = `${src.id}|${tgt.id}|${type}`;
     if (relSeen.has(key)) return;
     relSeen.add(key);
+    const deltaTag =
+      type === 'CITES'
+        ? null
+        : typeof raw.deltaTag === 'string'
+          ? raw.deltaTag
+          : curated?.en ?? null;
+    const deltaTagZh =
+      type === 'CITES'
+        ? null
+        : typeof raw.deltaTagZh === 'string'
+          ? raw.deltaTagZh
+          : curated?.zh ?? null;
     relations.push({
       id: 'rel-' + idx,
       sourcePaperId: src.id,
@@ -348,6 +477,8 @@ function buildDomainBase(
           : typeof raw.evidenceSource === 'string'
             ? raw.evidenceSource
             : null,
+      deltaTag,
+      deltaTagZh,
       confidence: type === 'CITES' ? 1 : 0.95,
       verificationStatus: 'VERIFIED',
       visibility: 'PUBLIC',
@@ -418,6 +549,28 @@ async function main() {
       relationCount: built.relations.length,
       lastUpdated: built.meta.lastUpdated,
     };
+  }
+
+  // Cross-domain bridge index: detect papers appearing across 2+ active domains
+  const paperKey = (p: EnrichedPaper) => {
+    if (p.doi && p.doi.trim()) return 'doi:' + p.doi.trim().toLowerCase();
+    return 't:' + p.title.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  };
+  const keyToDomains = new Map<string, Set<AtlasDomainSlug>>();
+  for (const [slug, base] of bases.entries()) {
+    for (const p of base.papers) {
+      const k = paperKey(p);
+      if (!keyToDomains.has(k)) keyToDomains.set(k, new Set());
+      keyToDomains.get(k)!.add(slug);
+    }
+  }
+  for (const [slug, base] of bases.entries()) {
+    for (const p of base.papers) {
+      const doms = keyToDomains.get(paperKey(p));
+      if (doms && doms.size > 1) {
+        p.crossDomains = [...doms].filter((d) => d !== slug);
+      }
+    }
   }
 
   for (const [slug, base] of bases.entries()) {

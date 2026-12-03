@@ -12,6 +12,14 @@ const DEFAULT_BIBS = [
   'prisma/fixtures/rsvlm-bibliography.json',
   'prisma/fixtures/hsi-bibliography.json',
   'prisma/fixtures/rsrf-bibliography.json',
+  'prisma/fixtures/rscd-bibliography.json',
+  'prisma/fixtures/rs3d-bibliography.json',
+  'prisma/fixtures/rssar-bibliography.json',
+  'prisma/fixtures/rsgeo-bibliography.json',
+  'prisma/fixtures/sits-bibliography.json',
+  'prisma/fixtures/qrs-bibliography.json',
+  'prisma/fixtures/rsvt-bibliography.json',
+  'prisma/fixtures/rswod-bibliography.json',
 ];
 
 const apiKey = process.env.OPENALEX_API_KEY || '';

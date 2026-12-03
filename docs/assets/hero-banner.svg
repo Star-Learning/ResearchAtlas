@@ -162,22 +162,22 @@
       <g>
         <!-- KPI 1 -->
         <rect x="52" y="208" width="150" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.32" />
-        <text x="68" y="242" fill="#38bdf8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">9,169</text>
+        <text x="68" y="242" fill="#38bdf8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">15,866</text>
         <text x="68" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.6">VERIFIED PAPERS</text>
 
         <!-- KPI 2 -->
         <rect x="216" y="208" width="156" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#2dd4bf" stroke-opacity="0.32" />
-        <text x="232" y="242" fill="#2dd4bf" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">66,738</text>
+        <text x="232" y="242" fill="#2dd4bf" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">94,230</text>
         <text x="232" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.6">LINEAGE LINKS</text>
 
         <!-- KPI 3 -->
         <rect x="386" y="208" width="142" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#a78bfa" stroke-opacity="0.32" />
-        <text x="402" y="242" fill="#c4b5fd" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">6 Live</text>
+        <text x="402" y="242" fill="#c4b5fd" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">14 Live</text>
         <text x="402" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.6">DOMAINS · SYNC</text>
 
         <!-- KPI 4 -->
-        <rect x="542" y="208" width="150" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#f472b6" stroke-opacity="0.32" />
-        <text x="558" y="242" fill="#f472b6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">80 / 59</text>
+        <rect x="542" y="208" width="156" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#f472b6" stroke-opacity="0.32" />
+        <text x="558" y="242" fill="#f472b6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">151 / 118</text>
         <text x="558" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.6">DATASETS / BENCH</text>
       </g>
     </g>

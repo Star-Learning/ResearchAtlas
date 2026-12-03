@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Satellite Multi-View Stereo & Height Estimation",
+    "color": "#38BDF8",
+    "description": "Rational Polynomial Camera (RPC) multi-view stereo matching, deep epipolar disparity estimation, and monocular satellite height/DSM reconstruction from optical and SAR imagery.",
+    "children": [
+      "Satellite Multi-View Stereo (Sat-MVS)",
+      "Monocular Height & DSM Estimation",
+      "Optical Photogrammetry & Bundle Adjustment",
+      "SAR Tomography & Radargrammetry"
+    ]
+  },
+  {
+    "name": "Aerial & Satellite Neural 3D (NeRF & 3DGS)",
+    "color": "#A78BFA",
+    "description": "Implicit neural radiance fields (Sat-NeRF, EO-NeRF) and explicit 3D Gaussian Splatting (CityGaussian, Aerial 3DGS) tailored to variable solar illumination, transient shadows, and city-scale remote sensing scenes.",
+    "children": [
+      "Satellite NeRF & Shadow-Aware Radiance",
+      "Aerial & City-Scale 3D Gaussian Splatting",
+      "Novel View Synthesis for Earth Observation",
+      "Neural Surface & Mesh Reconstruction"
+    ]
+  },
+  {
+    "name": "Airborne & Mobile LiDAR Point Cloud Parsing",
+    "color": "#2DD4BF",
+    "description": "Semantic and instance segmentation of large-scale Airborne Laser Scanning (ALS), UAV LiDAR (ULS), and Mobile Mapping (MLS) point clouds across complex urban and vegetated terrain.",
+    "children": [
+      "Airborne LiDAR Semantic Segmentation",
+      "Large-Scale Urban Point Cloud Parsing",
+      "Weakly- & Self-Supervised LiDAR Learning",
+      "Point Cloud Filtering & Ground Extraction"
+    ]
+  },
+  {
+    "name": "3D Building, Urban & Forest Reconstruction",
+    "color": "#F472B6",
+    "description": "Vectorized LoD2/LoD3 3D building roof and facade reconstruction, procedural city modeling, and individual tree crown delineation and 3D forest structure modeling.",
+    "children": [
+      "3D Building & LoD Roof Reconstruction",
+      "Individual Tree & 3D Forest Modeling",
+      "Digital Twin & City-Scale 3D Mesh",
+      "Powerline & Infrastructure 3D Extraction"
+    ]
+  },
+  {
+    "name": "2D-3D Multimodal Fusion & Registration",
+    "color": "#FBBF24",
+    "description": "Cross-dimensional registration and fusion uniting high-resolution optical/hyperspectral imagery with LiDAR point clouds, photogrammetric meshes, and DSMs.",
+    "children": [
+      "Optical–LiDAR Fusion & Cross-Modal Parsing",
+      "Point Cloud Registration & Alignment",
+      "UAV Photogrammetry & SfM Mapping"
+    ]
+  },
+  {
+    "name": "3D Remote Sensing Benchmarks & Datasets",
+    "color": "#60A5FA",
+    "description": "Standardized multi-view satellite stereo, airborne/UAV LiDAR point cloud, photogrammetric mesh, and 3D building benchmarks.",
+    "children": [
+      "Satellite MVS & Height Benchmarks",
+      "Airborne & Urban LiDAR Benchmarks",
+      "3D Building & Forest Benchmarks"
+    ]
+  }
+]

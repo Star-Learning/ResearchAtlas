@@ -33,9 +33,17 @@ jobs:
         run: |
           node scripts/sweep-rs-seg-venues.mjs
           node scripts/sweep-rsod-venues.mjs
+          node scripts/sweep-rscd-venues.mjs
           node scripts/sweep-rsvlm-venues.mjs
           node scripts/sweep-hsi-venues.mjs
           node scripts/sweep-rsrf-venues.mjs
+          node scripts/sweep-rs3d-venues.mjs
+          node scripts/sweep-rssar-venues.mjs
+          node scripts/sweep-rsgeo-venues.mjs
+          node scripts/sweep-sits-venues.mjs
+          node scripts/sweep-qrs-venues.mjs
+          node scripts/sweep-rsvt-venues.mjs
+          node scripts/sweep-rswod-venues.mjs
           node scripts/sweep-tsf-venues.mjs
 
       - name: Harvest verified institutional affiliations

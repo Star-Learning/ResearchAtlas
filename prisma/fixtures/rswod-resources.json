@@ -1,0 +1,240 @@
+{
+  "datasets": [
+    {
+      "name": "WeatherBench & ERA5 Global Reanalysis",
+      "category": "Weather & Nowcasting Benchmarks",
+      "description": "Flagship global medium-range weather forecasting benchmark built on ECMWF ERA5 hourly 0.25° reanalysis (1979–present) spanning surface and multi-pressure-level atmospheric variables.",
+      "modality": "Global 3D Atmospheric Reanalysis Grid (ERA5, 0.25°)",
+      "resolution": "0.25° (~28 km) × 13–37 pressure levels",
+      "numberOfImages": 380000,
+      "classes": ["Z500 geopotential", "T850 temperature", "2m temperature", "10m wind", "total precipitation", "specific humidity"],
+      "annotationType": "Continuous 4D spatio-temporal physical atmospheric state tensors",
+      "geographicCoverage": "Global (721 × 1440 lat-lon grid, 40+ years)",
+      "officialSource": "https://sites.research.google/weatherbench/",
+      "papers": [
+        ["WeatherBench", "Introducing WeatherBench global AI weather benchmark"],
+        ["FourCastNet", "Fourier neural operator global weather model"],
+        ["Pangu-Weather", "3D Earth-specific Transformer weather benchmark"],
+        ["GraphCast", "Multi-mesh GNN medium-range weather benchmark"],
+        ["GenCast", "Probabilistic diffusion ensemble weather benchmark"],
+        ["NeuralGCM", "Hybrid physics-ML circulation weather benchmark"],
+        ["ClimaX", "Weather & climate foundation model benchmark"],
+        ["Aurora", "Earth system foundation model benchmark"],
+        ["FuXi", "Cascade 15-day global weather benchmark"]
+      ]
+    },
+    {
+      "name": "SEVIR (Storm Event Imagery)",
+      "category": "Weather & Nowcasting Benchmarks",
+      "description": "10,000+ aligned multi-sensor storm events (384 km × 384 km, 4-hour sequences at 5-minute intervals) pairing GOES-16 geostationary satellite imagery (VIS/IR/WV), NEXRAD radar VIL, and lightning flashes.",
+      "modality": "GOES-16 Geostationary Satellite + NEXRAD Radar + GLM Lightning",
+      "resolution": "0.5–2 km (5-minute temporal cadence)",
+      "numberOfImages": 10000,
+      "classes": ["radar VIL", "GOES visible", "GOES IR069 water vapor", "GOES IR107 infrared", "lightning flashes"],
+      "annotationType": "Multi-sensor aligned storm sequences for nowcasting & synthetic radar",
+      "geographicCoverage": "Contiguous United States (2017–2019)",
+      "officialSource": "https://sevir.mit.edu/",
+      "papers": [
+        ["SEVIR", "Introducing publication"],
+        ["Earthformer", "Space-time cuboid Transformer nowcasting benchmark"],
+        ["PreDiff", "Latent diffusion precipitation nowcasting benchmark"]
+      ]
+    },
+    {
+      "name": "Sen1Floods11",
+      "category": "Flood & Wildfire EO Benchmarks",
+      "description": "Global georeferenced surface-water and flood benchmark spanning 11 major flood events across 6 continents pairing Sentinel-1 VV/VH SAR and Sentinel-2 optical imagery with hand-labeled water masks.",
+      "modality": "Sentinel-1 Dual-Pol SAR + Sentinel-2 Multispectral",
+      "resolution": "10 m (512 × 512 px, 4,831 tiles)",
+      "numberOfImages": 4831,
+      "classes": ["permanent water", "flood water", "non-water"],
+      "annotationType": "446 hand-labeled gold-standard + 4,385 weakly labeled flood masks",
+      "geographicCoverage": "11 global flood events (Bolivia, Ghana, India, Mekong, Nigeria, Pakistan, Paraguay, Somalia, Spain, Sri Lanka, USA)",
+      "officialSource": "https://github.com/cloudtostreet/Sen1Floods11",
+      "papers": [
+        ["Sen1Floods11", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "Kuro Siwo",
+      "category": "Flood & Wildfire EO Benchmarks",
+      "description": "Global multi-temporal Sentinel-1 SAR rapid flood mapping dataset covering 43 flood events across 6 continents and over 33 billion m² of inundated terrain with pre- and post-event SAR pairs.",
+      "modality": "Multi-Temporal Sentinel-1 Dual-Pol SAR + DEM",
+      "resolution": "10 m (224 × 224 px tiles)",
+      "numberOfImages": 71000,
+      "classes": ["permanent water", "flooded area", "no water"],
+      "annotationType": "Copernicus EMS-derived multi-temporal flood inundation masks",
+      "geographicCoverage": "43 global flood events across 6 continents",
+      "officialSource": "https://github.com/Orion-AI-Lab/KuroSiwo",
+      "papers": [
+        ["Kuro Siwo", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "FloodNet",
+      "category": "Flood & Wildfire EO Benchmarks",
+      "description": "High-resolution post-Hurricane Harvey UAV aerial dataset supporting classification, semantic segmentation of flooded buildings/roads, and post-disaster visual question answering.",
+      "modality": "High-Resolution Post-Disaster UAV RGB",
+      "resolution": "~1.5 cm GSD (4000 × 3000 px)",
+      "numberOfImages": 2343,
+      "classes": ["building-flooded", "building-non-flooded", "road-flooded", "road-non-flooded", "water", "tree", "vehicle", "pool", "grass"],
+      "annotationType": "Pixel-wise 9-class semantic masks & disaster VQA pairs",
+      "geographicCoverage": "Texas & Louisiana post-Hurricane Harvey",
+      "officialSource": "https://github.com/BinaLab/FloodNet-Supervised_v1.0",
+      "papers": [
+        ["FloodNet", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "Next Day Wildfire Spread & WildfireSpreadTS",
+      "category": "Flood & Wildfire EO Benchmarks",
+      "description": "Multi-modal remote sensing wildfire spread prediction datasets combining VIIRS/MODIS active fire masks, topography, vegetation NDVI, drought indices, and ERA5 wind/weather variables.",
+      "modality": "VIIRS / MODIS Active Fire + Weather + Topography Cubes",
+      "resolution": "375 m–1 km daily sequences",
+      "numberOfImages": 18545,
+      "classes": ["active fire mask (t)", "next-day fire spread (t+1)", "wind/humidity/fuel drivers"],
+      "annotationType": "Daily 2D spatial fire-front progression rasters",
+      "geographicCoverage": "Contiguous United States (600+ wildfire events)",
+      "officialSource": "https://www.kaggle.com/datasets/fantineh/next-day-wildfire-spread",
+      "papers": [
+        ["NextDayWildfire", "Introducing Next Day Wildfire Spread dataset"],
+        ["WildfireSpreadTS", "Multi-temporal multi-modal wildfire spread benchmark"]
+      ]
+    },
+    {
+      "name": "Landslide4Sense",
+      "category": "Ocean, Sea Ice & Landslide Benchmarks",
+      "description": "Multi-source global landslide detection benchmark fusing 12 Sentinel-2 spectral bands with ALOS PALSAR elevation and slope layers across four diverse mountainous trigger regions.",
+      "modality": "Sentinel-2 (12 Bands) + ALOS PALSAR DEM & Slope",
+      "resolution": "10 m (128 × 128 px, 14 channels)",
+      "numberOfImages": 3799,
+      "classes": ["landslide", "non-landslide"],
+      "annotationType": "Pixel-level landslide inventory masks",
+      "geographicCoverage": "Iburi (Japan), Kodagu (India), Gorkha (Nepal) & Taiwan",
+      "officialSource": "https://www.iarai.ac.at/landslide4sense/",
+      "papers": [
+        ["Landslide4Sense", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "AI4Arctic Sea Ice Challenge",
+      "category": "Ocean, Sea Ice & Landslide Benchmarks",
+      "description": "Ready-to-train polar operational sea-ice charting archive pairing 533 Sentinel-1 dual-pol SAR scenes with AMSR2 passive microwave radiometer data, ERA5 meteorology, and operational ice charts.",
+      "modality": "Sentinel-1 EW SAR + AMSR2 Microwave + ERA5",
+      "resolution": "40–80 m polar SAR swaths",
+      "numberOfImages": 533,
+      "classes": ["sea ice concentration (SIC)", "stage of development (SOD)", "floe size"],
+      "annotationType": "Operational DMI & CIS national sea-ice chart polygons",
+      "geographicCoverage": "Greenland & Canadian Arctic waters (2018–2021)",
+      "officialSource": "https://data.dtu.dk/collections/AI4Arctic_Sea_Ice_Challenge_Dataset/6244065",
+      "papers": [
+        ["AI4Arctic", "Introducing publication"],
+        ["IceNet", "Seasonal Arctic sea-ice deep forecasting comparison"]
+      ]
+    },
+    {
+      "name": "SAR Marine Oil Spill & Ocean Eddy Suites",
+      "category": "Ocean, Sea Ice & Landslide Benchmarks",
+      "description": "Sentinel-1 SAR marine pollution (oil spills vs. look-alikes) and satellite altimetry Sea Surface Height (SSH) mesoscale eddy benchmarks powering automated marine intelligence.",
+      "modality": "Sentinel-1 SAR & Satellite Altimetry SSH",
+      "resolution": "10 m SAR / 0.25° SSH grids",
+      "numberOfImages": 1112,
+      "classes": ["oil spill", "look-alike", "ship", "land", "sea surface", "cyclonic eddy", "anticyclonic eddy"],
+      "annotationType": "Pixel-wise marine spill masks & global mesoscale eddy contours",
+      "geographicCoverage": "Mediterranean, European coastal waters & global oceans",
+      "officialSource": "https://m4d.iti.gr/oil-spill-detection-dataset/",
+      "papers": [
+        ["OilSpill-SAR-DL", "SAR marine oil-spill segmentation benchmark"],
+        ["EddyNet", "Altimetry mesoscale ocean eddy segmentation"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Global Medium-Range AI Weather Forecasting (WeatherBench)",
+      "task": "AI Global Weather Models & Satellite Assimilation",
+      "datasetIds": ["WeatherBench & ERA5 Global Reanalysis"],
+      "evaluationProtocol": "Evaluates 1–15 day global lead-time forecasts against ERA5 & IFS operational analyses using latitude-weighted RMSE, ACC, CRPS, and tropical cyclone track error.",
+      "metrics": ["Lat-Weighted RMSE", "ACC", "CRPS", "TC Track Error (km)"],
+      "officialUrl": "https://sites.research.google/weatherbench/",
+      "papers": ["WeatherBench", "FourCastNet", "Pangu-Weather", "GraphCast", "GenCast", "NeuralGCM", "ClimaX", "Aurora", "FuXi", "Aardvark Weather"]
+    },
+    {
+      "name": "Extreme Precipitation & Storm Nowcasting (SEVIR & Radar)",
+      "task": "Satellite Precipitation Nowcasting & Cloud Dynamics",
+      "datasetIds": ["SEVIR (Storm Event Imagery)"],
+      "evaluationProtocol": "0–3 hour high-resolution precipitation and cloud extrapolation evaluated via Critical Success Index (CSI) across heavy-rain thresholds and CRPS.",
+      "metrics": ["CSI-M / CSI-Heavy", "HSS", "CRPS", "FSS"],
+      "officialUrl": "https://sevir.mit.edu/",
+      "papers": ["SEVIR", "DGMR", "NowcastNet", "Earthformer", "PreDiff"]
+    },
+    {
+      "name": "Global SAR Rapid Flood Inundation Mapping (Sen1Floods11 & Kuro Siwo)",
+      "task": "Flood, Typhoon & Hydrological Disaster Monitoring",
+      "datasetIds": ["Sen1Floods11", "Kuro Siwo", "FloodNet"],
+      "evaluationProtocol": "Evaluates cross-continent zero-shot and supervised flood water IoU and F1 on unseen disaster events under all-weather cloud cover.",
+      "metrics": ["Flood IoU", "mIoU", "F1-Score", "OA"],
+      "officialUrl": "https://github.com/Orion-AI-Lab/KuroSiwo",
+      "papers": ["Sen1Floods11", "Kuro Siwo", "FloodNet"]
+    },
+    {
+      "name": "Multi-Modal Wildfire Spread Forecasting",
+      "task": "Wildfire, Landslide & Geological Hazard AI",
+      "datasetIds": ["Next Day Wildfire Spread & WildfireSpreadTS"],
+      "evaluationProtocol": "Evaluates 24-hour to 5-day wildfire front progression prediction using Average Precision (AP / PR-AUC), F1, and IoU.",
+      "metrics": ["PR-AUC (AP)", "F1-Score", "IoU"],
+      "officialUrl": "https://www.kaggle.com/datasets/fantineh/next-day-wildfire-spread",
+      "papers": ["NextDayWildfire", "WildfireSpreadTS"]
+    },
+    {
+      "name": "Arctic Sea Ice Concentration & Seasonal Forecasting",
+      "task": "Ocean Remote Sensing & Marine Intelligence",
+      "datasetIds": ["AI4Arctic Sea Ice Challenge"],
+      "evaluationProtocol": "Scores SAR-microwave ice concentration R² and seasonal binary ice-edge accuracy across melt and freeze seasons.",
+      "metrics": ["R² (SIC)", "F1 (SOD)", "Binary Ice Accuracy"],
+      "officialUrl": "https://data.dtu.dk/collections/AI4Arctic_Sea_Ice_Challenge_Dataset/6244065",
+      "papers": ["AI4Arctic", "IceNet"]
+    },
+    {
+      "name": "Multi-Sensor Landslide Detection (Landslide4Sense)",
+      "task": "Wildfire, Landslide & Geological Hazard AI",
+      "datasetIds": ["Landslide4Sense"],
+      "evaluationProtocol": "Tests cross-region generalization on held-out mountainous landslide events using landslide F1, precision, recall, and mIoU.",
+      "metrics": ["Landslide F1", "mIoU", "Precision / Recall"],
+      "officialUrl": "https://www.iarai.ac.at/landslide4sense/",
+      "papers": ["Landslide4Sense"]
+    },
+    {
+      "name": "Marine Oil Spill & Mesoscale Eddy Identification",
+      "task": "Ocean Remote Sensing & Marine Intelligence",
+      "datasetIds": ["SAR Marine Oil Spill & Ocean Eddy Suites"],
+      "evaluationProtocol": "Evaluates SAR oil-spill vs. look-alike mIoU and global mesoscale eddy detection precision/recall.",
+      "metrics": ["mIoU", "Oil Spill IoU", "Eddy F1"],
+      "officialUrl": "https://m4d.iti.gr/oil-spill-detection-dataset/",
+      "papers": ["OilSpill-SAR-DL", "EddyNet"]
+    },
+    {
+      "name": "Satellite Tropical Cyclone Intensity Estimation",
+      "task": "Flood, Typhoon & Hydrological Disaster Monitoring",
+      "datasetIds": ["WeatherBench & ERA5 Global Reanalysis"],
+      "evaluationProtocol": "Validates infrared/microwave satellite maximum sustained wind speed estimation against IBTrACS best-track records in knots RMSE.",
+      "metrics": ["Wind RMSE (kt)", "MAE (kt)", "Track Error (km)"],
+      "officialUrl": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "papers": ["DeepTC-Intensity", "Pangu-Weather", "GraphCast"]
+    }
+  ],
+  "relations": [
+    { "source": "Pangu-Weather", "target": "FourCastNet", "relationType": "OUTPERFORMS", "evidence": "Introduces 3D Earth-specific Transformers with hierarchical temporal aggregation that first surpassed operational IFS medium-range forecasts." },
+    { "source": "GraphCast", "target": "Pangu-Weather", "relationType": "IMPROVES", "evidence": "Uses a multi-mesh icosahedral GNN trained autoregressively to outperform IFS on 90% of global weather verification targets including cyclone tracks." },
+    { "source": "GenCast", "target": "GraphCast", "relationType": "EXTENDS", "evidence": "Upgrades deterministic GraphCast predictions to a probabilistic spherical diffusion ensemble capturing extreme weather uncertainty up to 15 days." },
+    { "source": "Aurora", "target": "ClimaX", "relationType": "EXTENDS", "evidence": "Scales Earth system foundation models from ClimaX to a 1.3B-parameter model spanning atmospheric chemistry, air quality, ocean waves, and cyclones." },
+    { "source": "NeuralGCM", "target": "GraphCast", "relationType": "COMPARES_WITH", "evidence": "Pairs a differentiable spectral dynamical core with learned neural physics to match ML weather skill while preserving multi-decade climate stability." },
+    { "source": "Aardvark Weather", "target": "Pangu-Weather", "relationType": "EXTENDS", "evidence": "Replaces the entire NWP data assimilation + forecast pipeline by mapping raw satellite and station observations directly to global forecasts." },
+    { "source": "FuXi", "target": "Pangu-Weather", "relationType": "EXTENDS", "evidence": "Cascades specialized short-, medium-, and long-lead Swin Transformers to extend skillful global forecasting out to 15 days." },
+    { "source": "NowcastNet", "target": "DGMR", "relationType": "IMPROVES", "evidence": "Combines physical advection-evolution operators with generative precipitation decoding to outperform DGMR on extreme convective rainfall." },
+    { "source": "PreDiff", "target": "Earthformer", "relationType": "EXTENDS", "evidence": "Couples latent diffusion with explicit physical knowledge alignment to improve probabilistic precipitation nowcasting on SEVIR." },
+    { "source": "Kuro Siwo", "target": "Sen1Floods11", "relationType": "EXTENDS", "evidence": "Expands global Sentinel-1 SAR rapid flood mapping benchmarks from 11 events in Sen1Floods11 to 43 multi-temporal flood events across 6 continents." },
+    { "source": "WildfireSpreadTS", "target": "NextDayWildfire", "relationType": "EXTENDS", "evidence": "Extends single-step 1 km wildfire spread data in NextDayWildfire to 375 m multi-day multi-modal temporal sequences across 607 fire events." },
+    { "source": "AI4Arctic", "target": "IceNet", "relationType": "COMPLEMENTS", "evidence": "Supplies high-resolution operational SAR + microwave Arctic sea-ice charting data complementing seasonal probabilistic forecasting in IceNet." }
+  ]
+}

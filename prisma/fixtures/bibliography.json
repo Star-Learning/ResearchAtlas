@@ -75413,7 +75413,7 @@
       "metadataVerifiedAt": "2026-12-03T06:07:31.539Z"
     },
     {
-      "shortTitle": "Change detection (2025)",
+      "shortTitle": "Change Detection (2025)",
       "title": "Change detection in heterogeneous images based on multiple pseudo-homogeneous image pairs",
       "abstract": "Due to the significant disparities in feature spaces of multi-source images, change detection (CD) of heterogeneous remote sensing images (HRSIs) remains a highly challenging problem. Currently, CD methods based on domain transfer networks (DTNs) have garnered significant attention. However, the computer scientists underutilize knowledge in the field of CD during DTNs design, and the existing CD methods do not fully utilize the heterogeneous complementa…",
       "authors": [
@@ -181263,52 +181263,52 @@
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "STANet",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "Cross-City Matters",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "GAN",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "Change Detection (2017)",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "U-Net",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "Iterative Robust Graph",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "Patch Similarity Graph",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "Large-Scale Deep",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "Change Detection (2021)",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "Land-Use Land-Cover",
       "relationType": "CITES"
     },
@@ -205498,12 +205498,12 @@
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "Code-Aligned Autoencod",
       "relationType": "CITES"
     },
     {
-      "source": "Change detection (2025)",
+      "source": "Change Detection (2025)",
       "target": "SpectralGPT",
       "relationType": "CITES"
     },
@@ -205959,7 +205959,7 @@
     },
     {
       "source": "Joint learning",
-      "target": "Change detection (2025)",
+      "target": "Change Detection (2025)",
       "relationType": "CITES"
     },
     {
