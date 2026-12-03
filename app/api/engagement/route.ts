@@ -39,11 +39,15 @@ function resolveVisitor(req: Request): { token: string; hash: string; needsCooki
 }
 
 function attachVisitorCookie(res: NextResponse, token: string, req: Request) {
-  const proto = req.headers.get('x-forwarded-proto') || new URL(req.url).protocol;
+  const proto = (req.headers.get('x-forwarded-proto') || new URL(req.url).protocol)
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
   const secure = proto === 'https' || proto === 'https:';
+  const allowIframe = process.env.ALLOW_IFRAME === '1';
   res.cookies.set(COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: allowIframe && secure ? 'none' : 'lax',
     secure,
     path: '/',
     maxAge: TEN_YEARS_SECONDS,

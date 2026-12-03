@@ -80,6 +80,7 @@ Production deployment is connected directly via **Cloudflare Workers Builds** (`
 Included GitHub Actions workflows:
 - [`.github/workflows/monthly-update.yml`](.github/workflows/monthly-update.yml) — runs on the 1st of every month to harvest new CCF-A & CAS Q1 papers across all active domains, update the monthly date stamp, verify typecheck/build, and open a PR.
 - [`.github/workflows/deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml) — manual `workflow_dispatch` fallback (or for forks configuring `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`).
+- [`.github/workflows/deploy-modelscope.yml`](.github/workflows/deploy-modelscope.yml) — automatically mirrors `main` to a ModelScope Studio Docker Space (`Dockerfile.modelscope`, port `7860`, iframe-enabled, shared Cloudflare D1 REST stats) when `MODELSCOPE_TOKEN` and `MODELSCOPE_SPACE` are configured.
 
 ## Verification
 

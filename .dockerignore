@@ -6,4 +6,11 @@ node_modules
 .local
 reports
 test-results
+playwright-report
+dist
+.vinext
+.cloudflare
+video
+data
+public/atlas
 *.tsbuildinfo

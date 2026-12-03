@@ -4,6 +4,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
+  createD1RestClient,
+  d1EngagementOp,
   deriveInitialVisitorToken,
   fileEngagementOp,
   hashVisitorIdentity,
@@ -95,4 +97,138 @@ test('live README SVG and JSON badges format visitors, visits, and likes cleanly
     message: '5,678',
     color: '7c3aed',
   });
+});
+
+test('Cloudflare D1 HTTP REST client syncs visitors, visits, and likes cleanly', async () => {
+  const events = new Set<string>();
+  const counters = new Map<string, number>();
+  const requests: Array<{ url: string; auth: string | null; sql: string; params?: unknown[] }> = [];
+
+  const mockFetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    const headers = new Headers(init?.headers);
+    const body = JSON.parse(String(init?.body || '{}')) as { sql: string; params?: unknown[] };
+    requests.push({
+      url,
+      auth: headers.get('authorization'),
+      sql: body.sql,
+      params: body.params,
+    });
+
+    const sql = body.sql.replace(/\s+/g, ' ').trim();
+    const p0 = body.params?.[0] ? String(body.params[0]) : '';
+    let results: Record<string, unknown>[] = [];
+    let changes = 0;
+
+    if (sql.startsWith('CREATE TABLE')) {
+      // no-op bootstrap
+    } else if (sql.includes("VALUES ('visit', 0)")) {
+      if (!counters.has('visit')) counters.set('visit', 0);
+    } else if (sql.includes("VALUES ('like', 0)")) {
+      if (!counters.has('like')) counters.set('like', 0);
+    } else if (sql.includes("SELECT 'pageview'")) {
+      if (!counters.has('pageview')) counters.set('pageview', counters.get('visit') || 0);
+    } else if (sql.includes("VALUES ('pageview', 1)")) {
+      counters.set('pageview', (counters.get('pageview') || 0) + 1);
+      changes = 1;
+    } else if (sql.includes("INSERT OR IGNORE INTO atlas_engagement_events") && sql.includes("'visit'")) {
+      const key = `visit:${p0}`;
+      if (!events.has(key)) {
+        events.add(key);
+        changes = 1;
+      }
+    } else if (sql.includes("INSERT OR IGNORE INTO atlas_engagement_events") && sql.includes("'like'")) {
+      const key = `like:${p0}`;
+      if (!events.has(key)) {
+        events.add(key);
+        changes = 1;
+      }
+    } else if (sql.includes("DELETE FROM atlas_engagement_events") && sql.includes("'like'")) {
+      const key = `like:${p0}`;
+      if (events.delete(key)) changes = 1;
+    } else if (sql.includes("SET total = total + 1 WHERE kind = 'visit'")) {
+      counters.set('visit', (counters.get('visit') || 0) + 1);
+      changes = 1;
+    } else if (sql.includes("SET total = total + 1 WHERE kind = 'like'")) {
+      counters.set('like', (counters.get('like') || 0) + 1);
+      changes = 1;
+    } else if (sql.includes("MAX(0, total - 1) WHERE kind = 'like'")) {
+      counters.set('like', Math.max(0, (counters.get('like') || 0) - 1));
+      changes = 1;
+    } else if (sql.includes('SELECT kind, total FROM atlas_engagement_counters')) {
+      results = [...counters.entries()].map(([kind, total]) => ({ kind, total }));
+    } else if (sql.includes("SELECT 1 AS hit FROM atlas_engagement_events")) {
+      results = events.has(`like:${p0}`) ? [{ hit: 1 }] : [];
+    }
+
+    return new Response(
+      JSON.stringify({
+        success: true,
+        result: [{ success: true, results, meta: { changes } }],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    );
+  }) as typeof fetch;
+
+  const client = createD1RestClient(
+    {
+      accountId: 'acc-123',
+      databaseId: 'db-456',
+      apiToken: 'tok-secret',
+    },
+    mockFetch,
+  );
+
+  const h1 = hashVisitorIdentity('ms-visitor-1');
+  const h2 = hashVisitorIdentity('ms-visitor-2');
+
+  let snap = await d1EngagementOp(client, 'visit', h1, 'd1-rest');
+  assert.equal(snap.storage, 'd1-rest');
+  assert.equal(snap.visitors, 1);
+  assert.equal(snap.visits, 1);
+  assert.equal(snap.likes, 0);
+  assert.equal(snap.liked, false);
+
+  // Repeat visit from same visitor increments visits (人次) but not unique visitors (人数)
+  snap = await d1EngagementOp(client, 'visit', h1, 'd1-rest');
+  assert.equal(snap.visitors, 1);
+  assert.equal(snap.visits, 2);
+
+  // Like from a new visitor counts visitor + like
+  snap = await d1EngagementOp(client, 'toggle-like', h2, 'd1-rest');
+  assert.equal(snap.visitors, 2);
+  assert.equal(snap.visits, 3);
+  assert.equal(snap.likes, 1);
+  assert.equal(snap.liked, true);
+
+  // Unlike decrements likes back to 0
+  snap = await d1EngagementOp(client, 'toggle-like', h2, 'd1-rest');
+  assert.equal(snap.likes, 0);
+  assert.equal(snap.liked, false);
+
+  // Verify endpoint URL and Bearer auth header
+  assert.ok(requests.length > 0);
+  assert.equal(
+    requests[0].url,
+    'https://api.cloudflare.com/client/v4/accounts/acc-123/d1/database/db-456/query',
+  );
+  assert.equal(requests[0].auth, 'Bearer tok-secret');
+});
+
+test('Cloudflare D1 HTTP REST client rejects non-2xx and API errors cleanly', async () => {
+  const failingFetch = (async () =>
+    new Response(JSON.stringify({ success: false, errors: [{ message: 'Invalid token' }] }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json' },
+    })) as typeof fetch;
+
+  const client = createD1RestClient(
+    { accountId: 'acc', databaseId: 'db', apiToken: 'bad' },
+    failingFetch,
+  );
+
+  await assert.rejects(
+    () => client.prepare('SELECT 1').all(),
+    /Cloudflare D1 REST HTTP 401/,
+  );
 });

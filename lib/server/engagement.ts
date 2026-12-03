@@ -2,7 +2,14 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-export type EngagementStorageKind = 'd1' | 'redis' | 'file';
+export type EngagementStorageKind = 'd1' | 'd1-rest' | 'redis' | 'file';
+
+export interface D1RestCredentials {
+  accountId: string;
+  databaseId: string;
+  apiToken: string;
+  baseUrl?: string;
+}
 
 export interface EngagementSnapshot {
   visitors: number;
@@ -12,14 +19,14 @@ export interface EngagementSnapshot {
   storage: EngagementStorageKind;
 }
 
-interface D1PreparedStatementLike {
+export interface D1PreparedStatementLike {
   bind(...values: unknown[]): D1PreparedStatementLike;
   all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
   first<T = Record<string, unknown>>(): Promise<T | null>;
   run(): Promise<{ success: boolean; meta?: { changes?: number } }>;
 }
 
-interface D1DatabaseLike {
+export interface D1DatabaseLike {
   prepare(sql: string): D1PreparedStatementLike;
 }
 
@@ -34,8 +41,13 @@ interface FileStoreShape {
 const REDIS_VISITORS_KEY = 'research_atlas:visitors:v1';
 const REDIS_VISITS_KEY = 'research_atlas:visits:v1';
 const REDIS_LIKES_KEY = 'research_atlas:likes:v1';
+const D1_REST_DEFAULT_BASE_URL = 'https://api.cloudflare.com/client/v4';
+const D1_REST_TIMEOUT_MS = 8000;
 
-let d1Initialized = false;
+const initializedD1Instances = new WeakSet<D1DatabaseLike>();
+const initializingD1Promises = new WeakMap<D1DatabaseLike, Promise<void>>();
+let cachedD1RestKey = '';
+let cachedD1RestClient: D1DatabaseLike | null = null;
 let fileLock: Promise<unknown> = Promise.resolve();
 
 export function hashVisitorIdentity(token: string): string {
@@ -58,7 +70,7 @@ export function deriveInitialVisitorToken(
 async function getCloudflareEnv(): Promise<Record<string, unknown> | null> {
   try {
     const specifier = 'cloudflare:workers';
-    const mod = (await import(/* @vite-ignore */ specifier)) as {
+    const mod = (await import(/* webpackIgnore: true */ /* @vite-ignore */ specifier)) as {
       env?: Record<string, unknown>;
     };
     return mod?.env ?? null;
@@ -67,51 +79,175 @@ async function getCloudflareEnv(): Promise<Record<string, unknown> | null> {
   }
 }
 
+async function ensureD1Schema(db: D1DatabaseLike): Promise<void> {
+  if (initializedD1Instances.has(db)) return;
+  let pending = initializingD1Promises.get(db);
+  if (!pending) {
+    pending = (async () => {
+      // Idempotent table bootstrap (covers local workerd dev DB and fresh D1 DBs seamlessly)
+      await Promise.all([
+        db
+          .prepare(
+            `CREATE TABLE IF NOT EXISTS atlas_engagement_events (
+              kind TEXT NOT NULL,
+              visitor_hash TEXT NOT NULL,
+              created_at TEXT NOT NULL DEFAULT (datetime('now')),
+              PRIMARY KEY (kind, visitor_hash)
+            )`,
+          )
+          .run(),
+        db
+          .prepare(
+            `CREATE TABLE IF NOT EXISTS atlas_engagement_counters (
+              kind TEXT PRIMARY KEY,
+              total INTEGER NOT NULL DEFAULT 0
+            )`,
+          )
+          .run(),
+      ]);
+      await Promise.all([
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO atlas_engagement_counters (kind, total) VALUES ('visit', 0)`,
+          )
+          .run(),
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO atlas_engagement_counters (kind, total) VALUES ('like', 0)`,
+          )
+          .run(),
+      ]);
+      await db
+        .prepare(
+          `INSERT OR IGNORE INTO atlas_engagement_counters (kind, total)
+           SELECT 'pageview', COALESCE((SELECT total FROM atlas_engagement_counters WHERE kind = 'visit'), 0)`,
+        )
+        .run();
+      initializedD1Instances.add(db);
+    })().finally(() => {
+      initializingD1Promises.delete(db);
+    });
+    initializingD1Promises.set(db, pending);
+  }
+  await pending;
+}
+
 async function getD1(): Promise<D1DatabaseLike | null> {
   const cfEnv = await getCloudflareEnv();
   const binding = cfEnv?.ENGAGEMENT_DB as D1DatabaseLike | undefined;
   if (!binding || typeof binding.prepare !== 'function') return null;
 
-  if (!d1Initialized) {
-    // Idempotent table bootstrap (covers local workerd dev DB seamlessly)
-    await binding
-      .prepare(
-        `CREATE TABLE IF NOT EXISTS atlas_engagement_events (
-          kind TEXT NOT NULL,
-          visitor_hash TEXT NOT NULL,
-          created_at TEXT NOT NULL DEFAULT (datetime('now')),
-          PRIMARY KEY (kind, visitor_hash)
-        )`,
-      )
-      .run();
-    await binding
-      .prepare(
-        `CREATE TABLE IF NOT EXISTS atlas_engagement_counters (
-          kind TEXT PRIMARY KEY,
-          total INTEGER NOT NULL DEFAULT 0
-        )`,
-      )
-      .run();
-    await binding
-      .prepare(
-        `INSERT OR IGNORE INTO atlas_engagement_counters (kind, total) VALUES ('visit', 0)`,
-      )
-      .run();
-    await binding
-      .prepare(
-        `INSERT OR IGNORE INTO atlas_engagement_counters (kind, total) VALUES ('like', 0)`,
-      )
-      .run();
-    await binding
-      .prepare(
-        `INSERT OR IGNORE INTO atlas_engagement_counters (kind, total)
-         SELECT 'pageview', COALESCE((SELECT total FROM atlas_engagement_counters WHERE kind = 'visit'), 0)`,
-      )
-      .run();
-    d1Initialized = true;
+  await ensureD1Schema(binding);
+  return binding;
+}
+
+/* ---------- Tier 1b: Cloudflare D1 HTTP REST API (External Node / ModelScope) ---------- */
+
+interface D1RestQueryEntry {
+  success?: boolean;
+  results?: Record<string, unknown>[];
+  meta?: { changes?: number };
+}
+
+interface D1RestResponse {
+  success?: boolean;
+  errors?: Array<{ message?: string }>;
+  result?: D1RestQueryEntry[];
+}
+
+export function createD1RestClient(
+  creds: D1RestCredentials,
+  fetchImpl: typeof fetch = fetch,
+): D1DatabaseLike {
+  const baseUrl = (creds.baseUrl || D1_REST_DEFAULT_BASE_URL).replace(/\/$/, '');
+  const endpoint = `${baseUrl}/accounts/${encodeURIComponent(creds.accountId)}/d1/database/${encodeURIComponent(creds.databaseId)}/query`;
+
+  async function execute(sql: string, params: unknown[]): Promise<D1RestQueryEntry> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), D1_REST_TIMEOUT_MS);
+    try {
+      const body = params.length > 0 ? { sql, params } : { sql };
+      const res = await fetchImpl(endpoint, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${creds.apiToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`Cloudflare D1 REST HTTP ${res.status}`);
+      }
+      const data = (await res.json()) as D1RestResponse;
+      if (!data?.success || !Array.isArray(data.result) || data.result.length === 0) {
+        const msg =
+          data?.errors?.map((e) => e?.message).filter(Boolean).join('; ') ||
+          'Cloudflare D1 REST query failed';
+        throw new Error(msg);
+      }
+      const entry = data.result[0];
+      if (entry.success === false) {
+        throw new Error('Cloudflare D1 REST statement unsuccessful');
+      }
+      return entry;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
-  return binding;
+  function makeStatement(sql: string, bound: unknown[] = []): D1PreparedStatementLike {
+    return {
+      bind(...values: unknown[]) {
+        return makeStatement(sql, values);
+      },
+      async all<T = Record<string, unknown>>() {
+        const entry = await execute(sql, bound);
+        return { results: (entry.results || []) as T[] };
+      },
+      async first<T = Record<string, unknown>>() {
+        const entry = await execute(sql, bound);
+        const firstRow = (entry.results || [])[0];
+        return (firstRow as T | undefined) ?? null;
+      },
+      async run() {
+        const entry = await execute(sql, bound);
+        return { success: entry.success !== false, meta: entry.meta };
+      },
+    };
+  }
+
+  return {
+    prepare(sql: string) {
+      return makeStatement(sql);
+    },
+  };
+}
+
+function getD1RestCreds(): D1RestCredentials | null {
+  const accountId = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+  const databaseId = (process.env.CLOUDFLARE_D1_DATABASE_ID || '').trim();
+  const apiToken = (
+    process.env.CLOUDFLARE_D1_API_TOKEN ||
+    process.env.CLOUDFLARE_API_TOKEN ||
+    ''
+  ).trim();
+  if (!accountId || !databaseId || !apiToken) return null;
+  const baseUrl = (process.env.CLOUDFLARE_API_BASE_URL || '').trim() || undefined;
+  return { accountId, databaseId, apiToken, baseUrl };
+}
+
+async function getD1Rest(): Promise<D1DatabaseLike | null> {
+  const creds = getD1RestCreds();
+  if (!creds) return null;
+  const cacheKey = `${creds.baseUrl || ''}|${creds.accountId}|${creds.databaseId}|${creds.apiToken}`;
+  if (!cachedD1RestClient || cachedD1RestKey !== cacheKey) {
+    cachedD1RestClient = createD1RestClient(creds);
+    cachedD1RestKey = cacheKey;
+  }
+  await ensureD1Schema(cachedD1RestClient);
+  return cachedD1RestClient;
 }
 
 /* ---------- Tier 1: Cloudflare D1 (O(1) counters + PK deduplication) ---------- */
@@ -119,6 +255,7 @@ async function getD1(): Promise<D1DatabaseLike | null> {
 async function d1Get(
   db: D1DatabaseLike,
   visitorHash: string,
+  storage: 'd1' | 'd1-rest' = 'd1',
 ): Promise<EngagementSnapshot> {
   const [counterRes, likedRow] = await Promise.all([
     db
@@ -145,13 +282,42 @@ async function d1Get(
     visits: Math.max(visits, visitors),
     likes,
     liked: Boolean(likedRow),
-    storage: 'd1',
+    storage,
+  };
+}
+
+async function d1Totals(
+  db: D1DatabaseLike,
+  storage: 'd1' | 'd1-rest' = 'd1',
+): Promise<{
+  visitors: number;
+  visits: number;
+  likes: number;
+  storage: 'd1' | 'd1-rest';
+}> {
+  const counterRes = await db
+    .prepare(`SELECT kind, total FROM atlas_engagement_counters`)
+    .all<{ kind: string; total: number }>();
+  let visitors = 0;
+  let visits = 0;
+  let likes = 0;
+  for (const row of counterRes.results || []) {
+    if (row.kind === 'visit') visitors = Number(row.total) || 0;
+    if (row.kind === 'pageview') visits = Number(row.total) || 0;
+    if (row.kind === 'like') likes = Number(row.total) || 0;
+  }
+  return {
+    visitors,
+    visits: Math.max(visits, visitors),
+    likes,
+    storage,
   };
 }
 
 async function d1Visit(
   db: D1DatabaseLike,
   visitorHash: string,
+  storage: 'd1' | 'd1-rest' = 'd1',
 ): Promise<EngagementSnapshot> {
   // Always record total visit (person-time / 人次)
   await db
@@ -175,12 +341,13 @@ async function d1Visit(
       )
       .run();
   }
-  return d1Get(db, visitorHash);
+  return d1Get(db, visitorHash, storage);
 }
 
 async function d1ToggleLike(
   db: D1DatabaseLike,
   visitorHash: string,
+  storage: 'd1' | 'd1-rest' = 'd1',
 ): Promise<EngagementSnapshot> {
   // Guarantee visitor is counted first
   const visitIns = await db
@@ -230,7 +397,19 @@ async function d1ToggleLike(
         .run();
     }
   }
-  return d1Get(db, visitorHash);
+  return d1Get(db, visitorHash, storage);
+}
+
+export async function d1EngagementOp(
+  db: D1DatabaseLike,
+  op: 'get' | 'visit' | 'toggle-like',
+  visitorHash: string,
+  storage: 'd1' | 'd1-rest' = 'd1',
+): Promise<EngagementSnapshot> {
+  await ensureD1Schema(db);
+  if (op === 'visit') return d1Visit(db, visitorHash, storage);
+  if (op === 'toggle-like') return d1ToggleLike(db, visitorHash, storage);
+  return d1Get(db, visitorHash, storage);
 }
 
 /* ---------- Tier 2: Upstash Redis REST (Optional env fallback) ---------- */
@@ -433,7 +612,17 @@ export async function fileEngagementOp(
 
 export async function getEngagement(visitorHash: string): Promise<EngagementSnapshot> {
   const d1 = await getD1();
-  if (d1) return d1Get(d1, visitorHash);
+  if (d1) return d1Get(d1, visitorHash, 'd1');
+
+  try {
+    const d1Rest = await getD1Rest();
+    if (d1Rest) return await d1Get(d1Rest, visitorHash, 'd1-rest');
+  } catch (err) {
+    console.warn(
+      '[engagement] Cloudflare D1 REST get fallback:',
+      err instanceof Error ? err.message : String(err),
+    );
+  }
 
   const redis = await getRedisCreds();
   if (redis) {
@@ -456,24 +645,16 @@ export async function getEngagementTotals(): Promise<{
   storage: EngagementStorageKind;
 }> {
   const d1 = await getD1();
-  if (d1) {
-    const counterRes = await d1
-      .prepare(`SELECT kind, total FROM atlas_engagement_counters`)
-      .all<{ kind: string; total: number }>();
-    let visitors = 0;
-    let visits = 0;
-    let likes = 0;
-    for (const row of counterRes.results || []) {
-      if (row.kind === 'visit') visitors = Number(row.total) || 0;
-      if (row.kind === 'pageview') visits = Number(row.total) || 0;
-      if (row.kind === 'like') likes = Number(row.total) || 0;
-    }
-    return {
-      visitors,
-      visits: Math.max(visits, visitors),
-      likes,
-      storage: 'd1',
-    };
+  if (d1) return d1Totals(d1, 'd1');
+
+  try {
+    const d1Rest = await getD1Rest();
+    if (d1Rest) return await d1Totals(d1Rest, 'd1-rest');
+  } catch (err) {
+    console.warn(
+      '[engagement] Cloudflare D1 REST totals fallback:',
+      err instanceof Error ? err.message : String(err),
+    );
   }
 
   const snap = await getEngagement('__badge__');
@@ -489,7 +670,17 @@ export async function recordUniqueVisit(
   visitorHash: string,
 ): Promise<EngagementSnapshot> {
   const d1 = await getD1();
-  if (d1) return d1Visit(d1, visitorHash);
+  if (d1) return d1Visit(d1, visitorHash, 'd1');
+
+  try {
+    const d1Rest = await getD1Rest();
+    if (d1Rest) return await d1Visit(d1Rest, visitorHash, 'd1-rest');
+  } catch (err) {
+    console.warn(
+      '[engagement] Cloudflare D1 REST visit fallback:',
+      err instanceof Error ? err.message : String(err),
+    );
+  }
 
   const redis = await getRedisCreds();
   if (redis) {
@@ -506,7 +697,17 @@ export async function toggleUniqueLike(
   visitorHash: string,
 ): Promise<EngagementSnapshot> {
   const d1 = await getD1();
-  if (d1) return d1ToggleLike(d1, visitorHash);
+  if (d1) return d1ToggleLike(d1, visitorHash, 'd1');
+
+  try {
+    const d1Rest = await getD1Rest();
+    if (d1Rest) return await d1ToggleLike(d1Rest, visitorHash, 'd1-rest');
+  } catch (err) {
+    console.warn(
+      '[engagement] Cloudflare D1 REST toggle-like fallback:',
+      err instanceof Error ? err.message : String(err),
+    );
+  }
 
   const redis = await getRedisCreds();
   if (redis) {

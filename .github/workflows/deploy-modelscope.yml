@@ -1,0 +1,169 @@
+name: Sync to ModelScope Studio
+
+# Automatically syncs `main` (including merged monthly corpus updates) to a
+# ModelScope Studio Docker Space while keeping GitHub's README.md and
+# Cloudflare deployment files completely untouched.
+#
+# Required GitHub repository configuration:
+#   Secret:   MODELSCOPE_TOKEN  (https://modelscope.cn/my/myaccesstoken)
+#   Variable: MODELSCOPE_SPACE  (e.g. `your-username/ResearchAtlas`, or full Studio URL)
+# Optional Variable:
+#   MODELSCOPE_BRANCH           (auto-detected from Studio remote HEAD; defaults to `master`)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: modelscope-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-modelscope:
+    name: Sync Docker Space to ModelScope Studio
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check ModelScope sync configuration
+        id: config
+        env:
+          MS_TOKEN: ${{ secrets.MODELSCOPE_TOKEN }}
+          MS_SPACE_RAW: ${{ vars.MODELSCOPE_SPACE || secrets.MODELSCOPE_SPACE }}
+        run: |
+          if [ -z "$MS_TOKEN" ] || [ -z "$MS_SPACE_RAW" ]; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "::error::Missing MODELSCOPE_TOKEN secret or MODELSCOPE_SPACE variable/secret."
+              exit 1
+            fi
+            echo "::notice::Skipping ModelScope sync because MODELSCOPE_TOKEN or MODELSCOPE_SPACE is not configured yet."
+            echo "should_sync=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          SPACE_SLUG=$(echo "$MS_SPACE_RAW" \
+            | sed -E 's#^https?://(www\.)?modelscope\.cn/studios/##; s#\.git$##; s#^/+##; s#/+$##')
+
+          if ! echo "$SPACE_SLUG" | grep -Eq '^[^/]+/[^/]+$'; then
+            echo "::error::Invalid MODELSCOPE_SPACE format. Expected '<owner>/<studio-name>' or ModelScope Studio URL."
+            exit 1
+          fi
+
+          echo "should_sync=true" >> "$GITHUB_OUTPUT"
+          echo "space_slug=$SPACE_SLUG" >> "$GITHUB_OUTPUT"
+
+      - name: Stage & push Docker Studio to ModelScope
+        if: steps.config.outputs.should_sync == 'true'
+        env:
+          MS_TOKEN: ${{ secrets.MODELSCOPE_TOKEN }}
+          MS_SPACE: ${{ steps.config.outputs.space_slug }}
+          MS_BRANCH_OVERRIDE: ${{ vars.MODELSCOPE_BRANCH }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          STAGE_DIR=$(mktemp -d)
+          MS_DIR=$(mktemp -d)
+          trap 'rm -rf "$STAGE_DIR" "$MS_DIR"' EXIT
+
+          # 1. Export clean tracked files from GitHub HEAD
+          git archive HEAD | tar -x -C "$STAGE_DIR"
+
+          # 2. Swap in ModelScope-specific Dockerfile (0.0.0.0:7860, ALLOW_IFRAME=1, domestic mirrors)
+          cp "$STAGE_DIR/Dockerfile.modelscope" "$STAGE_DIR/Dockerfile"
+          rm -rf "$STAGE_DIR/.github" \
+                 "$STAGE_DIR/Dockerfile.modelscope" \
+                 "$STAGE_DIR/docker-compose.yml"
+
+          # 3. Clone existing ModelScope Studio repo to preserve platform metadata
+          REMOTE_URL="https://oauth2:${MS_TOKEN}@www.modelscope.cn/studios/${MS_SPACE}.git"
+          export GIT_TERMINAL_PROMPT=0
+          if [ -n "$MS_BRANCH_OVERRIDE" ]; then
+            git clone --depth 1 --branch "$MS_BRANCH_OVERRIDE" "$REMOTE_URL" "$MS_DIR" \
+              || git clone --depth 1 "$REMOTE_URL" "$MS_DIR"
+          else
+            git clone --depth 1 "$REMOTE_URL" "$MS_DIR"
+          fi
+
+          # Determine target branch (override -> remote HEAD -> master)
+          TARGET_BRANCH="$MS_BRANCH_OVERRIDE"
+          if [ -z "$TARGET_BRANCH" ]; then
+            TARGET_BRANCH=$(git -C "$MS_DIR" symbolic-ref --short HEAD 2>/dev/null || echo "master")
+          fi
+          if ! git -C "$MS_DIR" rev-parse --verify HEAD >/dev/null 2>&1; then
+            git -C "$MS_DIR" checkout -B "$TARGET_BRANCH"
+          fi
+
+          # 4. Merge ModelScope README YAML frontmatter (preserving any UI-configured tags/domain)
+          node --input-type=commonjs - "$MS_DIR/README.md" "$STAGE_DIR/README.md" <<'NODE'
+          const fs = require("node:fs");
+          const [existingPath, stagePath] = process.argv.slice(2);
+          const stageBody = fs.readFileSync(stagePath, "utf8").replace(/^\uFEFF/, "");
+          let frontmatter = "";
+
+          if (fs.existsSync(existingPath)) {
+            const existing = fs.readFileSync(existingPath, "utf8").replace(/^\uFEFF/, "");
+            const match = existing.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+            if (match) {
+              const lines = match[1].split(/\r?\n/);
+              let hasSdk = false;
+              let hasPort = false;
+              const updated = lines.map((line) => {
+                if (/^\s*sdk\s*:/.test(line)) {
+                  hasSdk = true;
+                  return "sdk: docker";
+                }
+                if (/^\s*app_port\s*:/.test(line)) {
+                  hasPort = true;
+                  return "app_port: 7860";
+                }
+                return line;
+              });
+              if (!hasSdk) updated.push("sdk: docker");
+              if (!hasPort) updated.push("app_port: 7860");
+              frontmatter = `---\n${updated.join("\n")}\n---\n\n`;
+            }
+          }
+
+          if (!frontmatter) {
+            frontmatter = [
+              "---",
+              "title: Research Atlas",
+              "emoji: 🧭",
+              "sdk: docker",
+              "app_port: 7860",
+              "---",
+              "",
+              "",
+            ].join("\n");
+          }
+
+          const cleanBody = stageBody.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, "");
+          fs.writeFileSync(stagePath, frontmatter + cleanBody, "utf8");
+          NODE
+
+          # 5. Mirror staged files into ModelScope clone while keeping platform files intact
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='configuration.json' \
+            --exclude='.gitattributes' \
+            "$STAGE_DIR/" "$MS_DIR/"
+
+          # 6. Commit & push only when files changed
+          git -C "$MS_DIR" config user.name "github-actions[bot]"
+          git -C "$MS_DIR" config user.email "github-actions[bot]@users.noreply.github.com"
+          git -C "$MS_DIR" add -A
+
+          if git -C "$MS_DIR" diff --cached --quiet; then
+            echo "ModelScope Studio is already up to date with ${SOURCE_SHA:0:7}."
+            exit 0
+          fi
+
+          git -C "$MS_DIR" commit -m "chore(sync): deploy Research Atlas ${SOURCE_SHA:0:7} from GitHub"
+          git -C "$MS_DIR" push origin "HEAD:${TARGET_BRANCH}"
+          echo "Successfully synced ${SOURCE_SHA:0:7} to https://modelscope.cn/studios/${MS_SPACE}"

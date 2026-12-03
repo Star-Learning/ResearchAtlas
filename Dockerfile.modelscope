@@ -1,0 +1,51 @@
+# ModelScope Studio (Docker SDK) production build for Research Atlas
+# Exposes 0.0.0.0:7860, allows ModelScope iframe embedding, and supports
+# live Cloudflare D1 REST API engagement stats via runtime environment variables.
+
+FROM node:22-bookworm-slim AS build
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+
+RUN sed -i 's|deb.debian.org|mirrors.aliyun.com|g; s|security.debian.org|mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true \
+  && apt-get update \
+  && apt-get install -y --no-install-recommends openssl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    NEXT_STANDALONE=1 \
+    ALLOW_IFRAME=1
+
+COPY package.json package-lock.json ./
+COPY prisma/schema.prisma ./prisma/schema.prisma
+
+RUN cp package-lock.json package-lock.json.bak \
+  && sed -i "s|https://registry.npmjs.org|${NPM_REGISTRY}|g" package-lock.json \
+  && (npm ci --no-audit --no-fund --fetch-retries=3 \
+      || (mv package-lock.json.bak package-lock.json \
+          && npm ci --no-audit --no-fund --fetch-retries=5)) \
+  && rm -f package-lock.json.bak
+
+COPY . .
+RUN npm run build
+
+FROM node:22-bookworm-slim AS runtime
+RUN sed -i 's|deb.debian.org|mirrors.aliyun.com|g; s|security.debian.org|mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true \
+  && apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    ALLOW_IFRAME=1 \
+    HOSTNAME=0.0.0.0 \
+    PORT=7860
+
+WORKDIR /app
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
+RUN mkdir -p /app/data && chown -R node:node /app/data && chmod 777 /app/data
+
+USER node
+EXPOSE 7860
+CMD ["node", "server.js"]

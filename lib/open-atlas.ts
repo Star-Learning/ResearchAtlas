@@ -54,7 +54,7 @@ async function loadFromCloudflareAssets(
 ): Promise<OpenAtlasData | null> {
   try {
     const specifier = 'cloudflare:workers';
-    const mod = (await import(/* @vite-ignore */ specifier)) as {
+    const mod = (await import(/* webpackIgnore: true */ /* @vite-ignore */ specifier)) as {
       env?: { ASSETS?: AssetsBindingLike };
     };
     const assets = mod?.env?.ASSETS;
