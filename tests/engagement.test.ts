@@ -206,6 +206,22 @@ test('Cloudflare D1 HTTP REST client syncs visitors, visits, and likes cleanly',
   assert.equal(snap.likes, 0);
   assert.equal(snap.liked, false);
 
+  // Fast-path desired='like' is idempotent (calling twice increments once)
+  snap = await d1EngagementOp(client, 'toggle-like', h1, 'd1-rest', 'like');
+  assert.equal(snap.likes, 1);
+  assert.equal(snap.liked, true);
+  snap = await d1EngagementOp(client, 'toggle-like', h1, 'd1-rest', 'like');
+  assert.equal(snap.likes, 1);
+  assert.equal(snap.liked, true);
+
+  // Fast-path desired='unlike' is idempotent (calling twice decrements once)
+  snap = await d1EngagementOp(client, 'toggle-like', h1, 'd1-rest', 'unlike');
+  assert.equal(snap.likes, 0);
+  assert.equal(snap.liked, false);
+  snap = await d1EngagementOp(client, 'toggle-like', h1, 'd1-rest', 'unlike');
+  assert.equal(snap.likes, 0);
+  assert.equal(snap.liked, false);
+
   // Verify endpoint URL and Bearer auth header
   assert.ok(requests.length > 0);
   assert.equal(

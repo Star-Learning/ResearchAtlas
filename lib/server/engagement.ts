@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 export type EngagementStorageKind = 'd1' | 'd1-rest' | 'redis' | 'file';
+export type DesiredLikeState = 'like' | 'unlike';
 
 export interface D1RestCredentials {
   accountId: string;
@@ -336,6 +337,22 @@ async function runWithD1Rest<T>(
 
 /* ---------- Tier 1: Cloudflare D1 (O(1) counters + PK deduplication) ---------- */
 
+function parseCounters(rows: Array<{ kind: string; total: number }> | undefined) {
+  let visitors = 0;
+  let visits = 0;
+  let likes = 0;
+  for (const row of rows || []) {
+    if (row.kind === 'visit') visitors = Number(row.total) || 0;
+    if (row.kind === 'pageview') visits = Number(row.total) || 0;
+    if (row.kind === 'like') likes = Number(row.total) || 0;
+  }
+  return {
+    visitors,
+    visits: Math.max(visits, visitors),
+    likes,
+  };
+}
+
 async function d1Get(
   db: D1DatabaseLike,
   visitorHash: string,
@@ -353,18 +370,11 @@ async function d1Get(
       .first<{ hit: number }>(),
   ]);
 
-  let visitors = 0;
-  let visits = 0;
-  let likes = 0;
-  for (const row of counterRes.results || []) {
-    if (row.kind === 'visit') visitors = Number(row.total) || 0;
-    if (row.kind === 'pageview') visits = Number(row.total) || 0;
-    if (row.kind === 'like') likes = Number(row.total) || 0;
-  }
+  const base = parseCounters(counterRes.results);
   return {
-    visitors,
-    visits: Math.max(visits, visitors),
-    likes,
+    visitors: base.visitors,
+    visits: base.visits,
+    likes: base.likes,
     liked: Boolean(likedRow),
     storage,
   };
@@ -382,18 +392,11 @@ async function d1Totals(
   const counterRes = await db
     .prepare(`SELECT kind, total FROM atlas_engagement_counters`)
     .all<{ kind: string; total: number }>();
-  let visitors = 0;
-  let visits = 0;
-  let likes = 0;
-  for (const row of counterRes.results || []) {
-    if (row.kind === 'visit') visitors = Number(row.total) || 0;
-    if (row.kind === 'pageview') visits = Number(row.total) || 0;
-    if (row.kind === 'like') likes = Number(row.total) || 0;
-  }
+  const base = parseCounters(counterRes.results);
   return {
-    visitors,
-    visits: Math.max(visits, visitors),
-    likes,
+    visitors: base.visitors,
+    visits: base.visits,
+    likes: base.likes,
     storage,
   };
 }
@@ -403,85 +406,267 @@ async function d1Visit(
   visitorHash: string,
   storage: 'd1' | 'd1-rest' = 'd1',
 ): Promise<EngagementSnapshot> {
-  // Always record total visit (person-time / 人次)
-  await db
-    .prepare(
-      `INSERT INTO atlas_engagement_counters (kind, total) VALUES ('pageview', 1)
-       ON CONFLICT(kind) DO UPDATE SET total = total + 1`,
-    )
-    .run();
-
-  // Deduplicated unique visitor count (人数)
-  const ins = await db
-    .prepare(
-      `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('visit', ?)`,
-    )
-    .bind(visitorHash)
-    .run();
-  if ((ins.meta?.changes ?? 0) > 0) {
-    await db
+  // Round 1 (parallel): read baseline counters, record unique visitor event, check liked state
+  const [counterRes, visitIns, likedRow] = await Promise.all([
+    db
+      .prepare(`SELECT kind, total FROM atlas_engagement_counters`)
+      .all<{ kind: string; total: number }>(),
+    db
       .prepare(
-        `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'visit'`,
+        `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('visit', ?)`,
       )
-      .run();
+      .bind(visitorHash)
+      .run(),
+    db
+      .prepare(
+        `SELECT 1 AS hit FROM atlas_engagement_events WHERE kind = 'like' AND visitor_hash = ? LIMIT 1`,
+      )
+      .bind(visitorHash)
+      .first<{ hit: number }>(),
+  ]);
+
+  const newVisitor = (visitIns.meta?.changes ?? 0) > 0 ? 1 : 0;
+
+  // Round 2 (parallel): update counters
+  const updates: Array<Promise<unknown>> = [
+    db
+      .prepare(
+        `INSERT INTO atlas_engagement_counters (kind, total) VALUES ('pageview', 1)
+         ON CONFLICT(kind) DO UPDATE SET total = total + 1`,
+      )
+      .run(),
+  ];
+  if (newVisitor > 0) {
+    updates.push(
+      db
+        .prepare(
+          `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'visit'`,
+        )
+        .run(),
+    );
   }
-  return d1Get(db, visitorHash, storage);
+  await Promise.all(updates);
+
+  const base = parseCounters(counterRes.results);
+  const visitors = base.visitors + newVisitor;
+  return {
+    visitors,
+    visits: Math.max(base.visits + 1, visitors),
+    likes: base.likes,
+    liked: Boolean(likedRow),
+    storage,
+  };
 }
 
 async function d1ToggleLike(
   db: D1DatabaseLike,
   visitorHash: string,
   storage: 'd1' | 'd1-rest' = 'd1',
+  desired?: DesiredLikeState,
 ): Promise<EngagementSnapshot> {
-  // Guarantee visitor is counted first
-  const visitIns = await db
-    .prepare(
-      `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('visit', ?)`,
-    )
-    .bind(visitorHash)
-    .run();
-  if ((visitIns.meta?.changes ?? 0) > 0) {
-    await db
-      .prepare(
-        `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'visit'`,
-      )
-      .run();
-    await db
-      .prepare(
-        `INSERT INTO atlas_engagement_counters (kind, total) VALUES ('pageview', 1)
-         ON CONFLICT(kind) DO UPDATE SET total = total + 1`,
-      )
-      .run();
+  if (desired === 'like') {
+    // Fast path (2 parallel round-trips): read baseline + ensure visitor + insert like
+    const [counterRes, visitIns, likeIns] = await Promise.all([
+      db
+        .prepare(`SELECT kind, total FROM atlas_engagement_counters`)
+        .all<{ kind: string; total: number }>(),
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('visit', ?)`,
+        )
+        .bind(visitorHash)
+        .run(),
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('like', ?)`,
+        )
+        .bind(visitorHash)
+        .run(),
+    ]);
+
+    const newVisitor = (visitIns.meta?.changes ?? 0) > 0 ? 1 : 0;
+    const likeDelta = (likeIns.meta?.changes ?? 0) > 0 ? 1 : 0;
+    const updates: Array<Promise<unknown>> = [];
+    if (newVisitor > 0) {
+      updates.push(
+        db
+          .prepare(
+            `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'visit'`,
+          )
+          .run(),
+        db
+          .prepare(
+            `INSERT INTO atlas_engagement_counters (kind, total) VALUES ('pageview', 1)
+             ON CONFLICT(kind) DO UPDATE SET total = total + 1`,
+          )
+          .run(),
+      );
+    }
+    if (likeDelta > 0) {
+      updates.push(
+        db
+          .prepare(
+            `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'like'`,
+          )
+          .run(),
+      );
+    }
+    if (updates.length > 0) await Promise.all(updates);
+
+    const base = parseCounters(counterRes.results);
+    const visitors = base.visitors + newVisitor;
+    return {
+      visitors,
+      visits: Math.max(base.visits + newVisitor, visitors),
+      likes: base.likes + likeDelta,
+      liked: true,
+      storage,
+    };
   }
 
-  const del = await db
-    .prepare(
-      `DELETE FROM atlas_engagement_events WHERE kind = 'like' AND visitor_hash = ?`,
-    )
-    .bind(visitorHash)
-    .run();
-  if ((del.meta?.changes ?? 0) > 0) {
-    await db
+  if (desired === 'unlike') {
+    // Fast path (2 parallel round-trips): read baseline + ensure visitor + delete like
+    const [counterRes, visitIns, likeDel] = await Promise.all([
+      db
+        .prepare(`SELECT kind, total FROM atlas_engagement_counters`)
+        .all<{ kind: string; total: number }>(),
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('visit', ?)`,
+        )
+        .bind(visitorHash)
+        .run(),
+      db
+        .prepare(
+          `DELETE FROM atlas_engagement_events WHERE kind = 'like' AND visitor_hash = ?`,
+        )
+        .bind(visitorHash)
+        .run(),
+    ]);
+
+    const newVisitor = (visitIns.meta?.changes ?? 0) > 0 ? 1 : 0;
+    const likeRemoved = (likeDel.meta?.changes ?? 0) > 0 ? 1 : 0;
+    const updates: Array<Promise<unknown>> = [];
+    if (newVisitor > 0) {
+      updates.push(
+        db
+          .prepare(
+            `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'visit'`,
+          )
+          .run(),
+        db
+          .prepare(
+            `INSERT INTO atlas_engagement_counters (kind, total) VALUES ('pageview', 1)
+             ON CONFLICT(kind) DO UPDATE SET total = total + 1`,
+          )
+          .run(),
+      );
+    }
+    if (likeRemoved > 0) {
+      updates.push(
+        db
+          .prepare(
+            `UPDATE atlas_engagement_counters SET total = MAX(0, total - 1) WHERE kind = 'like'`,
+          )
+          .run(),
+      );
+    }
+    if (updates.length > 0) await Promise.all(updates);
+
+    const base = parseCounters(counterRes.results);
+    const visitors = base.visitors + newVisitor;
+    return {
+      visitors,
+      visits: Math.max(base.visits + newVisitor, visitors),
+      likes: Math.max(0, base.likes - likeRemoved),
+      liked: false,
+      storage,
+    };
+  }
+
+  // Legacy blind toggle (no desired state supplied): 2 round-trips on unlike, 3 on like
+  const [counterRes, visitIns, del] = await Promise.all([
+    db
+      .prepare(`SELECT kind, total FROM atlas_engagement_counters`)
+      .all<{ kind: string; total: number }>(),
+    db
       .prepare(
-        `UPDATE atlas_engagement_counters SET total = MAX(0, total - 1) WHERE kind = 'like'`,
+        `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('visit', ?)`,
       )
-      .run();
-  } else {
-    const ins = await db
+      .bind(visitorHash)
+      .run(),
+    db
+      .prepare(
+        `DELETE FROM atlas_engagement_events WHERE kind = 'like' AND visitor_hash = ?`,
+      )
+      .bind(visitorHash)
+      .run(),
+  ]);
+
+  const newVisitor = (visitIns.meta?.changes ?? 0) > 0 ? 1 : 0;
+  const base = parseCounters(counterRes.results);
+  const visitors = base.visitors + newVisitor;
+  const visits = Math.max(base.visits + newVisitor, visitors);
+
+  const visitUpdates: Array<Promise<unknown>> =
+    newVisitor > 0
+      ? [
+          db
+            .prepare(
+              `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'visit'`,
+            )
+            .run(),
+          db
+            .prepare(
+              `INSERT INTO atlas_engagement_counters (kind, total) VALUES ('pageview', 1)
+               ON CONFLICT(kind) DO UPDATE SET total = total + 1`,
+            )
+            .run(),
+        ]
+      : [];
+
+  if ((del.meta?.changes ?? 0) > 0) {
+    await Promise.all([
+      ...visitUpdates,
+      db
+        .prepare(
+          `UPDATE atlas_engagement_counters SET total = MAX(0, total - 1) WHERE kind = 'like'`,
+        )
+        .run(),
+    ]);
+    return {
+      visitors,
+      visits,
+      likes: Math.max(0, base.likes - 1),
+      liked: false,
+      storage,
+    };
+  }
+
+  const [ins] = await Promise.all([
+    db
       .prepare(
         `INSERT OR IGNORE INTO atlas_engagement_events (kind, visitor_hash) VALUES ('like', ?)`,
       )
       .bind(visitorHash)
+      .run(),
+    ...visitUpdates,
+  ]);
+  const likeAdded = (ins.meta?.changes ?? 0) > 0 ? 1 : 0;
+  if (likeAdded > 0) {
+    await db
+      .prepare(
+        `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'like'`,
+      )
       .run();
-    if ((ins.meta?.changes ?? 0) > 0) {
-      await db
-        .prepare(
-          `UPDATE atlas_engagement_counters SET total = total + 1 WHERE kind = 'like'`,
-        )
-        .run();
-    }
   }
-  return d1Get(db, visitorHash, storage);
+  return {
+    visitors,
+    visits,
+    likes: base.likes + likeAdded,
+    liked: true,
+    storage,
+  };
 }
 
 export async function d1EngagementOp(
@@ -489,10 +674,11 @@ export async function d1EngagementOp(
   op: 'get' | 'visit' | 'toggle-like',
   visitorHash: string,
   storage: 'd1' | 'd1-rest' = 'd1',
+  desired?: DesiredLikeState,
 ): Promise<EngagementSnapshot> {
   await ensureD1Schema(db);
   if (op === 'visit') return d1Visit(db, visitorHash, storage);
-  if (op === 'toggle-like') return d1ToggleLike(db, visitorHash, storage);
+  if (op === 'toggle-like') return d1ToggleLike(db, visitorHash, storage, desired);
   return d1Get(db, visitorHash, storage);
 }
 
@@ -561,21 +747,28 @@ async function redisVisit(
 async function redisToggleLike(
   creds: { url: string; token: string },
   visitorHash: string,
+  desired?: DesiredLikeState,
 ): Promise<EngagementSnapshot> {
   const added = await redisCommand<number>(creds, 'SADD', REDIS_VISITORS_KEY, visitorHash);
   if (Number(added) > 0) {
     await redisCommand(creds, 'INCR', REDIS_VISITS_KEY);
   }
-  const already = await redisCommand<number>(
-    creds,
-    'SISMEMBER',
-    REDIS_LIKES_KEY,
-    visitorHash,
-  );
-  if (already) {
+  if (desired === 'like') {
+    await redisCommand(creds, 'SADD', REDIS_LIKES_KEY, visitorHash);
+  } else if (desired === 'unlike') {
     await redisCommand(creds, 'SREM', REDIS_LIKES_KEY, visitorHash);
   } else {
-    await redisCommand(creds, 'SADD', REDIS_LIKES_KEY, visitorHash);
+    const already = await redisCommand<number>(
+      creds,
+      'SISMEMBER',
+      REDIS_LIKES_KEY,
+      visitorHash,
+    );
+    if (already) {
+      await redisCommand(creds, 'SREM', REDIS_LIKES_KEY, visitorHash);
+    } else {
+      await redisCommand(creds, 'SADD', REDIS_LIKES_KEY, visitorHash);
+    }
   }
   return redisGet(creds, visitorHash);
 }
@@ -644,6 +837,7 @@ export async function fileEngagementOp(
   op: 'get' | 'visit' | 'toggle-like',
   visitorHash: string,
   filePath = defaultFilePath(),
+  desired?: DesiredLikeState,
 ): Promise<EngagementSnapshot> {
   return withFileLock(async () => {
     const store = await readFileStore(filePath);
@@ -664,12 +858,22 @@ export async function fileEngagementOp(
         visits = Math.max(visits + 1, visitorSet.size);
         dirty = true;
       }
-      if (likeSet.has(visitorHash)) {
+      if (desired === 'like') {
+        if (!likeSet.has(visitorHash)) {
+          likeSet.add(visitorHash);
+          dirty = true;
+        }
+      } else if (desired === 'unlike') {
+        if (likeSet.delete(visitorHash)) {
+          dirty = true;
+        }
+      } else if (likeSet.has(visitorHash)) {
         likeSet.delete(visitorHash);
+        dirty = true;
       } else {
         likeSet.add(visitorHash);
+        dirty = true;
       }
-      dirty = true;
     }
 
     if (dirty) {
@@ -758,22 +962,23 @@ export async function recordUniqueVisit(
 
 export async function toggleUniqueLike(
   visitorHash: string,
+  desired?: DesiredLikeState,
 ): Promise<EngagementSnapshot> {
   const d1 = await getD1();
-  if (d1) return d1ToggleLike(d1, visitorHash, 'd1');
+  if (d1) return d1ToggleLike(d1, visitorHash, 'd1', desired);
 
   const d1Rest = await runWithD1Rest('toggle-like', (db) =>
-    d1ToggleLike(db, visitorHash, 'd1-rest'),
+    d1ToggleLike(db, visitorHash, 'd1-rest', desired),
   );
   if (d1Rest) return d1Rest;
 
   const redis = await getRedisCreds();
   if (redis) {
     try {
-      return await redisToggleLike(redis, visitorHash);
+      return await redisToggleLike(redis, visitorHash, desired);
     } catch {
       // fall through
     }
   }
-  return fileEngagementOp('toggle-like', visitorHash);
+  return fileEngagementOp('toggle-like', visitorHash, defaultFilePath(), desired);
 }

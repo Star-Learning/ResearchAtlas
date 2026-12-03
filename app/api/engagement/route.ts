@@ -69,16 +69,20 @@ export const GET = handle(async (req) => {
 export const POST = handle(async (req) => {
   const { token, hash, needsCookie } = resolveVisitor(req);
   let action: 'visit' | 'like' = 'visit';
+  let desired: 'like' | 'unlike' | undefined;
   try {
-    const body = (await req.json()) as { action?: string };
+    const body = (await req.json()) as { action?: string; desired?: string };
     if (body?.action === 'like') action = 'like';
+    if (body?.desired === 'like' || body?.desired === 'unlike') {
+      desired = body.desired;
+    }
   } catch {
     action = 'visit';
   }
 
   const snap =
     action === 'like'
-      ? await toggleUniqueLike(hash)
+      ? await toggleUniqueLike(hash, desired)
       : await recordUniqueVisit(hash);
 
   const headers: Record<string, string> = { 'Cache-Control': 'no-store' };

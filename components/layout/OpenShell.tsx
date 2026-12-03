@@ -213,18 +213,44 @@ export function OpenShell({ section }: { section: OpenSection }) {
 
   const toggleLike = async () => {
     if (liking) return;
+    const prev = engagement;
+    const desired: 'like' | 'unlike' | undefined = prev
+      ? prev.liked
+        ? 'unlike'
+        : 'like'
+      : undefined;
+
+    // Optimistic instant UI feedback (0ms perceived latency)
+    if (prev && desired) {
+      const optimistic: EngagementState = {
+        ...prev,
+        liked: desired === 'like',
+        likes: Math.max(0, prev.likes + (desired === 'like' ? 1 : -1)),
+      };
+      cachedEngagement = optimistic;
+      setEngagement(optimistic);
+    }
+
     setLiking(true);
     try {
       const res = await fetch('/api/engagement', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'like' }),
+        body: JSON.stringify(desired ? { action: 'like', desired } : { action: 'like' }),
         cache: 'no-store',
       });
       if (res.ok) {
         const snap = (await res.json()) as EngagementState;
         cachedEngagement = snap;
         setEngagement(snap);
+      } else if (prev) {
+        cachedEngagement = prev;
+        setEngagement(prev);
+      }
+    } catch {
+      if (prev) {
+        cachedEngagement = prev;
+        setEngagement(prev);
       }
     } finally {
       setLiking(false);
