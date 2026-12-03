@@ -42,13 +42,19 @@ const REDIS_VISITORS_KEY = 'research_atlas:visitors:v1';
 const REDIS_VISITS_KEY = 'research_atlas:visits:v1';
 const REDIS_LIKES_KEY = 'research_atlas:likes:v1';
 const D1_REST_DEFAULT_BASE_URL = 'https://api.cloudflare.com/client/v4';
-const D1_REST_TIMEOUT_MS = 8000;
+const D1_REST_TIMEOUT_MS = 10000;
+const D1_REST_MAX_ATTEMPTS = 2;
 
 const initializedD1Instances = new WeakSet<D1DatabaseLike>();
 const initializingD1Promises = new WeakMap<D1DatabaseLike, Promise<void>>();
 let cachedD1RestKey = '';
 let cachedD1RestClient: D1DatabaseLike | null = null;
+let lastD1RestDiag = '';
 let fileLock: Promise<unknown> = Promise.resolve();
+
+export function getLastD1RestDiag(): string {
+  return lastD1RestDiag;
+}
 
 export function hashVisitorIdentity(token: string): string {
   return createHash('sha256').update(`ra:v1:${token}`).digest('hex');
@@ -151,8 +157,22 @@ interface D1RestQueryEntry {
 
 interface D1RestResponse {
   success?: boolean;
-  errors?: Array<{ message?: string }>;
+  errors?: Array<{ code?: number; message?: string }>;
   result?: D1RestQueryEntry[];
+}
+
+function sanitizeToken(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .replace(/^Bearer\s+/i, '')
+    .trim();
+}
+
+function summarizeCredsForDiag(creds: D1RestCredentials | null): string {
+  if (!creds) return 'env=missing';
+  const prefix = creds.apiToken.slice(0, 5).replace(/[^a-zA-Z0-9_*]/g, '?');
+  return `tok_len=${creds.apiToken.length};tok_prefix=${prefix};acct_len=${creds.accountId.length};db_len=${creds.databaseId.length}`;
 }
 
 export function createD1RestClient(
@@ -162,7 +182,7 @@ export function createD1RestClient(
   const baseUrl = (creds.baseUrl || D1_REST_DEFAULT_BASE_URL).replace(/\/$/, '');
   const endpoint = `${baseUrl}/accounts/${encodeURIComponent(creds.accountId)}/d1/database/${encodeURIComponent(creds.databaseId)}/query`;
 
-  async function execute(sql: string, params: unknown[]): Promise<D1RestQueryEntry> {
+  async function executeOnce(sql: string, params: unknown[]): Promise<D1RestQueryEntry> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), D1_REST_TIMEOUT_MS);
     try {
@@ -178,7 +198,19 @@ export function createD1RestClient(
         signal: controller.signal,
       });
       if (!res.ok) {
-        throw new Error(`Cloudflare D1 REST HTTP ${res.status}`);
+        let cfDetail = '';
+        try {
+          const errJson = (await res.json()) as D1RestResponse;
+          const firstErr = errJson?.errors?.[0];
+          if (firstErr) {
+            cfDetail = ` [code=${firstErr.code ?? '?'} ${firstErr.message ?? ''}]`;
+          }
+        } catch {
+          // ignore non-JSON body
+        }
+        const err = new Error(`Cloudflare D1 REST HTTP ${res.status}${cfDetail}`);
+        (err as Error & { status?: number }).status = res.status;
+        throw err;
       }
       const data = (await res.json()) as D1RestResponse;
       if (!data?.success || !Array.isArray(data.result) || data.result.length === 0) {
@@ -195,6 +227,25 @@ export function createD1RestClient(
     } finally {
       clearTimeout(timer);
     }
+  }
+
+  async function execute(sql: string, params: unknown[]): Promise<D1RestQueryEntry> {
+    let lastError: unknown;
+    for (let attempt = 1; attempt <= D1_REST_MAX_ATTEMPTS; attempt++) {
+      try {
+        return await executeOnce(sql, params);
+      } catch (err) {
+        lastError = err;
+        const status = (err as { status?: number })?.status;
+        const retryable =
+          status === undefined || status === 429 || (status >= 500 && status <= 599);
+        if (!retryable || attempt >= D1_REST_MAX_ATTEMPTS) {
+          throw err;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+      }
+    }
+    throw lastError;
   }
 
   function makeStatement(sql: string, bound: unknown[] = []): D1PreparedStatementLike {
@@ -226,28 +277,61 @@ export function createD1RestClient(
 }
 
 function getD1RestCreds(): D1RestCredentials | null {
-  const accountId = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
-  const databaseId = (process.env.CLOUDFLARE_D1_DATABASE_ID || '').trim();
-  const apiToken = (
-    process.env.CLOUDFLARE_D1_API_TOKEN ||
-    process.env.CLOUDFLARE_API_TOKEN ||
-    ''
-  ).trim();
+  const accountId = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim().replace(/^['"]+|['"]+$/g, '');
+  const databaseId = (process.env.CLOUDFLARE_D1_DATABASE_ID || '').trim().replace(/^['"]+|['"]+$/g, '');
+  const apiToken = sanitizeToken(
+    process.env.CLOUDFLARE_D1_API_TOKEN || process.env.CLOUDFLARE_API_TOKEN || '',
+  );
   if (!accountId || !databaseId || !apiToken) return null;
   const baseUrl = (process.env.CLOUDFLARE_API_BASE_URL || '').trim() || undefined;
   return { accountId, databaseId, apiToken, baseUrl };
 }
 
-async function getD1Rest(): Promise<D1DatabaseLike | null> {
+function getD1RestClientOnly(): { client: D1DatabaseLike; creds: D1RestCredentials } | null {
   const creds = getD1RestCreds();
-  if (!creds) return null;
+  if (!creds) {
+    lastD1RestDiag = 'env=missing';
+    return null;
+  }
   const cacheKey = `${creds.baseUrl || ''}|${creds.accountId}|${creds.databaseId}|${creds.apiToken}`;
   if (!cachedD1RestClient || cachedD1RestKey !== cacheKey) {
     cachedD1RestClient = createD1RestClient(creds);
     cachedD1RestKey = cacheKey;
   }
-  await ensureD1Schema(cachedD1RestClient);
-  return cachedD1RestClient;
+  return { client: cachedD1RestClient, creds };
+}
+
+async function runWithD1Rest<T>(
+  opName: string,
+  fn: (db: D1DatabaseLike) => Promise<T>,
+): Promise<T | null> {
+  const pair = getD1RestClientOnly();
+  if (!pair) return null;
+  try {
+    const res = await fn(pair.client);
+    lastD1RestDiag = '';
+    return res;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (/no such table/i.test(msg)) {
+      try {
+        await ensureD1Schema(pair.client);
+        const res = await fn(pair.client);
+        lastD1RestDiag = '';
+        return res;
+      } catch (retryErr) {
+        const retryMsg = retryErr instanceof Error ? retryErr.message : String(retryErr);
+        lastD1RestDiag = `${opName}:${retryMsg};${summarizeCredsForDiag(pair.creds)}`;
+        console.warn(`[engagement] Cloudflare D1 REST ${opName} fallback:`, lastD1RestDiag);
+        return null;
+      }
+    }
+    const causeCode = (err as { cause?: { code?: string } })?.cause?.code;
+    const detail = causeCode ? `${msg} (${causeCode})` : msg;
+    lastD1RestDiag = `${opName}:${detail};${summarizeCredsForDiag(pair.creds)}`;
+    console.warn(`[engagement] Cloudflare D1 REST ${opName} fallback:`, lastD1RestDiag);
+    return null;
+  }
 }
 
 /* ---------- Tier 1: Cloudflare D1 (O(1) counters + PK deduplication) ---------- */
@@ -614,15 +698,8 @@ export async function getEngagement(visitorHash: string): Promise<EngagementSnap
   const d1 = await getD1();
   if (d1) return d1Get(d1, visitorHash, 'd1');
 
-  try {
-    const d1Rest = await getD1Rest();
-    if (d1Rest) return await d1Get(d1Rest, visitorHash, 'd1-rest');
-  } catch (err) {
-    console.warn(
-      '[engagement] Cloudflare D1 REST get fallback:',
-      err instanceof Error ? err.message : String(err),
-    );
-  }
+  const d1Rest = await runWithD1Rest('get', (db) => d1Get(db, visitorHash, 'd1-rest'));
+  if (d1Rest) return d1Rest;
 
   const redis = await getRedisCreds();
   if (redis) {
@@ -647,15 +724,8 @@ export async function getEngagementTotals(): Promise<{
   const d1 = await getD1();
   if (d1) return d1Totals(d1, 'd1');
 
-  try {
-    const d1Rest = await getD1Rest();
-    if (d1Rest) return await d1Totals(d1Rest, 'd1-rest');
-  } catch (err) {
-    console.warn(
-      '[engagement] Cloudflare D1 REST totals fallback:',
-      err instanceof Error ? err.message : String(err),
-    );
-  }
+  const d1Rest = await runWithD1Rest('totals', (db) => d1Totals(db, 'd1-rest'));
+  if (d1Rest) return d1Rest;
 
   const snap = await getEngagement('__badge__');
   return {
@@ -672,15 +742,8 @@ export async function recordUniqueVisit(
   const d1 = await getD1();
   if (d1) return d1Visit(d1, visitorHash, 'd1');
 
-  try {
-    const d1Rest = await getD1Rest();
-    if (d1Rest) return await d1Visit(d1Rest, visitorHash, 'd1-rest');
-  } catch (err) {
-    console.warn(
-      '[engagement] Cloudflare D1 REST visit fallback:',
-      err instanceof Error ? err.message : String(err),
-    );
-  }
+  const d1Rest = await runWithD1Rest('visit', (db) => d1Visit(db, visitorHash, 'd1-rest'));
+  if (d1Rest) return d1Rest;
 
   const redis = await getRedisCreds();
   if (redis) {
@@ -699,15 +762,10 @@ export async function toggleUniqueLike(
   const d1 = await getD1();
   if (d1) return d1ToggleLike(d1, visitorHash, 'd1');
 
-  try {
-    const d1Rest = await getD1Rest();
-    if (d1Rest) return await d1ToggleLike(d1Rest, visitorHash, 'd1-rest');
-  } catch (err) {
-    console.warn(
-      '[engagement] Cloudflare D1 REST toggle-like fallback:',
-      err instanceof Error ? err.message : String(err),
-    );
-  }
+  const d1Rest = await runWithD1Rest('toggle-like', (db) =>
+    d1ToggleLike(db, visitorHash, 'd1-rest'),
+  );
+  if (d1Rest) return d1Rest;
 
   const redis = await getRedisCreds();
   if (redis) {

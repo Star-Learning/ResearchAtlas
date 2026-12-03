@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import {
   deriveInitialVisitorToken,
   getEngagement,
+  getLastD1RestDiag,
   hashVisitorIdentity,
   recordUniqueVisit,
   toggleUniqueLike,
@@ -58,9 +59,10 @@ function attachVisitorCookie(res: NextResponse, token: string, req: Request) {
 export const GET = handle(async (req) => {
   const { token, hash, needsCookie } = resolveVisitor(req);
   const snap = await getEngagement(hash);
-  const res = NextResponse.json(snap, {
-    headers: { 'Cache-Control': 'no-store' },
-  });
+  const headers: Record<string, string> = { 'Cache-Control': 'no-store' };
+  const diag = snap.storage !== 'd1' && snap.storage !== 'd1-rest' ? getLastD1RestDiag() : '';
+  if (diag) headers['X-Atlas-D1-Diag'] = diag.replace(/[\r\n]/g, ' ').slice(0, 200);
+  const res = NextResponse.json(snap, { headers });
   return needsCookie ? attachVisitorCookie(res, token, req) : res;
 });
 
@@ -79,8 +81,9 @@ export const POST = handle(async (req) => {
       ? await toggleUniqueLike(hash)
       : await recordUniqueVisit(hash);
 
-  const res = NextResponse.json(snap, {
-    headers: { 'Cache-Control': 'no-store' },
-  });
+  const headers: Record<string, string> = { 'Cache-Control': 'no-store' };
+  const diag = snap.storage !== 'd1' && snap.storage !== 'd1-rest' ? getLastD1RestDiag() : '';
+  if (diag) headers['X-Atlas-D1-Diag'] = diag.replace(/[\r\n]/g, ' ').slice(0, 200);
+  const res = NextResponse.json(snap, { headers });
   return needsCookie ? attachVisitorCookie(res, token, req) : res;
 });
