@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Research Atlas — Open-Source Scientific Literature Knowledge Atlas">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c1a" />
+      <stop offset="52%" stop-color="#0b172c" />
+      <stop offset="100%" stop-color="#0d1329" />
+    </linearGradient>
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="55%" stop-color="#bae6fd" />
+      <stop offset="100%" stop-color="#c4b5fd" />
+    </linearGradient>
+    <radialGradient id="nebula-a" cx="78%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#060c1a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nebula-b" cx="18%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#060c1a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <filter id="glow-sm" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#334155" opacity="0.45" />
+    </pattern>
+    <clipPath id="card-clip">
+      <rect x="2" y="2" width="1196" height="316" rx="22" />
+    </clipPath>
+  </defs>
+
+  <!-- Main Dark Cosmic Canvas -->
+  <g clip-path="url(#card-clip)">
+    <rect x="0" y="0" width="1200" height="320" fill="url(#bg-grad)" />
+    <rect x="0" y="0" width="1200" height="320" fill="url(#dot-grid)" />
+    <rect x="0" y="0" width="1200" height="320" fill="url(#nebula-a)" />
+    <rect x="0" y="0" width="1200" height="320" fill="url(#nebula-b)" />
+
+    <!-- Subtle Ambient Starfield -->
+    <g fill="#e2e8f0">
+      <circle cx="715" cy="48" r="1.2" opacity="0.55" />
+      <circle cx="748" cy="118" r="1.0" opacity="0.4" />
+      <circle cx="776" cy="274" r="1.4" opacity="0.5" />
+      <circle cx="942" cy="34" r="1.1" opacity="0.6" />
+      <circle cx="1148" cy="64" r="1.3" opacity="0.55" />
+      <circle cx="1164" cy="242" r="1.1" opacity="0.45" />
+      <circle cx="964" cy="296" r="1.2" opacity="0.5" />
+      <circle cx="628" cy="62" r="1.1" opacity="0.45" />
+      <circle cx="512" cy="36" r="1.0" opacity="0.35" />
+    </g>
+
+    <!-- Right-Side Interactive Knowledge Constellation -->
+    <g>
+      <!-- Orbital Rings -->
+      <circle cx="955" cy="160" r="56" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1" />
+      <circle cx="955" cy="160" r="96" fill="none" stroke="#818cf8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6" />
+      <circle cx="955" cy="160" r="134" fill="none" stroke="#2dd4bf" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 7" />
+
+      <!-- Cross-Domain Lineage Edges -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M 862 88 Q 955 58 1044 80" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.4" />
+        <path d="M 1044 80 Q 1098 118 1088 168" stroke="#f59e0b" stroke-opacity="0.38" stroke-width="1.4" />
+        <path d="M 1088 168 Q 1076 226 1024 246" stroke="#f472b6" stroke-opacity="0.38" stroke-width="1.4" />
+        <path d="M 1024 246 Q 948 274 878 248" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1.4" />
+        <path d="M 878 248 Q 814 222 820 166" stroke="#60a5fa" stroke-opacity="0.38" stroke-width="1.4" />
+        <path d="M 820 166 Q 824 114 862 88" stroke="#a78bfa" stroke-opacity="0.38" stroke-width="1.4" />
+
+        <!-- Spokes to Core -->
+        <line x1="955" y1="160" x2="862" y2="88" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.2" />
+        <line x1="955" y1="160" x2="1044" y2="80" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.2" />
+        <line x1="955" y1="160" x2="1088" y2="168" stroke="#f472b6" stroke-opacity="0.32" stroke-width="1.2" />
+        <line x1="955" y1="160" x2="1024" y2="246" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="1.2" />
+        <line x1="955" y1="160" x2="878" y2="248" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1.2" />
+        <line x1="955" y1="160" x2="820" y2="166" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1.2" />
+      </g>
+
+      <!-- Center Core Hub -->
+      <circle cx="955" cy="160" r="34" fill="url(#core-glow)" />
+      <circle cx="955" cy="160" r="18" fill="#0c1d36" stroke="#38bdf8" stroke-width="1.6" />
+      <path d="M 955 149 L 958.2 156.8 L 966 160 L 958.2 163.2 L 955 171 L 951.8 163.2 L 944 160 L 951.8 156.8 Z" fill="#e0f2fe" />
+
+      <!-- 6 Live Domain Nodes -->
+      <!-- 1. RS Segmentation -->
+      <g filter="url(#glow-sm)">
+        <circle cx="862" cy="88" r="9.5" fill="#38bdf8" />
+        <circle cx="862" cy="88" r="14" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+      </g>
+      <rect x="744" y="44" width="114" height="22" rx="11" fill="#0b172c" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.48" />
+      <text x="801" y="59" text-anchor="middle" fill="#bae6fd" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">RS Segmentation</text>
+
+      <!-- 2. Object Detection -->
+      <g filter="url(#glow-sm)">
+        <circle cx="1044" cy="80" r="8.5" fill="#f59e0b" />
+        <circle cx="1044" cy="80" r="13" fill="none" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.2" />
+      </g>
+      <rect x="1032" y="42" width="114" height="22" rx="11" fill="#0b172c" fill-opacity="0.88" stroke="#f59e0b" stroke-opacity="0.45" />
+      <text x="1089" y="57" text-anchor="middle" fill="#fde68a" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">Object Detection</text>
+
+      <!-- 3. RS VLMs & FM -->
+      <g filter="url(#glow-sm)">
+        <circle cx="1088" cy="168" r="8" fill="#f472b6" />
+        <circle cx="1088" cy="168" r="12.5" fill="none" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1.2" />
+      </g>
+      <rect x="1068" y="186" width="106" height="22" rx="11" fill="#0b172c" fill-opacity="0.88" stroke="#f472b6" stroke-opacity="0.45" />
+      <text x="1121" y="201" text-anchor="middle" fill="#fbcfe8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">RS-VLMs &amp; FMs</text>
+
+      <!-- 4. Hyperspectral -->
+      <g filter="url(#glow-sm)">
+        <circle cx="1024" cy="246" r="10" fill="#2dd4bf" />
+        <circle cx="1024" cy="246" r="14.5" fill="none" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.2" />
+      </g>
+      <rect x="1010" y="266" width="104" height="22" rx="11" fill="#0b172c" fill-opacity="0.88" stroke="#2dd4bf" stroke-opacity="0.45" />
+      <text x="1062" y="281" text-anchor="middle" fill="#99f6e4" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">Hyperspectral</text>
+
+      <!-- 5. Restoration & Fusion -->
+      <g filter="url(#glow-sm)">
+        <circle cx="878" cy="248" r="7.5" fill="#60a5fa" />
+        <circle cx="878" cy="248" r="12" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.2" />
+      </g>
+      <rect x="786" y="266" width="128" height="22" rx="11" fill="#0b172c" fill-opacity="0.88" stroke="#60a5fa" stroke-opacity="0.45" />
+      <text x="850" y="281" text-anchor="middle" fill="#bfdbfe" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">Restoration &amp; Fusion</text>
+
+      <!-- 6. Time Series -->
+      <g filter="url(#glow-sm)">
+        <circle cx="820" cy="166" r="10.5" fill="#a78bfa" />
+        <circle cx="820" cy="166" r="15" fill="none" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.2" />
+      </g>
+      <rect x="724" y="185" width="102" height="22" rx="11" fill="#0b172c" fill-opacity="0.88" stroke="#a78bfa" stroke-opacity="0.45" />
+      <text x="775" y="200" text-anchor="middle" fill="#ddd6fe" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="600">Time Series</text>
+    </g>
+
+    <!-- Left-Side Editorial Hero Typography -->
+    <g>
+      <!-- Status Eyebrow Pill -->
+      <rect x="52" y="34" width="276" height="26" rx="13" fill="#0f213d" fill-opacity="0.9" stroke="#2dd4bf" stroke-opacity="0.4" />
+      <circle cx="69" cy="47" r="4" fill="#2dd4bf" filter="url(#glow-sm)" />
+      <text x="82" y="51" fill="#99f6e4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="600" letter-spacing="0.9">OPEN SCIENTIFIC ATLAS · 2015–2026</text>
+
+      <!-- Main Wordmark -->
+      <text x="52" y="114" fill="url(#title-grad)" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">Research Atlas</text>
+
+      <!-- Bilingual Tagline -->
+      <text x="52" y="148" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="500">Interactive Literature Constellation, Technical Lineage &amp; Institutional Analytics</text>
+      <text x="52" y="174" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5">零登录开源科研文献图谱 · 2015–2026 官方 CCF-A 顶会与中科院一区期刊多源核验</text>
+
+      <!-- 4 KPI Glass Pills -->
+      <g>
+        <!-- KPI 1 -->
+        <rect x="52" y="208" width="150" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.32" />
+        <text x="68" y="242" fill="#38bdf8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">9,169</text>
+        <text x="68" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.6">VERIFIED PAPERS</text>
+
+        <!-- KPI 2 -->
+        <rect x="216" y="208" width="156" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#2dd4bf" stroke-opacity="0.32" />
+        <text x="232" y="242" fill="#2dd4bf" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">66,738</text>
+        <text x="232" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.6">LINEAGE LINKS</text>
+
+        <!-- KPI 3 -->
+        <rect x="386" y="208" width="142" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#a78bfa" stroke-opacity="0.32" />
+        <text x="402" y="242" fill="#c4b5fd" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">6 Live</text>
+        <text x="402" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.6">DOMAINS · SYNC</text>
+
+        <!-- KPI 4 -->
+        <rect x="542" y="208" width="150" height="72" rx="13" fill="#0d1b33" fill-opacity="0.88" stroke="#f472b6" stroke-opacity="0.32" />
+        <text x="558" y="242" fill="#f472b6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800">80 / 59</text>
+        <text x="558" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.6">DATASETS / BENCH</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Luminous Outer Frame -->
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="none" stroke="url(#border-grad)" stroke-width="1.5" />
+</svg>
