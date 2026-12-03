@@ -1,16 +1,18 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
   CalendarClock,
   Check,
   ChevronDown,
-  Compass,
   Clock,
+  Compass,
+  Crosshair,
   Layers,
   Sparkles,
+  Wand2,
 } from 'lucide-react';
 import {
   ATLAS_DOMAINS,
@@ -34,6 +36,23 @@ interface DomainSelectorProps {
   lastUpdated: string;
 }
 
+function DomainIcon({ icon }: { icon: AtlasDomainEntry['icon'] }) {
+  switch (icon) {
+    case 'detection':
+      return <Crosshair size={20} color="#f8fafc" />;
+    case 'vlm':
+      return <Sparkles size={20} color="#f8fafc" />;
+    case 'hyperspectral':
+      return <Layers size={20} color="#f8fafc" />;
+    case 'restoration':
+      return <Wand2 size={20} color="#f8fafc" />;
+    case 'timeseries':
+      return <Activity size={20} color="#f8fafc" />;
+    default:
+      return <Compass size={20} color="#f8fafc" />;
+  }
+}
+
 export function DomainSelector({
   activeSlug,
   onSelectDomain,
@@ -54,6 +73,16 @@ export function DomainSelector({
     ATLAS_DOMAINS.find((d) => d.slug === activeSlug) || ATLAS_DOMAINS[0];
   const activeCount = ATLAS_DOMAINS.filter((d) => d.status === 'active').length;
   const plannedCount = ATLAS_DOMAINS.filter((d) => d.status === 'planned').length;
+
+  const groupedDomains = useMemo(() => {
+    const groups = new Map<string, { label: string; labelZh: string; items: AtlasDomainEntry[] }>();
+    for (const d of ATLAS_DOMAINS) {
+      const existing = groups.get(d.category);
+      if (existing) existing.items.push(d);
+      else groups.set(d.category, { label: d.category, labelZh: d.categoryZh, items: [d] });
+    }
+    return [...groups.values()];
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -106,11 +135,7 @@ export function DomainSelector({
             boxShadow: `0 0 22px ${activeDomain.accent}55`,
           }}
         >
-          {activeDomain.slug === 'time-series-forecasting' ? (
-            <Activity size={20} color="#f8fafc" />
-          ) : (
-            <Compass size={20} color="#f8fafc" />
-          )}
+          <DomainIcon icon={activeDomain.icon} />
         </span>
 
         <span className="domain-trigger-copy">
@@ -142,7 +167,7 @@ export function DomainSelector({
         </span>
       </button>
 
-      {/* Expandable Multi-Domain Picker Panel */}
+      {/* Expandable Multi-Domain Picker Panel Grouped by Discipline */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -171,79 +196,89 @@ export function DomainSelector({
               </span>
             </div>
 
-            <div className="domain-grid">
-              {ATLAS_DOMAINS.map((item) => {
-                const isActive = item.status === 'active';
-                const isSelected = item.slug === activeSlug;
-                const summary = domainSummaries?.[item.slug];
-                const dPapers = summary?.paperCount ?? (isSelected ? paperCount : 0);
-                const dInsts = summary?.institutionCount ?? (isSelected ? institutionCount : 0);
-                const dDatasets = summary?.datasetCount ?? (isSelected ? datasetCount : 0);
-                const dBenchmarks = summary?.benchmarkCount ?? (isSelected ? benchmarkCount : 0);
+            <div className="domain-category-groups">
+              {groupedDomains.map((grp) => (
+                <div key={grp.label} className="domain-category-section">
+                  <div className="domain-category-heading">
+                    <span>{isZh ? grp.labelZh : grp.label}</span>
+                    <em>{grp.items.length}</em>
+                  </div>
+                  <div className="domain-grid">
+                    {grp.items.map((item) => {
+                      const isActive = item.status === 'active';
+                      const isSelected = item.slug === activeSlug;
+                      const summary = domainSummaries?.[item.slug];
+                      const dPapers = summary?.paperCount ?? (isSelected ? paperCount : 0);
+                      const dInsts = summary?.institutionCount ?? (isSelected ? institutionCount : 0);
+                      const dDatasets = summary?.datasetCount ?? (isSelected ? datasetCount : 0);
+                      const dBenchmarks = summary?.benchmarkCount ?? (isSelected ? benchmarkCount : 0);
 
-                return (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    role="option"
-                    aria-selected={isSelected}
-                    data-testid={`domain-option-${item.slug}`}
-                    className={
-                      'domain-card-opt ' +
-                      (isSelected ? 'is-selected ' : '') +
-                      (!isActive ? 'is-planned' : '')
-                    }
-                    onClick={() => {
-                      if (isActive) {
-                        onSelectDomain(item.slug);
-                        setPlannedNotice(null);
-                        setOpen(false);
-                      } else {
-                        setPlannedNotice(item);
-                      }
-                    }}
-                  >
-                    <div className="domain-card-top">
-                      <span
-                        className="domain-card-dot"
-                        style={{
-                          background: item.accent,
-                          boxShadow: isActive ? `0 0 10px ${item.accent}` : 'none',
-                        }}
-                      />
-                      <span className="domain-card-cat">
-                        {isZh ? item.categoryZh : item.category}
-                      </span>
-                      {isActive ? (
-                        <span className="domain-status-pill live">
-                          <Check size={11} /> {t('Live')}
-                        </span>
-                      ) : (
-                        <span className="domain-status-pill planned">
-                          <Clock size={10} /> {t('Upcoming')}
-                        </span>
-                      )}
-                    </div>
+                      return (
+                        <button
+                          key={item.slug}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          data-testid={`domain-option-${item.slug}`}
+                          className={
+                            'domain-card-opt ' +
+                            (isSelected ? 'is-selected ' : '') +
+                            (!isActive ? 'is-planned' : '')
+                          }
+                          onClick={() => {
+                            if (isActive) {
+                              onSelectDomain(item.slug);
+                              setPlannedNotice(null);
+                              setOpen(false);
+                            } else {
+                              setPlannedNotice(item);
+                            }
+                          }}
+                        >
+                          <div className="domain-card-top">
+                            <span
+                              className="domain-card-dot"
+                              style={{
+                                background: item.accent,
+                                boxShadow: isActive ? `0 0 10px ${item.accent}` : 'none',
+                              }}
+                            />
+                            <span className="domain-card-cat">
+                              {isZh ? item.categoryZh : item.category}
+                            </span>
+                            {isActive ? (
+                              <span className="domain-status-pill live">
+                                <Check size={11} /> {t('Live')}
+                              </span>
+                            ) : (
+                              <span className="domain-status-pill planned">
+                                <Clock size={10} /> {t('Upcoming')}
+                              </span>
+                            )}
+                          </div>
 
-                    <strong>{isZh ? item.nameZh : item.name}</strong>
-                    <p>{isZh ? item.taglineZh : item.tagline}</p>
+                          <strong>{isZh ? item.nameZh : item.name}</strong>
+                          <p>{isZh ? item.taglineZh : item.tagline}</p>
 
-                    {isActive ? (
-                      <div className="domain-card-stats">
-                        <span>{formatNumber(dPapers)} {t('Papers')}</span>
-                        <span>{formatNumber(dInsts)} {t('Institutions')}</span>
-                        <span>{formatNumber(dDatasets)} {t('Datasets')}</span>
-                        <span>{formatNumber(dBenchmarks)} {t('Benchmarks')}</span>
-                      </div>
-                    ) : (
-                      <div className="domain-card-stats muted">
-                        <Layers size={11} />
-                        <span>{t('Modular slot ready · awaiting verified corpus harvest')}</span>
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
+                          {isActive ? (
+                            <div className="domain-card-stats">
+                              <span>{formatNumber(dPapers)} {t('Papers')}</span>
+                              <span>{formatNumber(dInsts)} {t('Institutions')}</span>
+                              <span>{formatNumber(dDatasets)} {t('Datasets')}</span>
+                              <span>{formatNumber(dBenchmarks)} {t('Benchmarks')}</span>
+                            </div>
+                          ) : (
+                            <div className="domain-card-stats muted">
+                              <Layers size={11} />
+                              <span>{t('Modular slot ready · awaiting verified corpus harvest')}</span>
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
 
             {plannedNotice && (

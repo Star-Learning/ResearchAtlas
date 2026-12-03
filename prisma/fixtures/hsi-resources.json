@@ -1,0 +1,338 @@
+{
+  "datasets": [
+    {
+      "name": "Indian Pines (AVIRIS)",
+      "category": "Classic Airborne Classification Benchmarks",
+      "description": "Canonical 200-band AVIRIS airborne hyperspectral agricultural scene over northwestern Indiana with 16 fine-grained crop and land-cover classes—the historical baseline for spectral-spatial classification.",
+      "modality": "Airborne AVIRIS Hyperspectral (200 bands, 0.4–2.5 μm)",
+      "resolution": "20 m (145 × 145 px)",
+      "numberOfImages": 200,
+      "classes": ["Alfalfa", "Corn-notill", "Corn-mintill", "Grass-pasture", "Hay-windrowed", "Soybean-notill", "Soybean-mintill", "Wheat", "Woods (16 classes)"],
+      "annotationType": "Pixel-level 16-class agricultural labels (10,249 labeled pixels)",
+      "geographicCoverage": "Northwestern Indiana, USA",
+      "officialSource": "https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes",
+      "papers": [
+        ["SSRN", "Primary 3D spectral-spatial benchmark"],
+        ["HybridSN", "Hybrid 3D-2D CNN evaluation"],
+        ["SpectralFormer", "Group-wise spectral Transformer benchmark"],
+        ["MiniGCN", "Mini-batch graph convolutional evaluation"],
+        ["MambaHSI", "Spatial-spectral Mamba evaluation"]
+      ]
+    },
+    {
+      "name": "Pavia University (ROSIS)",
+      "category": "Classic Airborne Classification Benchmarks",
+      "description": "High-spatial-resolution 103-band ROSIS airborne urban hyperspectral scene over northern Italy featuring 9 urban material classes including asphalt, meadows, metal sheets, and bitumen.",
+      "modality": "Airborne ROSIS Hyperspectral (103 bands, 0.43–0.86 μm)",
+      "resolution": "1.3 m (610 × 340 px)",
+      "numberOfImages": 103,
+      "classes": ["Asphalt", "Meadows", "Gravel", "Trees", "Painted metal sheets", "Bare Soil", "Bitumen", "Self-Blocking Bricks", "Shadows"],
+      "annotationType": "Pixel-level 9-class urban labels (42,776 labeled pixels)",
+      "geographicCoverage": "University of Pavia, Italy",
+      "officialSource": "https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes",
+      "papers": [
+        ["SSRN", "Urban spectral-spatial classification benchmark"],
+        ["HybridSN", "Hybrid CNN benchmark"],
+        ["SpectralFormer", "Transformer hyperspectral classification benchmark"],
+        ["SSFTT", "Spectral-spatial feature tokenization evaluation"]
+      ]
+    },
+    {
+      "name": "Houston 2013 & 2018 (GRSS DFC)",
+      "category": "Multimodal Urban & UAV Benchmarks",
+      "description": "Flagship IEEE GRSS Data Fusion Contest multimodal datasets pairing 144-band (2013) and 48-band (2018) CASI hyperspectral imagery with co-registered airborne LiDAR DSM and VHR RGB.",
+      "modality": "Hyperspectral (48–144 bands) + Airborne LiDAR DSM",
+      "resolution": "2.5 m (2013) / 1 m (2018)",
+      "numberOfImages": 144,
+      "classes": ["Healthy grass", "Stressed grass", "Trees", "Residential", "Commercial", "Road", "Highway", "Railway", "Parking Lot (15–20 classes)"],
+      "annotationType": "Disjoint train/test pixel annotations for multimodal HSI+LiDAR classification",
+      "geographicCoverage": "University of Houston campus & surroundings, Texas, USA",
+      "officialSource": "https://hyperspectral.ee.uh.edu/",
+      "papers": [
+        ["SpectralFormer", "Disjoint-split Transformer benchmark"],
+        ["MiniGCN", "Graph + CNN urban fusion benchmark"],
+        ["ExViT", "Multimodal HSI+LiDAR Transformer evaluation"],
+        ["MFT", "Multi-modal fusion Transformer benchmark"],
+        ["SDEnet", "Cross-scene domain generalization benchmark"]
+      ]
+    },
+    {
+      "name": "WHU-Hi (LongKou / HanChuan / HongHu)",
+      "category": "Multimodal Urban & UAV Benchmarks",
+      "description": "Ultra-high-resolution UAV-borne 270-band hyperspectral agricultural benchmark suite captured by Wuhan University across three complex farming regions with 9 to 22 fine crop varieties.",
+      "modality": "UAV Headwall Nano-Hyperspec (270–274 bands, 0.4–1.0 μm)",
+      "resolution": "0.04–0.46 m ultra-high UAV GSD",
+      "numberOfImages": 274,
+      "classes": ["Corn", "Cotton", "Sesame", "Broad-leaf soybean", "Narrow-leaf soybean", "Rice", "Water", "Strawberry", "Cabbage (up to 22 classes)"],
+      "annotationType": "Dense pixel-level fine-grained agricultural labels across 3 large scenes",
+      "geographicCoverage": "Hubei Province, China (LongKou, HanChuan, HongHu)",
+      "officialSource": "https://rsidea.whu.edu.cn/resource_WHUHi_sharing.htm",
+      "papers": [
+        ["WHU-Hi", "Introducing publication"],
+        ["MambaHSI", "Large-scene UAV hyperspectral Mamba evaluation"],
+        ["HyperSIGMA", "Hyperspectral foundation model evaluation"]
+      ]
+    },
+    {
+      "name": "Salinas (AVIRIS)",
+      "category": "Classic Airborne Classification Benchmarks",
+      "description": "204-band AVIRIS agricultural benchmark over Salinas Valley, California featuring 16 finely differentiated vegetable, vineyard, and fallow soil categories.",
+      "modality": "Airborne AVIRIS Hyperspectral (204 bands)",
+      "resolution": "3.7 m (512 × 217 px)",
+      "numberOfImages": 204,
+      "classes": ["Brocoli weeds", "Fallow", "Stubble", "Celery", "Grapes untrained", "Vineyard vertical trellis (16 classes)"],
+      "annotationType": "Pixel-level 16-class labels (54,129 labeled pixels)",
+      "geographicCoverage": "Salinas Valley, California, USA",
+      "officialSource": "https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes",
+      "papers": [
+        ["HybridSN", "3D-2D hybrid classification benchmark"],
+        ["SSFTT", "Tokenized Transformer evaluation"]
+      ]
+    },
+    {
+      "name": "Trento & MUUFL Gulfport (HSI + LiDAR)",
+      "category": "Multimodal Urban & UAV Benchmarks",
+      "description": "Paired hyperspectral and LiDAR elevation benchmarks for rural orchard mapping (Trento, 63 bands) and university campus land-cover fusion (MUUFL, 64 bands).",
+      "modality": "Hyperspectral (63–64 bands) + Airborne LiDAR",
+      "resolution": "1 m",
+      "numberOfImages": 64,
+      "classes": ["Apple trees", "Buildings", "Ground", "Woods", "Vineyard", "Roads (Trento 6 classes / MUUFL 11 classes)"],
+      "annotationType": "Co-registered HSI + LiDAR pixel semantic masks",
+      "geographicCoverage": "Trento, Italy & Gulfport, Mississippi, USA",
+      "officialSource": "https://github.com/GatorSense/MUUFLGulfport",
+      "papers": [
+        ["ExViT", "Extended ViT multimodal fusion benchmark"],
+        ["MFT", "Cross-modal token fusion evaluation"]
+      ]
+    },
+    {
+      "name": "Samson, Jasper Ridge & Urban (Unmixing Suite)",
+      "category": "Unmixing & Anomaly Benchmarks",
+      "description": "Three foundational real-world hyperspectral unmixing datasets (156–198 bands) with reference material endmember spectra (Soil, Tree, Water, Asphalt, Roof, Grass) and ground-truth abundance maps.",
+      "modality": "Airborne HYDICE / AVIRIS Hyperspectral (156–198 bands)",
+      "resolution": "2–20 m",
+      "numberOfImages": 198,
+      "classes": ["Soil", "Tree", "Water", "Road", "Asphalt", "Grass", "Roof", "Dirt"],
+      "annotationType": "Reference endmember signatures + fractional pixel abundance maps",
+      "geographicCoverage": "California, Texas & Florida, USA",
+      "officialSource": "https://rslab.ut.ac.ir/data",
+      "papers": [
+        ["ALMM", "Spectral variability unmixing benchmark"],
+        ["CyCU-Net", "Cycle-consistency autoencoder unmixing benchmark"],
+        ["DeepTrans", "Transformer blind unmixing evaluation"],
+        ["PGMSU", "Probabilistic generative spectral-variability benchmark"]
+      ]
+    },
+    {
+      "name": "ABU (Airport–Beach–Urban Anomaly Suite)",
+      "category": "Unmixing & Anomaly Benchmarks",
+      "description": "Standard hyperspectral anomaly detection benchmark suite comprising 13 real AVIRIS and ROSIS scenes containing anomalous aircraft, vehicles, boats, and structures embedded in complex backgrounds.",
+      "modality": "Airborne AVIRIS & ROSIS Hyperspectral (102–205 bands)",
+      "resolution": "1.3–20 m (100 × 100 to 150 × 150 px)",
+      "numberOfImages": 13,
+      "classes": ["Airport (4 scenes)", "Beach (4 scenes)", "Urban (5 scenes)"],
+      "annotationType": "Binary pixel-level anomaly masks",
+      "geographicCoverage": "Los Angeles, San Diego, Gulfport, Texas Coast & Pavia",
+      "officialSource": "https://xudongkang.weebly.com/data-sets.html",
+      "papers": [
+        ["LRASR", "Low-rank and sparse representation HAD benchmark"],
+        ["Auto-AD", "Autonomous autoencoder anomaly detection benchmark"],
+        ["GAED", "Guided autoencoder anomaly detection evaluation"],
+        ["GT-HAD", "Gated Transformer anomaly detection benchmark"]
+      ]
+    },
+    {
+      "name": "Chikusei (Airborne HSI Super-Resolution)",
+      "category": "HSI Restoration & Reconstruction Benchmarks",
+      "description": "Large-scale 128-band Headwall Hyperspec-VNIR-C airborne scene (2517 × 2335 px) serving as the standard real-world benchmark for HSI–MSI fusion, pansharpening, and single-image HSI super-resolution.",
+      "modality": "Airborne VNIR Hyperspectral (128 bands, 363–1018 nm)",
+      "resolution": "2.5 m (2517 × 2335 px)",
+      "numberOfImages": 128,
+      "classes": ["19 urban and agricultural land-cover types"],
+      "annotationType": "High-resolution reference HSI cube + simulated LR-HSI / HR-MSI pairs",
+      "geographicCoverage": "Chikusei, Ibaraki, Japan",
+      "officialSource": "https://naotoyokoya.com/Download.html",
+      "papers": [
+        ["SSR-Net", "Spatial-spectral reconstruction fusion benchmark"],
+        ["Fusformer", "Transformer HSI-MSI fusion evaluation"],
+        ["SSPSR", "Single-image HSI super-resolution benchmark"]
+      ]
+    },
+    {
+      "name": "CAVE & KAIST (Spectral Reconstruction & Denoising)",
+      "category": "HSI Restoration & Reconstruction Benchmarks",
+      "description": "31-band (400–700 nm) reference hyperspectral cubes standardizing coded-aperture snapshot compressive imaging (CASSI) spectral reconstruction, HSI denoising, and super-resolution evaluation.",
+      "modality": "31-Band Reference Hyperspectral Cubes (400–700 nm)",
+      "resolution": "512 × 512 px / 2704 × 3376 px",
+      "numberOfImages": 62,
+      "classes": ["32 CAVE + 30 KAIST multi-material reference scenes"],
+      "annotationType": "Clean ground-truth 31-band cubes for PSNR/SSIM/SAM benchmarking",
+      "geographicCoverage": "Laboratory & natural-scene calibrated hyperspectral archives",
+      "officialSource": "https://www.cs.columbia.edu/CAVE/databases/multispectral/",
+      "papers": [
+        ["MST", "Mask-guided spectral-wise Transformer CASSI benchmark"],
+        ["MST++", "Multi-stage spectral reconstruction benchmark"],
+        ["DAUHST", "Degradation-aware unfolding Transformer benchmark"],
+        ["QRNN3D", "3D quasi-recurrent HSI denoising benchmark"]
+      ]
+    },
+    {
+      "name": "WDC Mall (HYDICE Denoising Benchmark)",
+      "category": "HSI Restoration & Reconstruction Benchmarks",
+      "description": "Classic 191-band HYDICE airborne scene over Washington DC Mall used universally to benchmark hyperspectral Gaussian, impulse, deadline, and stripe noise removal.",
+      "modality": "Airborne HYDICE Hyperspectral (191 bands)",
+      "resolution": "2.5 m (1208 × 307 px)",
+      "numberOfImages": 191,
+      "classes": ["Roofs", "Streets", "Paths", "Grass", "Trees", "Water", "Shadow"],
+      "annotationType": "Clean reference cube for simulated & real noise removal evaluation",
+      "geographicCoverage": "Washington, D.C., USA",
+      "officialSource": "https://engineering.purdue.edu/~biehl/MultiSpec/hyperspectral.html",
+      "papers": [
+        ["QRNN3D", "3D recurrent HSI denoising benchmark"],
+        ["SERT", "Spectral enhanced rectangle Transformer denoising benchmark"]
+      ]
+    },
+    {
+      "name": "HyperGlobal-450K & SpectralEarth",
+      "category": "Multimodal Urban & UAV Benchmarks",
+      "description": "Spaceborne hyperspectral pretraining archives (EO-1 Hyperion, EnMAP, Sentinel-2) comprising hundreds of thousands of global spectral patches powering spectral foundation models like SpectralGPT and HyperSIGMA.",
+      "modality": "Spaceborne EnMAP / Hyperion / Sentinel-2 Hyperspectral",
+      "resolution": "10–30 m global coverage",
+      "numberOfImages": 450000,
+      "classes": ["Global multi-biome spectral pretraining patches"],
+      "annotationType": "Unlabeled global spectral cubes for self-supervised foundation pretraining",
+      "geographicCoverage": "Global spaceborne Earth observation archive",
+      "officialSource": "https://github.com/danfenghong/IEEE_TPAMI_SpectralGPT",
+      "papers": [
+        ["SpectralGPT", "3D spectral-spatial foundation pretraining"],
+        ["HyperSIGMA", "Million-patch hyperspectral foundation model"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Disjoint-Split HSI Classification (Indian Pines / PaviaU / Houston / WHU-Hi)",
+      "task": "Spectral-spatial pixel classification",
+      "description": "Leakage-free hyperspectral classification benchmark using spatially disjoint training and test sets to prevent overlapping-patch data leakage across CNN, GNN, Transformer, and Mamba backbones.",
+      "evaluationProtocol": "Train on spatially separated samples (or fixed per-class count on WHU-Hi/Houston) and report Overall Accuracy (OA), Average Accuracy (AA), and Kappa coefficient.",
+      "metrics": ["OA", "AA", "Kappa"],
+      "officialUrl": "https://github.com/danfenghong/IEEE_TGRS_SpectralFormer",
+      "datasets": ["Indian Pines (AVIRIS)", "Pavia University (ROSIS)", "Houston 2013 & 2018 (GRSS DFC)", "WHU-Hi (LongKou / HanChuan / HongHu)"],
+      "papers": ["SSRN", "HybridSN", "MiniGCN", "SpectralFormer", "SSFTT", "WHU-Hi", "MambaHSI", "HyperSIGMA"]
+    },
+    {
+      "name": "Multimodal HSI + LiDAR / SAR Joint Classification",
+      "task": "Multimodal spectral-elevation fusion",
+      "description": "Evaluates cross-modal fusion of spectral reflectance with LiDAR structural height on Houston 2013, Trento, and MUUFL Gulfport.",
+      "evaluationProtocol": "Report OA, AA, and Kappa on official disjoint multimodal splits comparing early, feature-level, and cross-attention token fusion.",
+      "metrics": ["OA", "AA", "Kappa"],
+      "officialUrl": "https://github.com/danfenghong/IEEE_TGRS_MFT",
+      "datasets": ["Houston 2013 & 2018 (GRSS DFC)", "Trento & MUUFL Gulfport (HSI + LiDAR)"],
+      "papers": ["ExViT", "MFT", "SpectralGPT"]
+    },
+    {
+      "name": "Cross-Scene & Few-Shot HSI Domain Transfer",
+      "task": "Cross-domain hyperspectral generalization",
+      "description": "Tests out-of-distribution generalization when training on one scene (e.g. Houston 2013 / PaviaU) and evaluating zero-shot or few-shot on a different sensor/acquisition (Houston 2018 / PaviaC).",
+      "evaluationProtocol": "Train solely on source scene (or 5 labeled target samples per class for FSL) and measure target-scene OA, AA, and Kappa.",
+      "metrics": ["Target OA", "Target AA", "Kappa"],
+      "officialUrl": "https://github.com/YuxiangZhang-BIT/IEEE_TGRS_SDEnet",
+      "datasets": ["Houston 2013 & 2018 (GRSS DFC)", "Pavia University (ROSIS)", "Salinas (AVIRIS)"],
+      "papers": ["DCFSL", "SDEnet", "HyperSIGMA"]
+    },
+    {
+      "name": "Blind Hyperspectral Unmixing (Samson / Jasper / Urban)",
+      "task": "Spectral unmixing & endmember extraction",
+      "description": "Standard benchmark quantifying both fractional abundance estimation accuracy (RMSE) and extracted pure endmember spectral fidelity (SAD).",
+      "evaluationProtocol": "Evaluate unsupervised blind unmixing against reference abundance maps and endmember libraries using mean RMSE and Spectral Angle Distance (SAD).",
+      "metrics": ["Abundance RMSE", "Endmember SAD"],
+      "officialUrl": "https://github.com/preetam22n/DeepTrans-HSU",
+      "datasets": ["Samson, Jasper Ridge & Urban (Unmixing Suite)"],
+      "papers": ["ALMM", "CyCU-Net", "PGMSU", "DeepTrans"]
+    },
+    {
+      "name": "ABU • Hyperspectral Anomaly Detection (HAD)",
+      "task": "Unsupervised spectral anomaly detection",
+      "description": "Canonical 13-scene benchmark evaluating background–anomaly separation and false-alarm suppression without any anomaly supervision.",
+      "evaluationProtocol": "Compute 2D/3D ROC curves reporting AUC_(D,F) (detection vs false alarm), AUC_(D,τ), and AUC_(F,τ) across all 13 Airport/Beach/Urban scenes.",
+      "metrics": ["AUC_(D,F)", "AUC_(F,τ)", "3D-ROC"],
+      "officialUrl": "https://xudongkang.weebly.com/data-sets.html",
+      "datasets": ["ABU (Airport–Beach–Urban Anomaly Suite)"],
+      "papers": ["LRASR", "Auto-AD", "GAED", "GT-HAD"]
+    },
+    {
+      "name": "Chikusei & PaviaC • HSI–MSI Fusion & Super-Resolution",
+      "task": "Hyperspectral spatial-spectral fusion",
+      "description": "Measures spatial detail injection and spectral distortion preservation when fusing low-resolution HSI with high-resolution multispectral/panchromatic imagery.",
+      "evaluationProtocol": "Follow Wald's protocol at 4× and 8× spatial downsampling factors; report PSNR, SAM, ERGAS, and SSIM.",
+      "metrics": ["PSNR", "SAM", "ERGAS", "SSIM"],
+      "officialUrl": "https://naotoyokoya.com/Download.html",
+      "datasets": ["Chikusei (Airborne HSI Super-Resolution)", "Pavia University (ROSIS)"],
+      "papers": ["SSR-Net", "Fusformer", "SSPSR"]
+    },
+    {
+      "name": "CASSI • Snapshot Compressive Spectral Reconstruction",
+      "task": "Compressive hyperspectral imaging",
+      "description": "Standard computational imaging benchmark reconstructing 28-band 3D hyperspectral cubes from a single 2D coded-aperture measurement.",
+      "evaluationProtocol": "Train on CAVE and evaluate PSNR and SSIM across 10 standard KAIST test scenes alongside FLOPs and inference speed.",
+      "metrics": ["PSNR (dB)", "SSIM", "FLOPs"],
+      "officialUrl": "https://github.com/caiyuanhao1998/MST",
+      "datasets": ["CAVE & KAIST (Spectral Reconstruction & Denoising)"],
+      "papers": ["MST", "MST++", "DAUHST"]
+    },
+    {
+      "name": "WDC Mall & Complex Noise • HSI Denoising Protocol",
+      "task": "Hyperspectral restoration & denoising",
+      "description": "Evaluates restoration quality under Gaussian noise, impulse noise, deadlines, and vertical stripes across synthetic and real airborne cubes.",
+      "evaluationProtocol": "Test across 5 standardized mixed-noise cases (Cases 1–5) reporting MPSNR, MSSIM, and SAM.",
+      "metrics": ["MPSNR", "MSSIM", "SAM"],
+      "officialUrl": "https://github.com/Vandermode/QRNN3D",
+      "datasets": ["WDC Mall (HYDICE Denoising Benchmark)", "CAVE & KAIST (Spectral Reconstruction & Denoising)"],
+      "papers": ["QRNN3D", "SERT"]
+    },
+    {
+      "name": "Hyperspectral Change Detection Suite (Farmland / River / Hermiston)",
+      "task": "Bi-temporal spectral change detection",
+      "description": "Evaluates fine-grained spectral transition localization across bi-temporal Hyperion and AVIRIS scenes containing subtle agricultural and hydrological changes.",
+      "evaluationProtocol": "Report Overall Accuracy (OA), Kappa, and F1-score on standard bi-temporal HSI change pairs.",
+      "metrics": ["OA", "Kappa", "F1-score"],
+      "officialUrl": "https://ieeexplore.ieee.org/",
+      "datasets": ["Indian Pines (AVIRIS)", "Salinas (AVIRIS)"],
+      "papers": ["GETNET"]
+    },
+    {
+      "name": "Universal Spectral Foundation Model Suite",
+      "task": "Multi-task hyperspectral foundation evaluation",
+      "description": "Assesses how pretrained billion-parameter spectral foundation models generalize across classification, unmixing, anomaly detection, target detection, and change detection simultaneously.",
+      "evaluationProtocol": "Pretrain on multi-sensor spaceborne cubes and evaluate downstream fine-tuning across 4+ distinct hyperspectral tasks.",
+      "metrics": ["Classification OA", "Unmixing RMSE", "HAD AUC", "CD Kappa"],
+      "officialUrl": "https://github.com/danfenghong/IEEE_TPAMI_SpectralGPT",
+      "datasets": ["HyperGlobal-450K & SpectralEarth", "WHU-Hi (LongKou / HanChuan / HongHu)", "Houston 2013 & 2018 (GRSS DFC)"],
+      "papers": ["SpectralGPT", "HyperSIGMA"]
+    }
+  ],
+  "relations": [
+    { "source": "HybridSN", "target": "SSRN", "relationType": "IMPROVES", "evidence": "Combines 3D spectral-spatial convolutions with 2D spatial layers to reduce parameter complexity while improving accuracy over pure 3D residual networks (SSRN).", "evidenceSource": "HybridSN (IEEE GRSL 2020)" },
+    { "source": "MiniGCN", "target": "SSRN", "relationType": "COMPARES_WITH", "evidence": "Introduces mini-batch Graph Convolutional Networks that enable scalable out-of-sample inference and joint CNN-GCN fusion for hyperspectral classification.", "evidenceSource": "MiniGCN (IEEE TGRS 2021)" },
+    { "source": "SpectralFormer", "target": "MiniGCN", "relationType": "IMPROVES", "evidence": "Replaces convolutional and graph backbones with Group-wise Spectral Embedding and Cross-Layer Adaptive Fusion Transformers directly along the spectral sequence.", "evidenceSource": "SpectralFormer (IEEE TGRS 2022)" },
+    { "source": "SSFTT", "target": "SpectralFormer", "relationType": "IMPROVES", "evidence": "Integrates 3D/2D convolutional shallow extractors with Gaussian-weighted spectral-spatial feature tokenization to boost Transformer efficiency and accuracy.", "evidenceSource": "SSFTT (IEEE TGRS 2022)" },
+    { "source": "MambaHSI", "target": "SpectralFormer", "relationType": "IMPROVES", "evidence": "Replaces quadratic self-attention with whole-image spatial-spectral Mamba state-space blocks achieving linear complexity on large UAV scenes.", "evidenceSource": "MambaHSI (IEEE TGRS 2024)" },
+    { "source": "ExViT", "target": "SpectralFormer", "relationType": "EXTENDS", "evidence": "Extends Vision Transformers with parallel multimodal branches and cross-modality attention for joint HSI + LiDAR classification.", "evidenceSource": "ExViT (IEEE TGRS 2023)" },
+    { "source": "MFT", "target": "ExViT", "relationType": "IMPROVES", "evidence": "Uses multi-head cross-patch attention where auxiliary LiDAR/SAR tokens guide hyperspectral query representations with stronger feature fusion.", "evidenceSource": "MFT (IEEE TGRS 2023)" },
+    { "source": "SpectralGPT", "target": "SpectralFormer", "relationType": "EXTENDS", "evidence": "Scales spectral Transformer modeling into a 3D progressive generative Masked Autoencoder foundation model pretrained on 1M+ spectral patches.", "evidenceSource": "SpectralGPT (TPAMI 2024)" },
+    { "source": "HyperSIGMA", "target": "SpectralGPT", "relationType": "EXTENDS", "evidence": "Scales hyperspectral foundation pretraining to 1B+ parameters with Sparse Sampling Attention across 450K HyperGlobal cubes for unified high- and low-level HSI tasks.", "evidenceSource": "HyperSIGMA (TPAMI 2025)" },
+    { "source": "SDEnet", "target": "DCFSL", "relationType": "EXTENDS", "evidence": "Moves from target-dependent cross-domain few-shot learning (DCFSL) to single-source domain expansion for zero-target cross-scene HSI generalization.", "evidenceSource": "SDEnet (IEEE TGRS 2023)" },
+    { "source": "CyCU-Net", "target": "ALMM", "relationType": "IMPROVES", "evidence": "Introduces cascaded cycle-consistency convolutional autoencoders that preserve fine spectral-spatial unmixing consistency beyond linear dictionary models.", "evidenceSource": "CyCU-Net (IEEE TGRS 2021)" },
+    { "source": "PGMSU", "target": "ALMM", "relationType": "EXTENDS", "evidence": "Models pixel-wise endmember spectral variability probabilistically using Variational Autoencoders instead of deterministic scaling dictionaries.", "evidenceSource": "PGMSU (IEEE TGRS 2021)" },
+    { "source": "DeepTrans", "target": "CyCU-Net", "relationType": "IMPROVES", "evidence": "Replaces CNN unmixing encoders with multi-head self-attention Vision Transformers to capture global spectral-spatial material dependencies.", "evidenceSource": "DeepTrans (IEEE TGRS 2022)" },
+    { "source": "Auto-AD", "target": "LRASR", "relationType": "IMPROVES", "evidence": "Replaces costly low-rank matrix decomposition with a self-supervised autonomous reconstruction autoencoder that suppresses anomalous pixels via adaptive weighting.", "evidenceSource": "Auto-AD (IEEE TGRS 2022)" },
+    { "source": "GAED", "target": "Auto-AD", "relationType": "IMPROVES", "evidence": "Incorporates guided spectral-similarity feedback maps into the autoencoder to prevent deep networks from reconstructing anomaly targets.", "evidenceSource": "GAED (IEEE TGRS 2022)" },
+    { "source": "GT-HAD", "target": "GAED", "relationType": "IMPROVES", "evidence": "Introduces a Gated Transformer with adaptive gating units that decouple background modeling from anomalous feature propagation.", "evidenceSource": "GT-HAD (IEEE TGRS 2024)" },
+    { "source": "Fusformer", "target": "SSR-Net", "relationType": "IMPROVES", "evidence": "Introduces Transformer self-attention into HSI–MSI fusion to capture global cross-spectral correlations beyond local CNN convolutions in SSR-Net.", "evidenceSource": "Fusformer (IEEE TGRS 2022)" },
+    { "source": "SSPSR", "target": "SSR-Net", "relationType": "RELATED_TO", "evidence": "Targets single-image HSI super-resolution via grouped spatial-spectral progressive networks without requiring an auxiliary high-resolution MSI.", "evidenceSource": "SSPSR (IEEE TIP 2020)" },
+    { "source": "MST++", "target": "MST", "relationType": "EXTENDS", "evidence": "Extends Spectral-wise Multi-head Self-Attention (MST) into a multi-stage spectral-wise Transformer winning the NTIRE spectral reconstruction challenge.", "evidenceSource": "MST++ (CVPRW / CVPR 2022)" },
+    { "source": "DAUHST", "target": "MST", "relationType": "IMPROVES", "evidence": "Combines degradation-aware deep unfolding optimization with half-shuffle spectral-spatial Transformers for state-of-the-art CASSI reconstruction.", "evidenceSource": "DAUHST (NeurIPS 2022)" },
+    { "source": "SERT", "target": "QRNN3D", "relationType": "IMPROVES", "evidence": "Replaces 3D quasi-recurrent layers with Spectral Enhanced Rectangle Transformers to model non-local spatial self-similarity and global low-rank spectral correlations.", "evidenceSource": "SERT (CVPR 2023)" },
+    { "source": "GETNET", "target": "WHU-Hi", "relationType": "RELATED_TO", "evidence": "Pioneers end-to-end 2D CNN mixed-affinity unmixing matrices for fine-grained bi-temporal hyperspectral change detection.", "evidenceSource": "GETNET (IEEE TGRS 2019)" }
+  ]
+}

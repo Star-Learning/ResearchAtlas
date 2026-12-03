@@ -71,8 +71,11 @@ interface MarkCluster {
 
 const arcColors: Record<string, string> = {
   EXTENDS: '#38bdf8',
+  IMPROVES: '#34d399',
   INSPIRED_BY: '#a78bfa',
+  OUTPERFORMS: '#fb923c',
   COMPARES_WITH: '#fbbf24',
+  BENCHMARKS: '#22d3ee',
   SAME_FAMILY: '#2dd4bf',
   RELATED_TO: '#f472b6',
   CITES: '#64748b',
@@ -81,6 +84,7 @@ const arcColors: Record<string, string> = {
 const TOP_VENUE_LANES: { acronym: string; color: string; tier: string }[] = [
   { acronym: 'CVPR', color: '#38bdf8', tier: 'CCF-A' },
   { acronym: 'ICCV', color: '#60a5fa', tier: 'CCF-A' },
+  { acronym: 'ECCV', color: '#38bdf8', tier: 'Top Venue' },
   { acronym: 'NeurIPS', color: '#818cf8', tier: 'CCF-A' },
   { acronym: 'ICML', color: '#38bdf8', tier: 'CCF-A' },
   { acronym: 'AAAI', color: '#a78bfa', tier: 'CCF-A' },
@@ -102,6 +106,11 @@ const TOP_VENUE_LANES: { acronym: string; color: string; tier: string }[] = [
   { acronym: 'RSE', color: '#34d399', tier: 'CAS Q1' },
   { acronym: 'JAG', color: '#10b981', tier: 'CAS Q1' },
   { acronym: 'IEEE GRSM', color: '#06b6d4', tier: 'CAS Q1' },
+  { acronym: 'GISci & RS', color: '#22d3ee', tier: 'CAS Q1' },
+  { acronym: 'GSIS', color: '#38bdf8', tier: 'CAS Q1' },
+  { acronym: 'TCSVT', color: '#818cf8', tier: 'CAS Q1' },
+  { acronym: 'TMM', color: '#f472b6', tier: 'CAS Q1' },
+  { acronym: 'Nat. Mach. Intell.', color: '#fbbf24', tier: 'CAS Q1' },
   { acronym: 'IEEE TITS', color: '#2dd4bf', tier: 'CAS Q1' },
   { acronym: 'IEEE TSG', color: '#14b8a6', tier: 'CAS Q1' },
   { acronym: 'IEEE TII', color: '#06b6d4', tier: 'CAS Q1' },
@@ -168,6 +177,54 @@ function paradigmBucket(
       return 'p3';
     }
     if (/transformer|attention|informer|autoformer|fedformer|patchtst|itransformer|crossformer|tft\b|pdformer|staeformer/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'remote-sensing-object-detection') {
+    if (/open[- ]vocabulary|open[- ]world|zero[- ]shot|weakly[- ]supervised|point[- ]supervised|semi[- ]supervised|few[- ]shot|h2rbox|point2rbox|sood\b|castdet|lae-dino|\bclip\b|foundation/i.test(txt)) {
+      return 'p4';
+    }
+    if (/detr\b|transformer|mamba|state[- ]space|rgb[- ]infrared|rgb[- ]t\b|multimodal|cross[- ]modal|\bsar\b/i.test(txt)) {
+      return 'p3';
+    }
+    if (/gaussian|wasserstein|kullback|kfiou|equivariant|phase[- ]shift|circular smooth|angle|gwd\b|kld\b|csl\b|redet|psc\b|nwd\b|rfla\b/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'remote-sensing-vlm-foundation-models') {
+    if (/multimodal large language|large vision[- ]language|\bmllm\b|\bllm\b|geochat|earthgpt|lhrs-bot|skyeye|earthdial|rsgpt|diffusion|generation|synthesis|metaearth|agent|instruction/i.test(txt)) {
+      return 'p4';
+    }
+    if (/\bclip\b|remoteclip|georsclip|skyclip|satclip|geoclip|vision[- ]language|open[- ]vocabulary|zero[- ]shot/i.test(txt)) {
+      return 'p3';
+    }
+    if (/foundation model|masked autoencoder|masked image|\bmae\b|\bmim\b|self[- ]supervised|contrastive|pre[- ]train|satmae|scale-mae|croma|skysense|dofa|anysat|seco\b|gassl/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'hyperspectral-image-analysis') {
+    if (/foundation model|spectralgpt|hypersigma|pre[- ]train|self[- ]supervised|few[- ]shot|cross[- ]scene|domain generalization/i.test(txt)) {
+      return 'p4';
+    }
+    if (/mamba|state[- ]space|unfolding|diffusion|compressive|cassi|lidar|multimodal|fusion/i.test(txt)) {
+      return 'p3';
+    }
+    if (/transformer|spectralformer|attention|\bvit\b|graph|\bgcn\b|\bgnn\b|superpixel/i.test(txt)) {
+      return 'p2';
+    }
+    return 'p1';
+  }
+  if (domainSlug === 'remote-sensing-image-restoration-fusion') {
+    if (/diffusion|score[- ]based|mamba|state[- ]space|foundation/i.test(txt)) {
+      return 'p4';
+    }
+    if (/transformer|swin|\bvit\b|self[- ]supervised|unsupervised|noise2noise|unfolding|zero[- ]shot|merlin|sar2sar/i.test(txt)) {
+      return 'p3';
+    }
+    if (/gan\b|adversarial|multi[- ]temporal|multi[- ]frame|uncertainty|sar[- ]guided|sar[- ]to[- ]optical|cloud/i.test(txt)) {
       return 'p2';
     }
     return 'p1';

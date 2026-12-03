@@ -19,7 +19,22 @@ test('Open-source Domain Selector, Knowledge Graph, Zero-Jitter Timeline, Instit
     );
     await page.getByTestId('domain-selector-btn').click();
     await expect(page.getByRole('listbox', { name: /Select research domain/i })).toBeVisible();
+    await expect(page.getByTestId('domain-option-remote-sensing-object-detection')).toBeVisible();
+    await expect(page.getByTestId('domain-option-remote-sensing-vlm-foundation-models')).toBeVisible();
+    await expect(page.getByTestId('domain-option-hyperspectral-image-analysis')).toBeVisible();
+    await expect(page.getByTestId('domain-option-remote-sensing-image-restoration-fusion')).toBeVisible();
     await expect(page.getByTestId('domain-option-time-series-forecasting')).toBeVisible();
+
+    await page.getByTestId('domain-option-remote-sensing-object-detection').click();
+    await expect(page.getByTestId('domain-selector-btn')).toContainText('Remote Sensing Object Detection');
+    await expect(page.getByText(/DOTA|Oriented R-CNN|LSKNet/).first()).toBeVisible();
+
+    await page.getByTestId('domain-selector-btn').click();
+    await page.getByTestId('domain-option-hyperspectral-image-analysis').click();
+    await expect(page.getByTestId('domain-selector-btn')).toContainText('Hyperspectral Image Analysis');
+    await expect(page.getByText(/SpectralFormer|SpectralGPT|SSRN/).first()).toBeVisible();
+
+    await page.getByTestId('domain-selector-btn').click();
     await page.getByTestId('domain-option-time-series-forecasting').click();
     await expect(page.getByTestId('domain-selector-btn')).toContainText('Time Series Forecasting');
     await expect(page.getByText(/PatchTST|Informer|Autoformer/).first()).toBeVisible();

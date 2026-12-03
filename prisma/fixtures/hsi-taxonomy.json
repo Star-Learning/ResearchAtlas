@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Spectral-Spatial Classification",
+    "color": "#38BDF8",
+    "description": "Joint modeling of hundreds of contiguous spectral bands and fine spatial textures via 3D/hybrid CNNs, SpectralFormer Transformers, superpixel graph networks, and linear-complexity Mamba state-space models.",
+    "children": [
+      "3D CNN & Hybrid Spectral-Spatial Nets",
+      "Spectral Transformers & SpectralFormer",
+      "Graph & Superpixel Neural Networks",
+      "State-Space & Mamba Spectral Models"
+    ]
+  },
+  {
+    "name": "Few-Shot, Cross-Domain & Spectral FMs",
+    "color": "#A78BFA",
+    "description": "Overcoming scarce pixel annotations and cross-sensor spectral shift through few-shot meta-learning, cross-scene domain generalization, multimodal HSI+LiDAR/SAR fusion, and billion-token spectral foundation models.",
+    "children": [
+      "Few-Shot & Meta-Learning Classification",
+      "Cross-Scene Domain Adaptation & Generalization",
+      "Self-Supervised & Spectral Foundation Models",
+      "Multimodal HSI + LiDAR / SAR Fusion"
+    ]
+  },
+  {
+    "name": "Hyperspectral Unmixing",
+    "color": "#2DD4BF",
+    "description": "Decomposing mixed hyperspectral pixels into constituent pure material spectra (endmembers) and fractional abundance maps via deep autoencoders, Transformers, low-rank tensors, and spectral-variability models.",
+    "children": [
+      "Autoencoder & Deep Blind Unmixing",
+      "Nonlinear & Spectral Variability Unmixing",
+      "Low-Rank, Sparse & Tensor Unmixing",
+      "Physics-Guided & Transformer Unmixing"
+    ]
+  },
+  {
+    "name": "HSI Super-Resolution, Denoising & Reconstruction",
+    "color": "#F472B6",
+    "description": "Enhancing spatial and spectral fidelity through HSI–MSI fusion, single-image super-resolution, mixed noise/stripe removal, and coded-aperture snapshot compressive spectral reconstruction (CASSI).",
+    "children": [
+      "HSI-MSI Fusion & Pansharpening",
+      "Single-Image HSI Super-Resolution",
+      "Hyperspectral Denoising & Inpainting",
+      "Compressive Spectral Reconstruction"
+    ]
+  },
+  {
+    "name": "Anomaly, Change & Band Selection",
+    "color": "#FBBF24",
+    "description": "Unsupervised hyperspectral anomaly detection (HAD), bi-temporal spectral change detection, hyperspectral target detection, and informative spectral band selection for onboard compression.",
+    "children": [
+      "Hyperspectral Anomaly Detection",
+      "Hyperspectral Change Detection",
+      "Band Selection & Dimensionality Reduction",
+      "Hyperspectral Target Detection"
+    ]
+  },
+  {
+    "name": "Benchmarks, Datasets & Evaluation",
+    "color": "#60A5FA",
+    "description": "Standardized airborne, UAV, and spaceborne hyperspectral cubes spanning agricultural classification, urban HSI+LiDAR fusion, blind unmixing, anomaly detection, and snapshot spectral reconstruction.",
+    "children": [
+      "Classic Airborne Classification Benchmarks",
+      "Multimodal Urban & UAV Benchmarks",
+      "Unmixing & Anomaly Benchmarks",
+      "HSI Restoration & Reconstruction Benchmarks"
+    ]
+  }
+]

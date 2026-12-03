@@ -70,6 +70,22 @@ const RULES: [RegExp, VenueMeta][] = [
     { acronym: 'JAG', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
   ],
   [
+    /giscience\s*&\s*remote sensing|giscience and remote sensing/i,
+    { acronym: 'GISci & RS', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /geo-spatial information science|geospatial information science/i,
+    { acronym: 'GSIS', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /circuits and systems for video technology|\btcsvt\b/i,
+    { acronym: 'TCSVT', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
+    /transactions on multimedia|\btmm\b/i,
+    { acronym: 'TMM', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
+  ],
+  [
     /information fusion/i,
     { acronym: 'InfoFusion', tier: 'CAS Q1', isCcfA: false, isCasQ1: true, category: 'journal' },
   ],

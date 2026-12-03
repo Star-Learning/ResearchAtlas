@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Oriented & Rotated Object Detection",
+    "color": "#38BDF8",
+    "description": "Arbitrary-oriented bounding box (OBB) detection addressing orientation ambiguity, boundary discontinuity, and large aspect ratios via rotated proposals, Gaussian distribution losses, rotation-equivariant backbones, and oriented DETR architectures.",
+    "children": [
+      "Rotated Anchor & Region Proposals",
+      "Rotation-Equivariant & Angle Representation",
+      "Transformer & DETR-based Detectors",
+      "Anchor-Free & Lightweight Detectors"
+    ]
+  },
+  {
+    "name": "Small, Dense & UAV Object Detection",
+    "color": "#A78BFA",
+    "description": "Specialized multi-scale context aggregation, tiny-object distance metrics, clustered region cropping, and real-time detectors tailored to dense crowds, micro targets, and oblique UAV/drone aerial views.",
+    "children": [
+      "Tiny & Small Object Detection",
+      "Multi-Scale & Context Modeling",
+      "UAV & Drone Aerial Detection",
+      "Crowded & Dense Object Detection"
+    ]
+  },
+  {
+    "name": "Multimodal & SAR Object Detection",
+    "color": "#2DD4BF",
+    "description": "All-weather Synthetic Aperture Radar (SAR) ship and aircraft detection, RGB–Infrared (RGB-T) cross-modal fusion, Optical–SAR joint detection, and hyperspectral target localization.",
+    "children": [
+      "SAR Ship & Aircraft Detection",
+      "RGB-Infrared & Thermal Detection",
+      "Optical + SAR Cross-Modal Detection",
+      "Hyperspectral Target Detection"
+    ]
+  },
+  {
+    "name": "Label-Efficient & Open-Vocabulary Detection",
+    "color": "#F472B6",
+    "description": "Reducing expensive oriented-box annotation costs and breaking closed-set limits via horizontal/point-supervised OBB learning, semi-supervised teachers, few-shot adaptation, domain generalization, and CLIP-driven open-vocabulary aerial detection.",
+    "children": [
+      "Weakly- & Point-Supervised Detection",
+      "Semi-Supervised & Self-Supervised Detection",
+      "Few-Shot & Domain-Adaptive Detection",
+      "Open-Vocabulary & Foundation Detection"
+    ]
+  },
+  {
+    "name": "Fine-Grained, Tracking & Counting",
+    "color": "#FBBF24",
+    "description": "Sub-category fine-grained recognition of aircraft, ships, and vehicles, alongside satellite video moving-object tracking and aerial instance counting across wide-area scenes.",
+    "children": [
+      "Fine-Grained Object Recognition",
+      "Satellite Video & Aerial Tracking",
+      "Object Counting & Localization"
+    ]
+  },
+  {
+    "name": "Benchmarks, Datasets & Evaluation",
+    "color": "#60A5FA",
+    "description": "Standardized optical, SAR, RGB-IR, and UAV aerial detection benchmarks spanning oriented boxes, fine-grained hierarchies, tiny objects, and open-vocabulary remote sensing protocols.",
+    "children": [
+      "Oriented Detection Benchmarks",
+      "Fine-Grained & Tiny Object Benchmarks",
+      "UAV & Multimodal Detection Benchmarks",
+      "SAR Object Detection Benchmarks"
+    ]
+  }
+]

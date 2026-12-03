@@ -53,6 +53,26 @@ const FIXTURE_FILES: Record<
     tax: 'taxonomy.json',
     res: 'resources.json',
   },
+  'remote-sensing-object-detection': {
+    bib: 'rsod-bibliography.json',
+    tax: 'rsod-taxonomy.json',
+    res: 'rsod-resources.json',
+  },
+  'remote-sensing-vlm-foundation-models': {
+    bib: 'rsvlm-bibliography.json',
+    tax: 'rsvlm-taxonomy.json',
+    res: 'rsvlm-resources.json',
+  },
+  'hyperspectral-image-analysis': {
+    bib: 'hsi-bibliography.json',
+    tax: 'hsi-taxonomy.json',
+    res: 'hsi-resources.json',
+  },
+  'remote-sensing-image-restoration-fusion': {
+    bib: 'rsrf-bibliography.json',
+    tax: 'rsrf-taxonomy.json',
+    res: 'rsrf-resources.json',
+  },
   'time-series-forecasting': {
     bib: 'tsf-bibliography.json',
     tax: 'tsf-taxonomy.json',

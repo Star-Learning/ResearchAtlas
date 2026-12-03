@@ -1,13 +1,20 @@
 /**
- * Harvest 100% verified institutional affiliations for every paper in
- * prisma/fixtures/bibliography.json using batched OpenAlex API queries
- * (50 IDs or DOIs per request — only ~16 requests total).
+ * Harvest 100% verified institutional affiliations and OpenAlex metadata for
+ * every active Research Atlas domain fixture (or a single fixture via `--file=...`).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-const BIB_PATH = path.resolve('prisma/fixtures/bibliography.json');
-const bib = JSON.parse(fs.readFileSync(BIB_PATH, 'utf8'));
+const DEFAULT_BIBS = [
+  'prisma/fixtures/bibliography.json',
+  'prisma/fixtures/tsf-bibliography.json',
+  'prisma/fixtures/rsod-bibliography.json',
+  'prisma/fixtures/rsvlm-bibliography.json',
+  'prisma/fixtures/hsi-bibliography.json',
+  'prisma/fixtures/rsrf-bibliography.json',
+];
+
+const apiKey = process.env.OPENALEX_API_KEY || '';
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -35,18 +42,32 @@ function normalizeInstitutions(authorships) {
 }
 
 async function fetchBatch(filterExpr) {
-  const url = `https://api.openalex.org/works?filter=${encodeURIComponent(filterExpr)}&select=id,doi,authorships&per-page=100`;
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'ResearchAtlas/1.0 (Open-source academic atlas)' },
-  });
-  if (!res.ok) {
-    throw new Error(`OpenAlex HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const base = `https://api.openalex.org/works?filter=${encodeURIComponent(filterExpr)}&select=id,doi,authorships,cited_by_count&per-page=100`;
+  const url = apiKey ? `${base}&api_key=${encodeURIComponent(apiKey)}` : base;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(25000),
+        headers: { 'User-Agent': 'ResearchAtlas/2.0 (mailto:research-atlas@users.noreply.github.com)' },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return data.results || [];
+      }
+      if (res.status < 500 && res.status !== 429) return [];
+    } catch {
+      /* retry */
+    }
+    await sleep(900 * (attempt + 1));
   }
-  const data = await res.json();
-  return data.results || [];
+  return [];
 }
 
-async function main() {
+async function enrichFile(relPath) {
+  const bibPath = path.resolve(relPath);
+  if (!fs.existsSync(bibPath)) return;
+
+  const bib = JSON.parse(fs.readFileSync(bibPath, 'utf8'));
   const byOa = new Map();
   const byDoi = new Map();
 
@@ -55,9 +76,12 @@ async function main() {
     if (p.doi) byDoi.set(p.doi.toLowerCase(), p);
   }
 
-  // 1. Batch by OpenAlex ID (50 per request)
-  const oaIds = [...byOa.keys()];
   let matched = 0;
+
+  // 1. Batch by OpenAlex ID (only those missing institutions)
+  const oaIds = [...byOa.entries()]
+    .filter(([, p]) => !p.institutions?.length)
+    .map(([id]) => id);
   for (let i = 0; i < oaIds.length; i += 50) {
     const chunk = oaIds.slice(i, i + 50);
     const results = await fetchBatch(`openalex:${chunk.join('|')}`);
@@ -70,44 +94,44 @@ async function main() {
           paper.institutions = insts;
           matched++;
         }
+        if ((work.cited_by_count || 0) > (paper.citationCount || 0)) {
+          paper.citationCount = work.cited_by_count;
+        }
       }
     }
-    console.log(`OpenAlex batch ${i / 50 + 1}/${Math.ceil(oaIds.length / 50)} -> ${results.length} works, total matched=${matched}`);
-    await sleep(250);
+    await sleep(180);
   }
 
-  // 2. Batch remaining papers by DOI via OpenAlex (40 per request)
+  // 2. Batch remaining papers missing institutions by DOI (40 per request)
   const remainingDois = bib.papers
     .filter((p) => (!p.institutions || !p.institutions.length) && p.doi)
     .map((p) => p.doi.toLowerCase());
+  const uniqueDois = [...new Set(remainingDois)];
 
-  for (let i = 0; i < remainingDois.length; i += 40) {
-    const chunk = remainingDois.slice(i, i + 40);
+  for (let i = 0; i < uniqueDois.length; i += 40) {
+    const chunk = uniqueDois.slice(i, i + 40);
     const filter = `doi:${chunk.map((d) => `https://doi.org/${d}`).join('|')}`;
-    try {
-      const results = await fetchBatch(filter);
-      for (const work of results) {
-        const doi = (work.doi || '').replace(/^https?:\/\/doi\.org\//i, '').toLowerCase();
-        const paper = byDoi.get(doi);
-        if (paper) {
-          const insts = normalizeInstitutions(work.authorships);
-          if (insts.length) {
-            paper.institutions = insts;
-            matched++;
-          }
-          if (!paper.openAlexId && work.id) {
-            paper.openAlexId = work.id.replace(/^https?:\/\/openalex\.org\//i, '').toUpperCase();
-          }
+    const results = await fetchBatch(filter);
+    for (const work of results) {
+      const doi = (work.doi || '').replace(/^https?:\/\/doi\.org\//i, '').toLowerCase();
+      const paper = byDoi.get(doi);
+      if (paper) {
+        const insts = normalizeInstitutions(work.authorships);
+        if (insts.length) {
+          paper.institutions = insts;
+          matched++;
+        }
+        if (!paper.openAlexId && work.id) {
+          paper.openAlexId = work.id.replace(/^https?:\/\/openalex\.org\//i, '').toUpperCase();
+        }
+        if ((work.cited_by_count || 0) > (paper.citationCount || 0)) {
+          paper.citationCount = work.cited_by_count;
         }
       }
-      console.log(`DOI batch ${i / 40 + 1}/${Math.ceil(remainingDois.length / 40)} -> ${results.length} works, total matched=${matched}`);
-    } catch (err) {
-      console.warn('DOI batch warning:', err.message);
     }
-    await sleep(250);
+    await sleep(180);
   }
 
-  // Summarize top institutions
   const instCounts = new Map();
   let withInst = 0;
   for (const p of bib.papers) {
@@ -120,11 +144,21 @@ async function main() {
   }
 
   bib.lastUpdated = new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(BIB_PATH, JSON.stringify(bib, null, 2) + '\n', 'utf8');
+  const tmpPath = bibPath + '.tmp';
+  fs.writeFileSync(tmpPath, JSON.stringify(bib, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmpPath, bibPath);
 
-  const top = [...instCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20);
-  console.log(`\nSaved! Papers with verified institutions: ${withInst}/${bib.papers.length} (${instCounts.size} unique institutions)`);
-  console.log('Top 20 institutions:', top);
+  console.log(
+    `[institutions] ${relPath}: +${matched} newly enriched · ${withInst}/${bib.papers.length} papers with verified orgs (${instCounts.size} unique)`,
+  );
+}
+
+async function main() {
+  const fileArg = process.argv.find((a) => a.startsWith('--file='));
+  const targets = fileArg ? [fileArg.slice('--file='.length)] : DEFAULT_BIBS;
+  for (const t of targets) {
+    await enrichFile(t);
+  }
 }
 
 main().catch((err) => {

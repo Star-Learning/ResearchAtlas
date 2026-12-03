@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Geospatial Vision Foundation Models",
+    "color": "#38BDF8",
+    "description": "Large-scale self-supervised Earth observation backbones leveraging masked image modeling, seasonal/temporal contrastive learning, and dynamic multi-sensor encoders spanning optical, SAR, and multispectral imagery.",
+    "children": [
+      "Masked Image Modeling (MIM)",
+      "Contrastive & Self-Supervised Pretraining",
+      "Multi-Sensor & Multi-Temporal Foundation Models",
+      "Parameter-Efficient Adaptation & Prompting"
+    ]
+  },
+  {
+    "name": "Remote Sensing Vision-Language Pretraining",
+    "color": "#A78BFA",
+    "description": "Contrastive image–text alignment (RS-CLIP), cross-modal remote sensing image–text retrieval, zero-shot geospatial classification, and coordinate-aware geo-localization embeddings.",
+    "children": [
+      "RS Vision-Language Alignment (CLIP)",
+      "Cross-Modal Text-Image Retrieval",
+      "Zero-Shot & Open-Vocabulary Understanding",
+      "Geo-Localization & Spatial Embeddings"
+    ]
+  },
+  {
+    "name": "Remote Sensing Multimodal LLMs",
+    "color": "#2DD4BF",
+    "description": "Instruction-tuned geospatial Multimodal Large Language Models (RS-MLLMs) unifying visual question answering (RSVQA), referring visual grounding (RSVG), scene reasoning, and Earth observation tool-use agents.",
+    "children": [
+      "Generalist Geospatial MLLMs",
+      "Visual Question Answering (RSVQA)",
+      "Visual Grounding & Referring Comprehension",
+      "Geospatial Reasoning & AI Agents"
+    ]
+  },
+  {
+    "name": "Captioning & Change Description",
+    "color": "#F472B6",
+    "description": "Natural-language description of aerial scenes and bi-temporal land-cover transitions—spanning single-image captioning, remote sensing image change captioning (RSICC), and dense region-level narration.",
+    "children": [
+      "Remote Sensing Image Captioning",
+      "Change Captioning (RSICC)",
+      "Dense & Region-Level Description",
+      "Instruction Tuning & Hallucination Mitigation"
+    ]
+  },
+  {
+    "name": "Generative Diffusion & Scene Synthesis",
+    "color": "#FBBF24",
+    "description": "Controllable text-to-satellite diffusion models, metadata/layout-conditioned Earth synthesis, multi-resolution infinite-scale generation, and generative synthetic data augmentation for remote sensing.",
+    "children": [
+      "Text-to-Remote-Sensing Generation",
+      "Layout- & Map-Conditioned Synthesis",
+      "Multi-Modal & Temporal Image Generation",
+      "Synthetic Data Augmentation for EO"
+    ]
+  },
+  {
+    "name": "Pretraining Corpora & MLLM Benchmarks",
+    "color": "#60A5FA",
+    "description": "Million-scale Earth observation pretraining archives, image–text alignment corpora, RSVQA/captioning/grounding benchmarks, and holistic evaluation suites for geospatial foundation models and MLLMs.",
+    "children": [
+      "Pretraining Corpora & Vision-Language Pairs",
+      "VQA & Captioning Benchmarks",
+      "Visual Grounding & MLLM Benchmarks",
+      "Foundation Model Evaluation Suites"
+    ]
+  }
+]

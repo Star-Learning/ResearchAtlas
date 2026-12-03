@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Pansharpening & Multi-Resolution Fusion",
+    "color": "#38BDF8",
+    "description": "Fusing high-spatial-resolution panchromatic (PAN) imagery with low-spatial-resolution multispectral (MS) imagery via residual CNNs, modulation networks, Transformers, diffusion, and zero-shot physics-guided adaptation.",
+    "children": [
+      "CNN & Residual Pansharpening",
+      "Transformer, Mamba & Diffusion Pansharpening",
+      "Unsupervised & Full-Resolution Pansharpening",
+      "Cross-Sensor & Generalizable Pansharpening"
+    ]
+  },
+  {
+    "name": "Remote Sensing Super-Resolution",
+    "color": "#A78BFA",
+    "description": "Reconstructing fine geospatial textures from low-resolution optical and satellite observations via single-image super-resolution (SISR), multi-frame/multi-temporal fusion (MISR), and arbitrary-scale implicit neural fields.",
+    "children": [
+      "Single-Image RS Super-Resolution (SISR)",
+      "Multi-Temporal & Multi-Frame SR (MISR)",
+      "Diffusion & Generative RS Super-Resolution",
+      "Real-World & Blind Satellite Super-Resolution"
+    ]
+  },
+  {
+    "name": "Cloud Removal, Dehazing & Weather Restoration",
+    "color": "#2DD4BF",
+    "description": "Restoring cloud-occluded and haze-degraded optical satellite observations through thick-cloud inpainting, SAR-guided optical cloud reconstruction, multi-temporal gap filling, and thin-cloud dehazing.",
+    "children": [
+      "Optical Cloud Removal & Dehazing",
+      "SAR-Guided Multimodal Cloud Removal",
+      "Multi-Temporal Cloud Reconstruction",
+      "Shadow Removal & Radiometric Restoration"
+    ]
+  },
+  {
+    "name": "SAR Despeckling & Cross-Modal Translation",
+    "color": "#F472B6",
+    "description": "Suppressing multiplicative speckle noise in Synthetic Aperture Radar (SAR) imagery via self-supervised/noise2noise deep priors and translating all-weather SAR observations into interpretable optical scenes.",
+    "children": [
+      "Supervised & Transformer SAR Despeckling",
+      "Self-Supervised & Unpaired SAR Despeckling",
+      "SAR-to-Optical Image Translation",
+      "InSAR Phase Filtering & Coherence Restoration"
+    ]
+  },
+  {
+    "name": "Multi-Source Registration & Image Matching",
+    "color": "#FBBF24",
+    "description": "Geometric alignment and pixel-accurate matching across heterogeneous sensors (Optical–SAR, Optical–Infrared, Optical–LiDAR, Multi-temporal) resilient to severe radiometric distortion and speckle.",
+    "children": [
+      "Optical–SAR Multimodal Registration",
+      "Feature Matching & Structural Descriptors",
+      "Deep Homography & Dense Optical Flow",
+      "Multi-Sensor & Multi-Modal Image Fusion"
+    ]
+  },
+  {
+    "name": "Benchmarks, Datasets & Quality Protocols",
+    "color": "#60A5FA",
+    "description": "Standardized reduced-resolution and full-resolution quality protocols (Wald's protocol, QNR, HQNR), multi-sensor satellite benchmarks (WorldView, SEN12MS-CR, PROBA-V), and open pansharpening/restoration toolboxes.",
+    "children": [
+      "Pansharpening & Fusion Benchmarks",
+      "Cloud Removal & Dehazing Benchmarks",
+      "RS Super-Resolution Benchmarks",
+      "Registration & SAR Translation Benchmarks"
+    ]
+  }
+]

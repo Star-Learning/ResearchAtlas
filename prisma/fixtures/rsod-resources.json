@@ -1,0 +1,364 @@
+{
+  "datasets": [
+    {
+      "name": "DOTA (v1.0 / v1.5 / v2.0)",
+      "category": "Oriented Detection Benchmarks",
+      "description": "Flagship large-scale aerial oriented object detection benchmark spanning up to 11,268 images and 1,793,658 oriented instances across 18 geospatial categories with extreme scale and aspect-ratio variation.",
+      "modality": "Satellite & Aerial Optical RGB",
+      "resolution": "0.1–4.5 m (up to 20,000 × 20,000 px)",
+      "numberOfImages": 11268,
+      "classes": ["plane", "ship", "storage tank", "baseball diamond", "tennis court", "basketball court", "ground track field", "harbor", "bridge", "large vehicle", "small vehicle", "helicopter", "roundabout", "soccer ball field", "swimming pool", "container crane", "airport", "helipad"],
+      "annotationType": "Oriented bounding boxes (OBB) & horizontal bounding boxes (HBB)",
+      "geographicCoverage": "Global Google Earth, GF-2 & JL-1 imagery",
+      "officialSource": "https://captain-whu.github.io/DOTA/",
+      "papers": [
+        ["DOTA", "Introducing publication"],
+        ["DOTA-v2.0", "DOTA-v2.0 benchmark expansion"],
+        ["RoI Transformer", "Primary oriented detection benchmark"],
+        ["Oriented R-CNN", "Standard OBB evaluation suite"],
+        ["LSKNet", "Backbone & oriented detection evaluation"],
+        ["PKINet", "Multi-scale remote sensing detection benchmark"]
+      ]
+    },
+    {
+      "name": "DIOR & DIOR-R",
+      "category": "Oriented Detection Benchmarks",
+      "description": "Large-scale optical remote sensing detection dataset of 23,463 images and 192,518 instances across 20 object categories, extended with oriented bounding box annotations in DIOR-R.",
+      "modality": "Optical Satellite RGB",
+      "resolution": "0.5–30 m (800 × 800 px)",
+      "numberOfImages": 23463,
+      "classes": ["airplane", "airport", "baseball field", "basketball court", "bridge", "chimney", "dam", "expressway service area", "expressway toll station", "golf course", "ground track field", "harbor", "overpass", "ship", "stadium", "storage tank", "tennis court", "train station", "vehicle", "windmill"],
+      "annotationType": "Horizontal (DIOR) and Oriented (DIOR-R) bounding boxes",
+      "geographicCoverage": "Global multi-season Google Earth scenes",
+      "officialSource": "https://gcheng-nwpu.github.io/",
+      "papers": [
+        ["DIOR", "Introducing publication"],
+        ["DIOR-R", "Oriented box benchmark extension"],
+        ["Oriented R-CNN", "Oriented detection benchmark"],
+        ["ARS-DETR", "Oriented DETR evaluation"],
+        ["H2RBox-v2", "Weakly-supervised oriented detection benchmark"]
+      ]
+    },
+    {
+      "name": "FAIR1M",
+      "category": "Fine-Grained & Tiny Object Benchmarks",
+      "description": "Large-scale fine-grained object recognition benchmark containing over 1 million oriented instances across 5 coarse categories and 37 fine-grained aircraft, ship, vehicle, court, and road subcategories.",
+      "modality": "High-Resolution Satellite RGB (Gaofen & Google Earth)",
+      "resolution": "0.3–0.8 m",
+      "numberOfImages": 42796,
+      "classes": ["Boeing737", "Boeing747", "A321", "Passenger Ship", "Motorboat", "Cargo Truck", "Small Car", "Bridge", "Intersection", "Roundabout"],
+      "annotationType": "Fine-grained oriented bounding boxes (37 subcategories)",
+      "geographicCoverage": "Hundreds of global airports, ports, and urban corridors",
+      "officialSource": "https://www.gaofen-challenge.com/benchmark",
+      "papers": [
+        ["FAIR1M", "Introducing publication"],
+        ["LSKNet", "Fine-grained remote sensing detection benchmark"],
+        ["PKINet", "Large-scale fine-grained evaluation"]
+      ]
+    },
+    {
+      "name": "HRSC2016",
+      "category": "Oriented Detection Benchmarks",
+      "description": "Canonical high-resolution optical ship detection dataset with extreme aspect ratios and dense harbor berthing, widely used to test rotation-equivariance and angle-regression stability.",
+      "modality": "Optical Satellite RGB",
+      "resolution": "0.4–2 m",
+      "numberOfImages": 1061,
+      "classes": ["ship (3-level fine-grained hierarchy, 20+ vessel classes)"],
+      "annotationType": "Oriented bounding boxes (2,976 ship instances)",
+      "geographicCoverage": "Six major international harbors",
+      "officialSource": "https://sites.google.com/site/hrsc2016/",
+      "papers": [
+        ["RoI Transformer", "High-aspect-ratio ship evaluation"],
+        ["S2A-Net", "Feature alignment oriented detection benchmark"],
+        ["ReDet", "Rotation-equivariant detection benchmark"],
+        ["R3Det", "Single-stage rotated ship detection benchmark"]
+      ]
+    },
+    {
+      "name": "VisDrone-DET",
+      "category": "UAV & Multimodal Detection Benchmarks",
+      "description": "Large-scale oblique UAV drone benchmark captured across 14 Chinese cities under diverse weather and lighting conditions with dense small pedestrians and vehicles.",
+      "modality": "Oblique UAV Optical RGB",
+      "resolution": "Up to 2000 × 1500 px drone frames",
+      "numberOfImages": 10209,
+      "classes": ["pedestrian", "people", "bicycle", "car", "van", "truck", "tricycle", "awning-tricycle", "bus", "motor"],
+      "annotationType": "Dense bounding boxes (~540,000 instances) with occlusion/truncation tags",
+      "geographicCoverage": "14 cities across China",
+      "officialSource": "https://github.com/VisDrone/VisDrone-Dataset",
+      "papers": [
+        ["VisDrone", "Introducing publication"],
+        ["ClusDet", "Clustered UAV small-object evaluation"],
+        ["QueryDet", "High-resolution sparse query evaluation"]
+      ]
+    },
+    {
+      "name": "SODA-A",
+      "category": "Fine-Grained & Tiny Object Benchmarks",
+      "description": "Dedicated large-scale aerial small object detection dataset with 872,069 oriented small instances across 9 categories, specifically constructed to expose scale-collapse limitations.",
+      "modality": "Optical Aerial & Satellite RGB",
+      "resolution": "Sub-meter VHR (average 4761 × 2777 px)",
+      "numberOfImages": 2513,
+      "classes": ["airplane", "helicopter", "small-vehicle", "large-vehicle", "ship", "container", "storage-tank", "swimming-pool", "windmill"],
+      "annotationType": "Oriented bounding boxes for tiny/small objects",
+      "geographicCoverage": "Global hundreds of cities via Google Earth",
+      "officialSource": "https://shaunyuan22.github.io/SODA/",
+      "papers": [
+        ["SODA-A", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "AI-TOD (v1 & v2)",
+      "category": "Fine-Grained & Tiny Object Benchmarks",
+      "description": "Tiny object detection benchmark in aerial imagery with mean object size of only 12.8 pixels—dramatically smaller than natural-image and standard DOTA benchmarks.",
+      "modality": "Optical Aerial RGB",
+      "resolution": "800 × 800 px aerial tiles (mean object 12.8 px)",
+      "numberOfImages": 28036,
+      "classes": ["airplane", "bridge", "storage-tank", "ship", "swimming-pool", "vehicle", "person", "wind-mill"],
+      "annotationType": "Horizontal bounding boxes (~700,621 tiny instances)",
+      "geographicCoverage": "Global multi-source aerial collections",
+      "officialSource": "https://github.com/jwwangchn/AI-TOD",
+      "papers": [
+        ["RFLA", "Gaussian receptive-field tiny object evaluation"],
+        ["NWD", "Normalized Wasserstein distance tiny object evaluation"]
+      ]
+    },
+    {
+      "name": "DroneVehicle",
+      "category": "UAV & Multimodal Detection Benchmarks",
+      "description": "Large-scale paired RGB and Thermal Infrared (RGB-IR) UAV vehicle detection dataset covering daytime, dusk, and pitch-black nighttime scenes with oriented annotations.",
+      "modality": "Paired UAV Optical RGB + Thermal Infrared",
+      "resolution": "840 × 712 px paired frames",
+      "numberOfImages": 28439,
+      "classes": ["car", "truck", "bus", "van", "freight car"],
+      "annotationType": "Paired RGB + IR oriented bounding boxes (953,087 instances)",
+      "geographicCoverage": "Urban streets, highways, and parking lots across day/night cycles",
+      "officialSource": "https://github.com/VisDrone/DroneVehicle",
+      "papers": [
+        ["DroneVehicle", "Introducing publication"],
+        ["C2Former", "Calibrated cross-modal RGB-IR detection benchmark"]
+      ]
+    },
+    {
+      "name": "HRSID",
+      "category": "SAR Object Detection Benchmarks",
+      "description": "High-Resolution SAR Images Dataset constructed from Sentinel-1B, TerraSAR-X, and TanDEM-X imagery for all-weather inshore and offshore ship detection and instance segmentation.",
+      "modality": "High-Resolution SAR (0.5–3 m)",
+      "resolution": "0.5 m, 1 m, 3 m (800 × 800 px)",
+      "numberOfImages": 5604,
+      "classes": ["ship (16,951 instances)"],
+      "annotationType": "Bounding boxes and pixel-level instance masks",
+      "geographicCoverage": "Global ports, straits, and open oceans",
+      "officialSource": "https://github.com/chaozhong2010/HRSID",
+      "papers": [
+        ["HRSID", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "SSDD (Official Release)",
+      "category": "SAR Object Detection Benchmarks",
+      "description": "Foundational SAR Ship Detection Dataset derived from RadarSat-2, TerraSAR-X, and Sentinel-1 with standardized bounding-box, rotated-box, and polygon annotations for fair SAR benchmarking.",
+      "modality": "Multi-Sensor SAR (HH/HV/VV/VH)",
+      "resolution": "1–15 m",
+      "numberOfImages": 1160,
+      "classes": ["ship (2,456 instances)"],
+      "annotationType": "HBB, OBB, and polygon segmentation labels",
+      "geographicCoverage": "Yantai, China and Visakhapatnam, India maritime zones",
+      "officialSource": "https://github.com/TianwenZhang0825/Official-SSDD",
+      "papers": [
+        ["SSDD", "Official standardized benchmark release"]
+      ]
+    },
+    {
+      "name": "xView",
+      "category": "Fine-Grained & Tiny Object Benchmarks",
+      "description": "One of the largest overhead satellite object detection datasets captured by WorldView-3 across 60 fine-grained civil, transport, and maritime categories worldwide.",
+      "modality": "WorldView-3 Satellite Optical RGB",
+      "resolution": "0.3 m",
+      "numberOfImages": 1413,
+      "classes": ["60 fine-grained object classes (aircraft, maritime vessels, vehicles, rail, engineering)"],
+      "annotationType": "Axis-aligned bounding boxes (~1,000,000 instances across 1,400 km²)",
+      "geographicCoverage": "Global multi-continent satellite scenes",
+      "officialSource": "http://xviewdataset.org/",
+      "papers": [
+        ["SODA-A", "Cross-benchmark small object comparison"]
+      ]
+    },
+    {
+      "name": "VEDAI",
+      "category": "UAV & Multimodal Detection Benchmarks",
+      "description": "Vehicle Detection in Aerial Imagery dataset pairing co-registered RGB and Near-Infrared (NIR) orthophotos for small multi-oriented vehicle detection across cluttered backgrounds.",
+      "modality": "Aerial Optical RGB + Near-Infrared (NIR)",
+      "resolution": "0.125 m / 0.25 m",
+      "numberOfImages": 1246,
+      "classes": ["car", "truck", "pickup", "tractor", "camping car", "boat", "motorcycle", "bus", "van"],
+      "annotationType": "Oriented vehicle centers and bounding boxes",
+      "geographicCoverage": "Utah AGRC aerial orthophotos, USA",
+      "officialSource": "https://downloads.greyc.fr/vedai/",
+      "papers": [
+        ["DroneVehicle", "Multimodal aerial vehicle comparison"]
+      ]
+    },
+    {
+      "name": "NWPU VHR-10",
+      "category": "Oriented Detection Benchmarks",
+      "description": "Classic 10-class very-high-resolution geospatial object detection benchmark widely used for early CNN detectors, weakly-supervised localization, and few-shot remote sensing detection.",
+      "modality": "Optical Satellite & Aerial RGB",
+      "resolution": "0.08–2 m",
+      "numberOfImages": 800,
+      "classes": ["airplane", "ship", "storage tank", "baseball diamond", "tennis court", "basketball court", "ground track field", "harbor", "bridge", "vehicle"],
+      "annotationType": "Horizontal bounding boxes (650 positive + 150 background images)",
+      "geographicCoverage": "Google Earth & Vaihingen orthophotos",
+      "officialSource": "https://gcheng-nwpu.github.io/",
+      "papers": [
+        ["DIOR", "Historical benchmark lineage comparison"]
+      ]
+    },
+    {
+      "name": "LAE-1M (Open-Vocabulary Aerial Corpus)",
+      "category": "Oriented Detection Benchmarks",
+      "description": "Million-instance open-vocabulary remote sensing object detection dataset spanning over 1,600 fine-grained categories to pretrain and evaluate open-world geospatial detectors.",
+      "modality": "Multi-Source Satellite & Aerial Optical RGB",
+      "resolution": "Multi-resolution 0.1–30 m",
+      "numberOfImages": 100000,
+      "classes": ["1,600+ open-vocabulary geospatial categories"],
+      "annotationType": "Open-vocabulary category-aligned bounding boxes",
+      "geographicCoverage": "Global multi-sensor aerial & satellite corpus",
+      "officialSource": "https://github.com/jaychempan/LAE-DINO",
+      "papers": [
+        ["LAE-DINO", "Introducing publication"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "DOTA-v1.0 & v2.0 • Oriented Object Detection",
+      "task": "Arbitrary-oriented aerial detection",
+      "description": "De-facto international benchmark evaluating rotated bounding-box detection accuracy across multi-scale scenes, densely packed vehicles, and extreme-aspect-ratio bridges and harbors.",
+      "evaluationProtocol": "Evaluate single-scale and multi-scale (MS) rotated mAP@0.5 via the official DOTA evaluation server on held-out test splits.",
+      "metrics": ["mAP@0.5 (OBB)", "mAP@0.5:0.95", "Per-class AP"],
+      "officialUrl": "https://captain-whu.github.io/DOTA/",
+      "datasets": ["DOTA (v1.0 / v1.5 / v2.0)"],
+      "papers": ["DOTA", "DOTA-v2.0", "RoI Transformer", "S2A-Net", "ReDet", "Oriented R-CNN", "GWD", "KLD", "LSKNet", "PKINet"]
+    },
+    {
+      "name": "DIOR-R • Large-Scale Optical OBB",
+      "task": "Arbitrary-oriented optical detection",
+      "description": "Standard 20-class satellite oriented object detection benchmark testing generalization across seasonal lighting, cloud cover, and diverse imaging sensors.",
+      "evaluationProtocol": "Train on official trainval split (11,725 images) and report rotated mAP@0.5 on 11,738 test images under VOC 07/12 AP protocol.",
+      "metrics": ["mAP@0.5", "mAP@0.75"],
+      "officialUrl": "https://gcheng-nwpu.github.io/",
+      "datasets": ["DIOR & DIOR-R"],
+      "papers": ["DIOR", "DIOR-R", "Oriented R-CNN", "ARS-DETR", "H2RBox-v2", "PKINet"]
+    },
+    {
+      "name": "FAIR1M • Fine-Grained Oriented Recognition",
+      "task": "Fine-grained remote sensing detection",
+      "description": "Challenging 37-subcategory fine-grained recognition benchmark distinguishing individual aircraft models (Boeing/Airbus) and maritime vessel types under rotated orientations.",
+      "evaluationProtocol": "Submit rotated detections to the official Gaofen FAIR1M evaluation server and report macro mAP across 34 fine-grained categories.",
+      "metrics": ["mAP@0.5", "Fine-grained AP"],
+      "officialUrl": "https://www.gaofen-challenge.com/benchmark",
+      "datasets": ["FAIR1M"],
+      "papers": ["FAIR1M", "LSKNet", "PKINet"]
+    },
+    {
+      "name": "HRSC2016 • High-Aspect-Ratio Ship OBB",
+      "task": "Oriented maritime detection",
+      "description": "Canonical high-aspect-ratio rotated ship detection benchmark sensitively exposing angle boundary discontinuity and feature misalignment errors.",
+      "evaluationProtocol": "Train on 617 trainval images and evaluate rotated mAP (VOC 2007 and VOC 2012 metrics) on 444 test images.",
+      "metrics": ["mAP (07)", "mAP (12)"],
+      "officialUrl": "https://sites.google.com/site/hrsc2016/",
+      "datasets": ["HRSC2016"],
+      "papers": ["RoI Transformer", "S2A-Net", "ReDet", "R3Det", "Oriented R-CNN", "Oriented RepPoints"]
+    },
+    {
+      "name": "AI-TOD & SODA-A • Aerial Tiny Object Detection",
+      "task": "Tiny & small object detection",
+      "description": "Specialized small-object protocols measuring detection degradation on sub-16px targets using scale-stratified AP (vtAP, tAP, sAP) and receptive-field label assignment.",
+      "evaluationProtocol": "Report COCO-style AP alongside very-tiny (2–8 px), tiny (8–16 px), and small (16–32 px) breakdown metrics.",
+      "metrics": ["AP", "AP50", "vtAP", "tAP"],
+      "officialUrl": "https://shaunyuan22.github.io/SODA/",
+      "datasets": ["AI-TOD (v1 & v2)", "SODA-A"],
+      "papers": ["SODA-A", "RFLA", "NWD"]
+    },
+    {
+      "name": "VisDrone-DET • Oblique UAV Urban Detection",
+      "task": "UAV aerial object detection",
+      "description": "Flagship drone-captured urban detection benchmark evaluating crowded multi-scale detection, cluster-region cropping, and high-resolution inference speed.",
+      "evaluationProtocol": "Evaluate COCO AP, AP50, and AP75 on the official VisDrone2019-DET val and test-dev splits.",
+      "metrics": ["AP", "AP50", "AP75", "FPS"],
+      "officialUrl": "https://github.com/VisDrone/VisDrone-Dataset",
+      "datasets": ["VisDrone-DET"],
+      "papers": ["VisDrone", "ClusDet", "QueryDet"]
+    },
+    {
+      "name": "DroneVehicle • RGB-IR Cross-Modal Detection",
+      "task": "RGB-Infrared multimodal detection",
+      "description": "Day-and-night paired RGB + Thermal Infrared oriented vehicle detection benchmark measuring illumination-invariant cross-modal feature alignment.",
+      "evaluationProtocol": "Train on 17,990 paired RGB-IR frames and report rotated mAP@0.5 on the 8,980-pair test set.",
+      "metrics": ["mAP@0.5 (OBB)", "Night AP"],
+      "officialUrl": "https://github.com/VisDrone/DroneVehicle",
+      "datasets": ["DroneVehicle", "VEDAI"],
+      "papers": ["DroneVehicle", "C2Former"]
+    },
+    {
+      "name": "SSDD & HRSID • All-Weather SAR Ship Detection",
+      "task": "SAR object detection",
+      "description": "Standard SAR maritime detection protocols measuring speckle robustness and inshore vs. offshore false-alarm suppression across multi-polarization SAR sensors.",
+      "evaluationProtocol": "Evaluate AP50, AP75, and inshore/offshore breakdown on the official SSDD and HRSID splits.",
+      "metrics": ["AP50", "AP", "Inshore AP", "Offshore AP"],
+      "officialUrl": "https://github.com/chaozhong2010/HRSID",
+      "datasets": ["HRSID", "SSDD (Official Release)"],
+      "papers": ["HRSID", "SSDD"]
+    },
+    {
+      "name": "Weakly- & Point-Supervised OBB Protocol",
+      "task": "Label-efficient oriented detection",
+      "description": "Measures oriented detection accuracy when training solely with cheap horizontal boxes (HBB) or single center points instead of costly rotated polygon labels.",
+      "evaluationProtocol": "Train with HBB-only or single-point labels on DOTA and DIOR-R while evaluating full rotated OBB mAP@0.5 on ground-truth oriented test boxes.",
+      "metrics": ["OBB mAP@0.5", "Gap to Fully-Supervised"],
+      "officialUrl": "https://github.com/yangxue0827/h2rbox-v2",
+      "datasets": ["DOTA (v1.0 / v1.5 / v2.0)", "DIOR & DIOR-R"],
+      "papers": ["H2RBox", "H2RBox-v2", "Point2RBox", "SOOD"]
+    },
+    {
+      "name": "Open-Vocabulary Aerial Detection Suite",
+      "task": "Open-vocabulary remote sensing detection",
+      "description": "Evaluates zero-shot and novel-category aerial detection by holding out unseen geospatial classes and measuring generalization via vision–language alignment.",
+      "evaluationProtocol": "Report base-category AP, novel-category AP50, and zero-shot cross-dataset mAP on DIOR, DOTA, and LAE benchmarks.",
+      "metrics": ["Novel AP50", "Base AP50", "Zero-Shot mAP"],
+      "officialUrl": "https://github.com/jaychempan/LAE-DINO",
+      "datasets": ["LAE-1M (Open-Vocabulary Aerial Corpus)", "DIOR & DIOR-R", "DOTA (v1.0 / v1.5 / v2.0)"],
+      "papers": ["CastDet", "LAE-DINO"]
+    }
+  ],
+  "relations": [
+    { "source": "DOTA-v2.0", "target": "DOTA", "relationType": "EXTENDS", "evidence": "Expands DOTA from 2,806 images (15 classes) to 11,268 images and 1.79M oriented instances across 18 classes with comprehensive benchmark analysis.", "evidenceSource": "DOTA-v2.0 (TPAMI 2021)" },
+    { "source": "RoI Transformer", "target": "DOTA", "relationType": "BENCHMARKS", "evidence": "Introduces spatial RRoI Learner and RRoI Warping to transform horizontal proposals into rotated RoIs on DOTA and HRSC2016.", "evidenceSource": "RoI Transformer (CVPR 2019)" },
+    { "source": "Oriented R-CNN", "target": "RoI Transformer", "relationType": "IMPROVES", "evidence": "Replaces multi-stage RoI Transformer with a simple, fast Oriented RPN predicting midpoint offsets directly with higher accuracy and speed.", "evidenceSource": "Oriented R-CNN (ICCV 2021)" },
+    { "source": "ReDet", "target": "RoI Transformer", "relationType": "EXTENDS", "evidence": "Integrates rotation-equivariant networks and Rotation-invariant RoI Align (RiRoI Align) into the RoI Transformer framework.", "evidenceSource": "ReDet (CVPR 2021)" },
+    { "source": "S2A-Net", "target": "R3Det", "relationType": "IMPROVES", "evidence": "Introduces Alignment Convolution (AlignConv) and Active Rotating Filters to resolve feature misalignment in single-stage rotated detectors.", "evidenceSource": "S2A-Net (IEEE TGRS 2022)" },
+    { "source": "R3Det", "target": "SCRDet", "relationType": "EXTENDS", "evidence": "Extends refined rotated detection with a Feature Refinement Module (FRM) that re-encodes bounding-box positional information for single-stage speed.", "evidenceSource": "R3Det (AAAI 2021)" },
+    { "source": "Gliding Vertex", "target": "DOTA", "relationType": "IMPROVES", "evidence": "Avoids angle periodicity discontinuity by regressing four vertex gliding offsets along horizontal bounding box edges.", "evidenceSource": "Gliding Vertex (TPAMI 2021)" },
+    { "source": "CSL", "target": "SCRDet", "relationType": "IMPROVES", "evidence": "Formulates angle prediction as circular smooth classification rather than regression, fundamentally eliminating boundary discontinuity.", "evidenceSource": "CSL (ECCV 2020)" },
+    { "source": "GWD", "target": "CSL", "relationType": "IMPROVES", "evidence": "Models rotated boxes as 2D Gaussian distributions and optimizes differentiable Wasserstein distance, unifying regression loss with SkewIoU.", "evidenceSource": "GWD (ICML 2021)" },
+    { "source": "KLD", "target": "GWD", "relationType": "EXTENDS", "evidence": "Replaces Wasserstein distance with scale-invariant Kullback-Leibler Divergence over Gaussian boxes, boosting high-aspect-ratio precision.", "evidenceSource": "KLD (NeurIPS 2021)" },
+    { "source": "KFIoU", "target": "KLD", "relationType": "EXTENDS", "evidence": "Uses Kalman Filter Gaussian multiplication to approximate SkewIoU differentiably with fewer hyperparameters than GWD/KLD.", "evidenceSource": "KFIoU (ICLR 2023)" },
+    { "source": "PSC", "target": "CSL", "relationType": "IMPROVES", "evidence": "Maps rotation periodicity to continuous phase-shifting codes, eliminating quantization errors of discrete circular angle classification.", "evidenceSource": "PSC (CVPR 2023)" },
+    { "source": "Oriented RepPoints", "target": "S2A-Net", "relationType": "IMPROVES", "evidence": "Replaces rigid rotated anchors with adaptive point-set representations and quality assessment for arbitrary-oriented aerial objects.", "evidenceSource": "Oriented RepPoints (CVPR 2022)" },
+    { "source": "LSKNet", "target": "Oriented R-CNN", "relationType": "IMPROVES", "evidence": "Designs a dynamic Large Selective Kernel remote sensing backbone that adapts spatial receptive fields to surrounding geospatial context.", "evidenceSource": "LSKNet (ICCV 2023)" },
+    { "source": "PKINet", "target": "LSKNet", "relationType": "IMPROVES", "evidence": "Replaces dilated large kernels with multi-scale parallel inception depthwise convolutions and Context Anchor Attention for long-range context.", "evidenceSource": "PKINet (CVPR 2024)" },
+    { "source": "DIOR-R", "target": "DIOR", "relationType": "EXTENDS", "evidence": "Annotates oriented bounding boxes for all 192,518 DIOR instances and introduces an Anchor-Free Oriented Proposal Generator (AOPG).", "evidenceSource": "DIOR-R (IEEE TGRS 2022)" },
+    { "source": "FAIR1M", "target": "DOTA-v2.0", "relationType": "EXTENDS", "evidence": "Advances aerial oriented detection from coarse object categories to 37 fine-grained aircraft, ship, and vehicle subcategories across 1M+ instances.", "evidenceSource": "FAIR1M (ISPRS JPRS 2022)" },
+    { "source": "AO2-DETR", "target": "Oriented R-CNN", "relationType": "EXTENDS", "evidence": "Adapts end-to-end DETR queries to arbitrary-oriented remote sensing detection with oriented proposal generation and refinement.", "evidenceSource": "AO2-DETR (IEEE TCSVT 2023)" },
+    { "source": "ARS-DETR", "target": "AO2-DETR", "relationType": "IMPROVES", "evidence": "Introduces Aspect Ratio-Sensitive angle classification and rotated deformable attention for end-to-end oriented Transformer detection.", "evidenceSource": "ARS-DETR (IEEE TGRS 2024)" },
+    { "source": "H2RBox", "target": "Oriented R-CNN", "relationType": "EXTENDS", "evidence": "Learns oriented object detectors solely from horizontal box labels via self-supervised view-consistency across rotated image pairs.", "evidenceSource": "H2RBox (ICLR 2023)" },
+    { "source": "H2RBox-v2", "target": "H2RBox", "relationType": "IMPROVES", "evidence": "Exploits intrinsic reflection symmetry of aerial objects to learn angle directly without dual-view transformation overhead, matching fully supervised OBB accuracy.", "evidenceSource": "H2RBox-v2 (NeurIPS 2023)" },
+    { "source": "Point2RBox", "target": "H2RBox-v2", "relationType": "EXTENDS", "evidence": "Pushes weak supervision further from horizontal boxes to single-point annotations by combining synthetic visual patterns with symmetry learning.", "evidenceSource": "Point2RBox (CVPR 2024)" },
+    { "source": "SOOD", "target": "Oriented R-CNN", "relationType": "EXTENDS", "evidence": "Constructs an end-to-end semi-supervised oriented detector with orientation-aware consistency and global layout regularization.", "evidenceSource": "SOOD (CVPR 2023)" },
+    { "source": "NWD", "target": "RFLA", "relationType": "SAME_FAMILY", "evidence": "Both model tiny aerial bounding boxes as 2D Gaussian distributions to overcome IoU's extreme sensitivity to sub-pixel shifts on AI-TOD.", "evidenceSource": "NWD (ISPRS JPRS 2022)" },
+    { "source": "QueryDet", "target": "ClusDet", "relationType": "IMPROVES", "evidence": "Replaces two-stage cluster cropping with end-to-end cascaded sparse query convolution to accelerate high-resolution small object detection.", "evidenceSource": "QueryDet (CVPR 2022)" },
+    { "source": "C2Former", "target": "DroneVehicle", "relationType": "IMPROVES", "evidence": "Resolves spatial misalignment and modality imbalance in RGB-Infrared vehicle detection via inter-modality cross-attention.", "evidenceSource": "C2Former (IEEE TGRS 2024)" },
+    { "source": "HRSID", "target": "SSDD", "relationType": "EXTENDS", "evidence": "Scales SAR ship benchmarking from 1,160 to 5,604 high-resolution scenes with sub-meter TerraSAR-X imagery and instance masks.", "evidenceSource": "HRSID (2020)" },
+    { "source": "LAE-DINO", "target": "CastDet", "relationType": "EXTENDS", "evidence": "Scales open-vocabulary aerial detection to a 1M-instance multi-source corpus (LAE-1M) with dynamic vocabulary construction and visual-guided text prompts.", "evidenceSource": "LAE-DINO (CVPR 2025)" }
+  ]
+}

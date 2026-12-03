@@ -27,11 +27,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Harvest latest verified papers (Remote Sensing + Time Series across official venues)
+      - name: Harvest latest verified papers across all active domains (Remote Sensing Suite + Time Series)
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
-          node scripts/harvest-corpus.mjs
+          node scripts/sweep-rs-seg-venues.mjs
+          node scripts/sweep-rsod-venues.mjs
+          node scripts/sweep-rsvlm-venues.mjs
+          node scripts/sweep-hsi-venues.mjs
+          node scripts/sweep-rsrf-venues.mjs
           node scripts/sweep-tsf-venues.mjs
 
       - name: Harvest verified institutional affiliations

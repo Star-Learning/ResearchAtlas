@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import type { Direction, Relation } from '@/lib/types';
 import type { EnrichedPaper } from '@/lib/open-atlas';
+import { getDomainEntry, type DomainEraBand } from '@/lib/domains';
+import { useOpenAtlas } from '@/components/layout/open-context';
 import { useLocale } from '@/components/shared/Language';
 import { colorAt, short } from '@/lib/visualization/model';
 
@@ -55,43 +57,24 @@ interface KnowledgeObservatoryProps {
   wrapText: (text: string, limit: number) => string[];
 }
 
-const STRATA = [
-  { key: 'cnn', label: 'CNN Foundation Era', color: '#38bdf8', x: 112 },
-  { key: 'attention', label: 'Multi-scale & Attention', color: '#a78bfa', x: 294 },
-  { key: 'transformer', label: 'Transformer Wave', color: '#2dd4bf', x: 476 },
-  { key: 'foundation', label: 'Foundation Models & VLMs', color: '#f472b6', x: 658 },
-] as const;
+const STRATA_X = [112, 294, 476, 658] as const;
 
 const EDGE_COLORS: Record<string, string> = {
   EXTENDS: '#38bdf8',
+  IMPROVES: '#34d399',
   INSPIRED_BY: '#a78bfa',
+  OUTPERFORMS: '#fb923c',
   COMPARES_WITH: '#fbbf24',
+  BENCHMARKS: '#22d3ee',
   SAME_FAMILY: '#2dd4bf',
   RELATED_TO: '#f472b6',
   CITES: '#60a5fa',
 };
 
-function classifyStratum(p: EnrichedPaper): (typeof STRATA)[number]['key'] {
+function classifyStratum(p: EnrichedPaper, eras: DomainEraBand[]): string {
   const yr = p.publicationYear || 2020;
-  const txt = [p.title, p.shortTitle, ...(p.keywords || [])].filter(Boolean).join(' ');
-  if (
-    yr >= 2021 &&
-    /foundation|masked autoencoder|\bsam\b|promptable|open[- ]vocabulary|vision[- ]language|referring|zero[- ]shot|satmae|spectralgpt|ringmo|scale-mae|remoteclip|skysense|prithvi|crossearth/i.test(
-      txt,
-    )
-  ) {
-    return 'foundation';
-  }
-  if (
-    yr >= 2020 &&
-    /transformer|swin|mamba|state space|\bvit\b|setr|segformer|unetformer|\bbit\b/i.test(txt)
-  ) {
-    return 'transformer';
-  }
-  if (/attention|multi[- ]scale|pyramid|boundary|domain adaptation|contrastive|siamese|fusion|pspnet|deeplab/i.test(txt)) {
-    return 'attention';
-  }
-  return 'cnn';
+  const idx = eras.findIndex((e, i) => yr >= e.start && (yr < e.end || i === eras.length - 1));
+  return `era-${idx >= 0 ? idx : 0}`;
 }
 
 function describeArc(cx: number, cy: number, r: number, startDeg: number, endDeg: number): string {
@@ -120,6 +103,18 @@ export function KnowledgeObservatory({
   wrapText,
 }: KnowledgeObservatoryProps) {
   const { t, term, number: formatNumber } = useLocale();
+  const { domainSlug } = useOpenAtlas();
+  const domainEntry = getDomainEntry(domainSlug);
+  const strata = useMemo(
+    () =>
+      domainEntry.eras.slice(0, 4).map((e, i) => ({
+        key: `era-${i}`,
+        label: e.label,
+        color: e.color,
+        x: STRATA_X[i] ?? 112 + i * 182,
+      })),
+    [domainEntry],
+  );
   const [lens, setLens] = useState<GraphLens>('constellation');
   const [hoveredNodeId, setHoveredNodeId] = useState('');
 
@@ -143,7 +138,7 @@ export function KnowledgeObservatory({
     }
 
     const buckets = new Map<string, EnrichedPaper[]>();
-    for (const s of STRATA) buckets.set(s.key, []);
+    for (const s of strata) buckets.set(s.key, []);
 
     const sorted = [...scope].sort((a, b) => {
       const scoreA = (techDegree.get(a.id) || 0) * 180 + Math.log10((a.citationCount || 1) + 1) * 260 + (a.isCcfA ? 90 : 0);
@@ -152,7 +147,7 @@ export function KnowledgeObservatory({
     });
 
     for (const p of sorted) {
-      const key = classifyStratum(p);
+      const key = classifyStratum(p, domainEntry.eras);
       const list = buckets.get(key)!;
       if (list.length < 6) list.push(p);
     }
@@ -167,7 +162,7 @@ export function KnowledgeObservatory({
     }> = [];
     const posMap = new Map<string, { x: number; y: number; color: string }>();
 
-    STRATA.forEach((st) => {
+    strata.forEach((st) => {
       const list = (buckets.get(st.key) || []).sort(
         (a, b) => (a.publicationYear || 2020) - (b.publicationYear || 2020),
       );
@@ -214,7 +209,7 @@ export function KnowledgeObservatory({
       });
 
     return { nodes, edges };
-  }, [timelinePapers, baseFiltered, relations, cy]);
+  }, [timelinePapers, baseFiltered, relations, cy, strata, domainEntry.eras]);
 
   const activeLineageNeighbors = useMemo(() => {
     if (!hoveredNodeId) return new Set<string>();
@@ -766,7 +761,7 @@ export function KnowledgeObservatory({
             <rect width={cw} height={ch} fill="url(#lg-grid)" />
 
             {/* 4 Paradigm Strata Columns */}
-            {STRATA.map((st, idx) => {
+            {strata.map((st, idx) => {
               const colX = 24 + idx * 182;
               return (
                 <g key={st.key}>

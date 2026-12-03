@@ -1,0 +1,278 @@
+{
+  "datasets": [
+    {
+      "name": "PanCollection (WorldView-3 / QB / GF-2)",
+      "category": "Pansharpening & Fusion Benchmarks",
+      "description": "Standardized deep pansharpening benchmark suite unifying reduced-resolution and full-resolution PAN/MS pairs from WorldView-3 (8-band), QuickBird (4-band), and GaoFen-2 (4-band) satellites.",
+      "modality": "Co-registered PAN + 4/8-band Multispectral Satellite",
+      "resolution": "0.3–1.0 m PAN / 1.2–4.0 m MS",
+      "numberOfImages": 12580,
+      "classes": ["WorldView-3 (8-band)", "QuickBird (4-band)", "GaoFen-2 (4-band)", "WorldView-2"],
+      "annotationType": "Paired PAN, LRMS, and Wald-protocol HRMS reference cubes",
+      "geographicCoverage": "Global urban, coastal, and agricultural satellite strips",
+      "officialSource": "https://github.com/liangjiandeng/PanCollection",
+      "papers": [
+        ["PanCollection", "Introducing benchmark & open library"],
+        ["PNN", "Foundational CNN pansharpening baseline"],
+        ["PanNet", "High-frequency residual pansharpening baseline"],
+        ["FusionNet", "Detail-injection residual network benchmark"],
+        ["LagConv", "Local-context adaptive convolution evaluation"],
+        ["PanDiff", "Diffusion pansharpening evaluation"]
+      ]
+    },
+    {
+      "name": "SEN12MS-CR (Optical–SAR Cloud Removal)",
+      "category": "Cloud Removal & Dehazing Benchmarks",
+      "description": "Global all-season multimodal cloud removal dataset pairing 122,218 triplets of cloudy Sentinel-2 optical, cloud-free Sentinel-2 reference, and co-registered Sentinel-1 SAR patches.",
+      "modality": "Cloudy Sentinel-2 + Clean Sentinel-2 + Sentinel-1 SAR",
+      "resolution": "10 m (256 × 256 px, 13 optical + 2 SAR channels)",
+      "numberOfImages": 122218,
+      "classes": ["Spring", "Summer", "Fall", "Winter (169 global ROIs)"],
+      "annotationType": "Triplet co-registered cloudy/cloud-free S2 + S1 SAR patches",
+      "geographicCoverage": "169 global regions across all continents and 4 seasons",
+      "officialSource": "https://patricktum.github.io/cloud_removal/",
+      "papers": [
+        ["DSen2-CR", "Introducing publication"],
+        ["GLF-CR", "Global-local SAR-guided cloud removal evaluation"],
+        ["UnCRtainTS", "Uncertainty-aware multi-temporal cloud removal benchmark"]
+      ]
+    },
+    {
+      "name": "SEN12MS-CR-TS (Multi-Temporal Cloud Removal)",
+      "category": "Cloud Removal & Dehazing Benchmarks",
+      "description": "Multi-temporal extension of SEN12MS-CR providing 30-step annual time series of paired Sentinel-1 SAR and cloudy/clean Sentinel-2 optical observations for spatio-temporal cloud reconstruction.",
+      "modality": "Multi-Temporal Sentinel-2 + Sentinel-1 Time Series",
+      "resolution": "10 m (30 temporal observations per ROI)",
+      "numberOfImages": 15578,
+      "classes": ["Multi-date optical + SAR sequences across 53 global ROIs"],
+      "annotationType": "Co-registered multi-temporal sequences with cloud probability masks",
+      "geographicCoverage": "53 global regions across all continents",
+      "officialSource": "https://patricktum.github.io/cloud_removal/",
+      "papers": [
+        ["UnCRtainTS", "Introducing publication & uncertainty protocol"]
+      ]
+    },
+    {
+      "name": "PROBA-V Multi-Image Super-Resolution (ESA)",
+      "category": "RS Super-Resolution Benchmarks",
+      "description": "European Space Agency benchmark of 1,450 real multi-temporal satellite scenes containing 9–30 low-resolution (300 m) frames paired with high-resolution (100 m) ground-truth captures.",
+      "modality": "Multi-Frame Satellite RED & NIR (PROBA-V)",
+      "resolution": "300 m LR → 100 m HR (3× real satellite MISR)",
+      "numberOfImages": 1450,
+      "classes": ["RED band (748 scenes)", "NIR band (702 scenes)"],
+      "annotationType": "Real multi-date LR stacks + HR target + clearance masks",
+      "geographicCoverage": "74 globally distributed Earth regions",
+      "officialSource": "https://kelvins.esa.int/proba-v-super-resolution/",
+      "papers": [
+        ["HighRes-net", "Recursive multi-frame satellite SR benchmark"],
+        ["RAMS", "3D residual attention MISR evaluation"],
+        ["TR-MISR", "Transformer multi-image SR benchmark"]
+      ]
+    },
+    {
+      "name": "WorldStrat & SEN2VENµS (Real Cross-Sensor SR)",
+      "category": "RS Super-Resolution Benchmarks",
+      "description": "Real-world cross-satellite super-resolution datasets pairing 10 m Sentinel-2 observations directly with 1.5–5 m SPOT-6/7 and VENµS high-resolution optical targets without synthetic downsampling.",
+      "modality": "Paired Sentinel-2 (10 m) ↔ SPOT-6/7 (1.5 m) & VENµS (5 m)",
+      "resolution": "10 m → 1.5 m / 5 m real paired imagery",
+      "numberOfImages": 10000,
+      "classes": ["Multi-temporal Sentinel-2 + VHR SPOT/VENµS ground truth"],
+      "annotationType": "Real cross-sensor aligned LR–HR satellite pairs",
+      "geographicCoverage": "Global humanitarian, agricultural & urban AOIs",
+      "officialSource": "https://worldstrat.github.io/",
+      "papers": [
+        ["WorldStrat", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "AID & UCMerced SR Benchmarks",
+      "category": "RS Super-Resolution Benchmarks",
+      "description": "Standard optical remote sensing single-image super-resolution benchmarks evaluating 2×, 4×, and 8× spatial detail recovery across complex aerial textures and man-made structures.",
+      "modality": "Aerial & Satellite Optical RGB",
+      "resolution": "0.3–8 m (256–600 px)",
+      "numberOfImages": 12100,
+      "classes": ["30 AID aerial scenes + 21 UCMerced land-use scenes"],
+      "annotationType": "Paired bicubic & real-degradation LR–HR evaluation splits",
+      "geographicCoverage": "Global aerial & USGS urban orthophotos",
+      "officialSource": "https://captain-whu.github.io/AID/",
+      "papers": [
+        ["LGCNet", "Early local-global CNN RS super-resolution benchmark"],
+        ["TransENet", "Multi-stage Transformer RS-SR evaluation"],
+        ["EDiffSR", "Efficient diffusion RS super-resolution benchmark"]
+      ]
+    },
+    {
+      "name": "RICE (Remote Sensing Image Cloud Removing)",
+      "category": "Cloud Removal & Dehazing Benchmarks",
+      "description": "Paired thin-cloud (RICE1) and thick-cloud (RICE2) optical satellite cloud removal benchmarks collected from Google Earth and Landsat-8 OLI/TIRS scenes.",
+      "modality": "Paired Optical RGB / Landsat-8 Cloudy & Clean Imagery",
+      "resolution": "512 × 512 px paired scenes",
+      "numberOfImages": 1236,
+      "classes": ["RICE1 (500 thin-cloud pairs)", "RICE2 (736 thick-cloud + mask pairs)"],
+      "annotationType": "Cloudy image, cloud mask, and cloud-free ground truth",
+      "geographicCoverage": "Multi-region Google Earth & Landsat-8 captures",
+      "officialSource": "https://github.com/BUPTLdy/RICE_DATASET",
+      "papers": [
+        ["Spa-GAN", "Spatial attention GAN cloud removal benchmark"]
+      ]
+    },
+    {
+      "name": "QXS-SAROPT & SEN1-2 (SAR-to-Optical Translation)",
+      "category": "Registration & SAR Translation Benchmarks",
+      "description": "Large-scale co-registered Sentinel-1 / GaoFen-3 SAR and optical image pair archives serving as the primary benchmarks for SAR-to-optical translation and cross-modal feature matching.",
+      "modality": "Co-registered SAR + Optical RGB",
+      "resolution": "1 m (QXS-SAROPT) & 10 m (SEN1-2)",
+      "numberOfImages": 282384,
+      "classes": ["SEN1-2 (282K pairs across 4 seasons)", "QXS-SAROPT (20K 1m high-res pairs)"],
+      "annotationType": "Aligned SAR–Optical patches across urban, port, and rural scenes",
+      "geographicCoverage": "Global Sentinel scenes & 3 coastal port cities",
+      "officialSource": "https://mediatum.ub.tum.de/1436631",
+      "papers": [
+        ["SEN1-2", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "OSDataset & Whu-OPT-SAR Registration",
+      "category": "Registration & SAR Translation Benchmarks",
+      "description": "High-resolution co-registered Optical and GaoFen-3 SAR patch benchmarks with exact ground-truth tie-points evaluating cross-modal template matching and feature descriptors.",
+      "modality": "GaoFen-3 SAR (1 m) + Google Earth Optical RGB (1 m)",
+      "resolution": "1 m (256 × 256 / 512 × 512 px)",
+      "numberOfImages": 10692,
+      "classes": ["Urban, airport, harbor, agricultural & mountain cross-modal pairs"],
+      "annotationType": "Pixel-aligned Optical–SAR pairs with geometric displacement ground truth",
+      "geographicCoverage": "Multiple cities across China",
+      "officialSource": "https://github.com/yeyuanxin110/RIFT",
+      "papers": [
+        ["RIFT", "Radiation-invariant multimodal matching benchmark"],
+        ["CFOG", "Dense channel-feature multimodal matching benchmark"]
+      ]
+    },
+    {
+      "name": "TerraSAR-X / Sentinel-1 SAR Despeckling Suite",
+      "category": "Registration & SAR Translation Benchmarks",
+      "description": "Multi-temporal averaged single-look and multi-look SAR benchmark scenes used to evaluate speckle suppression (ENL) alongside edge and point-target preservation without clean ground truth.",
+      "modality": "Single-Look Complex / Amplitude SAR (TerraSAR-X, Sentinel-1, Cosmo-SkyMed)",
+      "resolution": "1–10 m",
+      "numberOfImages": 500,
+      "classes": ["Single-look speckle", "Multi-look temporal reference", "Urban/forest/water"],
+      "annotationType": "Synthetic speckle-corrupted & real multi-temporal averaged SAR stacks",
+      "geographicCoverage": "European & Asian test strips",
+      "officialSource": "https://github.com/diegovalsesia/speckle2void",
+      "papers": [
+        ["SAR-CNN", "Supervised residual SAR despeckling benchmark"],
+        ["SAR2SAR", "Self-supervised multi-temporal despeckling benchmark"],
+        ["MERLIN", "Single-image complex SAR self-supervised despeckling"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "PanCollection • Reduced- & Full-Resolution Pansharpening",
+      "task": "Satellite pansharpening",
+      "description": "Authoritative dual-scale benchmark measuring both Wald's reduced-resolution fidelity (PSNR/SAM/ERGAS/Q2n) and no-reference full-resolution consistency (D_λ, D_s, HQNR).",
+      "evaluationProtocol": "Train and evaluate on standardized WorldView-3, QuickBird, and GaoFen-2 splits under both reduced-resolution and full-resolution protocols.",
+      "metrics": ["SAM", "ERGAS", "Q2n / Q8", "HQNR", "D_λ", "D_s"],
+      "officialUrl": "https://github.com/liangjiandeng/PanCollection",
+      "datasets": ["PanCollection (WorldView-3 / QB / GF-2)"],
+      "papers": ["PanCollection", "PNN", "PanNet", "FusionNet", "LagConv", "PanDiff"]
+    },
+    {
+      "name": "SEN12MS-CR • SAR-Guided Optical Cloud Removal",
+      "task": "Multimodal thick-cloud reconstruction",
+      "description": "Global all-season benchmark measuring how accurately optical + SAR fusion networks reconstruct surface reflectance beneath dense cloud cover.",
+      "evaluationProtocol": "Evaluate across all 13 Sentinel-2 bands on official held-out global regions reporting PSNR, SSIM, MAE, and Spectral Angle Mapper (SAM).",
+      "metrics": ["PSNR", "SSIM", "MAE", "SAM"],
+      "officialUrl": "https://patricktum.github.io/cloud_removal/",
+      "datasets": ["SEN12MS-CR (Optical–SAR Cloud Removal)", "SEN12MS-CR-TS (Multi-Temporal Cloud Removal)"],
+      "papers": ["DSen2-CR", "GLF-CR", "UnCRtainTS"]
+    },
+    {
+      "name": "ESA PROBA-V • Multi-Image Satellite Super-Resolution",
+      "task": "Multi-frame satellite super-resolution",
+      "description": "Official European Space Agency benchmark measuring 3× real multi-temporal satellite super-resolution normalized against baseline cPSNR under cloud-clearance masks.",
+      "evaluationProtocol": "Register and fuse 9–30 low-resolution frames into a single 3× HR scene; evaluate brightness- and shift-invariant cPSNR and cSSIM.",
+      "metrics": ["cPSNR", "cSSIM", "Normalized Score"],
+      "officialUrl": "https://kelvins.esa.int/proba-v-super-resolution/",
+      "datasets": ["PROBA-V Multi-Image Super-Resolution (ESA)"],
+      "papers": ["HighRes-net", "RAMS", "TR-MISR"]
+    },
+    {
+      "name": "Real-World Cross-Satellite Super-Resolution (WorldStrat)",
+      "task": "Cross-sensor real super-resolution",
+      "description": "Measures real-world Sentinel-2 (10 m) → SPOT-6/7 (1.5 m) super-resolution accuracy without artificial bicubic degradation assumptions.",
+      "evaluationProtocol": "Evaluate perceptual and fidelity metrics (PSNR, SSIM, LPIPS) on geographically disjoint real Sentinel-2 / SPOT test pairs.",
+      "metrics": ["PSNR", "SSIM", "LPIPS", "FID"],
+      "officialUrl": "https://worldstrat.github.io/",
+      "datasets": ["WorldStrat & SEN2VENµS (Real Cross-Sensor SR)"],
+      "papers": ["WorldStrat"]
+    },
+    {
+      "name": "AID & UCMerced • Single-Image RS Super-Resolution",
+      "task": "Optical single-image super-resolution",
+      "description": "Standard 2×/4×/8× single-image aerial super-resolution protocol comparing CNN, Transformer, and diffusion models on fine building edges and road geometry.",
+      "evaluationProtocol": "Report PSNR, SSIM, and LPIPS on RGB channels across official AID and UCMerced test splits.",
+      "metrics": ["PSNR", "SSIM", "LPIPS"],
+      "officialUrl": "https://github.com/yxy-WHU/EDiffSR",
+      "datasets": ["AID & UCMerced SR Benchmarks"],
+      "papers": ["LGCNet", "TransENet", "EDiffSR"]
+    },
+    {
+      "name": "RICE1 & RICE2 • Single-Image Cloud & Haze Removal",
+      "task": "Optical cloud removal & dehazing",
+      "description": "Paired thin-haze and thick-cloud benchmark evaluating spatial attention, GAN, Transformer, and diffusion cloud removal models.",
+      "evaluationProtocol": "Evaluate PSNR and SSIM on held-out 20% test splits of RICE1 (thin cloud) and RICE2 (thick cloud).",
+      "metrics": ["PSNR", "SSIM"],
+      "officialUrl": "https://github.com/BUPTLdy/RICE_DATASET",
+      "datasets": ["RICE (Remote Sensing Image Cloud Removing)"],
+      "papers": ["Spa-GAN"]
+    },
+    {
+      "name": "Self-Supervised & Real SAR Despeckling Protocol",
+      "task": "SAR speckle reduction",
+      "description": "Evaluates speckle suppression smoothness on homogeneous regions (ENL) alongside structural edge preservation (EPD-ROA) and ratio-image whiteness.",
+      "evaluationProtocol": "Report PSNR/SSIM on synthetic multi-look SAR and ENL, EPD-ROA, and ratio-image statistics on real TerraSAR-X / Sentinel-1 strips.",
+      "metrics": ["PSNR", "SSIM", "ENL", "EPD-ROA"],
+      "officialUrl": "https://gitlab.telecom-paris.fr/RING/MERLIN",
+      "datasets": ["TerraSAR-X / Sentinel-1 SAR Despeckling Suite"],
+      "papers": ["SAR-CNN", "SAR2SAR", "MERLIN"]
+    },
+    {
+      "name": "Optical–SAR Multimodal Image Registration Suite",
+      "task": "Multimodal geospatial image matching",
+      "description": "Evaluates cross-modal tie-point accuracy and registration success rate under severe nonlinear radiometric differences, speckle, and rotation.",
+      "evaluationProtocol": "Compute Correct Match Rate (CMR), Root Mean Square Error (RMSE in pixels) against ground-truth control points, and matching runtime.",
+      "metrics": ["CMR (%)", "RMSE (px)", "Number of Correct Matches"],
+      "officialUrl": "https://github.com/yeyuanxin110/RIFT",
+      "datasets": ["OSDataset & Whu-OPT-SAR Registration", "QXS-SAROPT & SEN1-2 (SAR-to-Optical Translation)"],
+      "papers": ["RIFT", "CFOG"]
+    },
+    {
+      "name": "SEN1-2 • All-Weather SAR-to-Optical Translation",
+      "task": "Cross-modal SAR-to-optical synthesis",
+      "description": "Standard benchmark evaluating conditional GAN and diffusion architectures translating radar backscatter into geometrically faithful optical scenes.",
+      "evaluationProtocol": "Evaluate PSNR, SSIM, FID, and LPIPS across seasonal SEN1-2 and high-resolution QXS-SAROPT test pairs.",
+      "metrics": ["PSNR", "SSIM", "FID", "LPIPS"],
+      "officialUrl": "https://mediatum.ub.tum.de/1436631",
+      "datasets": ["QXS-SAROPT & SEN1-2 (SAR-to-Optical Translation)"],
+      "papers": ["SEN1-2"]
+    }
+  ],
+  "relations": [
+    { "source": "PanNet", "target": "PNN", "relationType": "IMPROVES", "evidence": "Injects high-pass filtered spatial details via residual skip connections to preserve spectral fidelity far better than direct mapping in PNN.", "evidenceSource": "PanNet (ICCV 2017)" },
+    { "source": "FusionNet", "target": "PanNet", "relationType": "IMPROVES", "evidence": "Directly injects linear difference details between PAN and upsampled MS into deep residual blocks, unifying traditional MRA/CS theory with CNNs.", "evidenceSource": "FusionNet (IEEE TGRS 2021)" },
+    { "source": "LagConv", "target": "FusionNet", "relationType": "IMPROVES", "evidence": "Replaces static spatial convolution kernels with Local-Context Adaptive Convolution kernels conditioned on local PAN/MS structures.", "evidenceSource": "LagConv (AAAI 2022)" },
+    { "source": "PanDiff", "target": "FusionNet", "relationType": "EXTENDS", "evidence": "Introduces conditional denoising diffusion models for pansharpening to capture rich high-frequency spatial distributions beyond L1/L2 regression.", "evidenceSource": "PanDiff (IEEE TGRS 2023)" },
+    { "source": "PanCollection", "target": "FusionNet", "relationType": "BENCHMARKS", "evidence": "Standardizes WorldView-3, QuickBird, and GaoFen-2 training/testing splits and unified metrics across classical and deep pansharpening methods.", "evidenceSource": "PanCollection (IEEE GRSM 2022)" },
+    { "source": "TransENet", "target": "LGCNet", "relationType": "IMPROVES", "evidence": "Replaces shallow local-global CNN branches with a multi-stage Transformer enhanced network fusing high- and low-level remote sensing SR features.", "evidenceSource": "TransENet (IEEE TGRS 2022)" },
+    { "source": "EDiffSR", "target": "TransENet", "relationType": "IMPROVES", "evidence": "Designs an Efficient Activation Network and Conditional Prior Enhancement diffusion model for realistic remote sensing super-resolution at practical speed.", "evidenceSource": "EDiffSR (IEEE TGRS 2024)" },
+    { "source": "RAMS", "target": "HighRes-net", "relationType": "IMPROVES", "evidence": "Replaces pairwise recursive multi-frame fusion with 3D residual feature attention across temporal PROBA-V stacks.", "evidenceSource": "RAMS (Remote Sensing 2020)" },
+    { "source": "TR-MISR", "target": "RAMS", "relationType": "IMPROVES", "evidence": "Introduces Transformer self-attention across multi-temporal satellite frames to adaptively weight cloud-free sub-pixel shifts.", "evidenceSource": "TR-MISR (IEEE TGRS 2022)" },
+    { "source": "WorldStrat", "target": "HighRes-net", "relationType": "EXTENDS", "evidence": "Moves multi-frame satellite super-resolution from 100 m PROBA-V to real cross-sensor Sentinel-2 (10 m) → SPOT (1.5 m) imagery.", "evidenceSource": "WorldStrat (NeurIPS 2022)" },
+    { "source": "DSen2-CR", "target": "SEN1-2", "relationType": "EXTENDS", "evidence": "Builds the global 122K-triplet SEN12MS-CR dataset and residual deep SAR-optical fusion network for thick-cloud removal.", "evidenceSource": "DSen2-CR (ISPRS JPRS 2020)" },
+    { "source": "GLF-CR", "target": "DSen2-CR", "relationType": "IMPROVES", "evidence": "Combines global self-attention over non-cloudy optical regions with local SAR-guided dynamic filtering to sharpen reconstructed textures.", "evidenceSource": "GLF-CR (ISPRS JPRS 2022)" },
+    { "source": "UnCRtainTS", "target": "DSen2-CR", "relationType": "EXTENDS", "evidence": "Extends single-date SAR-optical cloud removal to multi-temporal attention sequences with calibrated pixel-level aleatoric uncertainty estimation.", "evidenceSource": "UnCRtainTS (CVPRW / TPAMI 2023)" },
+    { "source": "SAR2SAR", "target": "SAR-CNN", "relationType": "IMPROVES", "evidence": "Eliminates the need for synthetic clean ground truth in SAR-CNN by training Noise2Noise despeckling directly on real multi-temporal SAR stacks.", "evidenceSource": "SAR2SAR (IEEE TGRS 2021)" },
+    { "source": "MERLIN", "target": "SAR2SAR", "relationType": "IMPROVES", "evidence": "Exploits statistical independence between real and imaginary components of single-look complex (SLC) SAR to enable single-image self-supervised despeckling.", "evidenceSource": "MERLIN (IEEE TGRS 2022)" },
+    { "source": "RIFT", "target": "CFOG", "relationType": "COMPARES_WITH", "evidence": "Introduces phase-congruency maximum index maps for radiation- and rotation-invariant Optical–SAR matching alongside dense CFOG descriptors.", "evidenceSource": "RIFT (IEEE TIP 2020)" }
+  ]
+}

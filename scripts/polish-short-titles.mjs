@@ -1,29 +1,19 @@
 /**
- * Cleanly format awkward/lowercase/truncated shortTitles in bibliography.json
- * while updating matching source/target keys in bibliography.relations and
- * preserving any shortTitle referenced by resources.json verbatim.
+ * Cleanly format awkward/lowercase/truncated shortTitles across all Research Atlas
+ * domain fixtures while keeping every bibliography.relations endpoint synced and
+ * preserving any shortTitle referenced by each domain's resources.json verbatim.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-const BIB_PATH = path.resolve('prisma/fixtures/bibliography.json');
-const RES_PATH = path.resolve('prisma/fixtures/resources.json');
-
-const bib = JSON.parse(fs.readFileSync(BIB_PATH, 'utf8'));
-const res = JSON.parse(fs.readFileSync(RES_PATH, 'utf8'));
-
-// Collect every shortTitle referenced in resources.json so we NEVER break dataset/benchmark/tech links
-const locked = new Set();
-for (const ds of res.datasets || []) {
-  for (const pair of ds.papers || []) locked.add(pair[0]);
-}
-for (const bm of res.benchmarks || []) {
-  for (const name of bm.papers || []) locked.add(name);
-}
-for (const rel of res.relations || []) {
-  locked.add(rel.source);
-  locked.add(rel.target);
-}
+const DEFAULT_PAIRS = [
+  ['prisma/fixtures/bibliography.json', 'prisma/fixtures/resources.json'],
+  ['prisma/fixtures/tsf-bibliography.json', 'prisma/fixtures/tsf-resources.json'],
+  ['prisma/fixtures/rsod-bibliography.json', 'prisma/fixtures/rsod-resources.json'],
+  ['prisma/fixtures/rsvlm-bibliography.json', 'prisma/fixtures/rsvlm-resources.json'],
+  ['prisma/fixtures/hsi-bibliography.json', 'prisma/fixtures/hsi-resources.json'],
+  ['prisma/fixtures/rsrf-bibliography.json', 'prisma/fixtures/rsrf-resources.json'],
+];
 
 const STOP = new Set([
   'a', 'an', 'the', 'of', 'for', 'in', 'on', 'to', 'with', 'by', 'from',
@@ -31,10 +21,13 @@ const STOP = new Set([
 ]);
 
 const UPPER_KEEP = new Set([
-  'CNN', 'FCN', 'SAR', 'UAV', 'VHR', 'RGB', 'DSM', 'NIR', 'SAM', 'VLM',
-  'CLIP', 'MAE', 'ViT', 'GAN', 'GCN', 'GNN', 'CRF', 'UDA', 'DG', 'RS',
-  'RSIs', 'HSI', 'MSI', 'LiDAR', 'OBIA', 'AI', 'DL', 'ML', '3D', '2D',
-  'SOTA', 'GPU', 'EO', 'GIS', 'NDVI', 'SCD', 'BCD', 'OVSS', 'RRSIS', 'MLLM', 'LLM',
+  'CNN', 'FCN', 'SAR', 'UAV', 'VHR', 'RGB', 'DSM', 'NIR', 'SAM', 'VLM', 'VLMs',
+  'CLIP', 'MAE', 'ViT', 'GAN', 'GCN', 'GNN', 'CRF', 'UDA', 'DG', 'RS', 'RSI',
+  'RSIs', 'HSI', 'HSIs', 'MSI', 'MSIs', 'PAN', 'LiDAR', 'OBIA', 'AI', 'DL', 'ML',
+  '3D', '2D', 'SOTA', 'GPU', 'EO', 'GIS', 'NDVI', 'SCD', 'BCD', 'OVSS', 'RRSIS',
+  'MLLM', 'MLLMs', 'LLM', 'LLMs', 'OBB', 'HBB', 'FPN', 'DETR', 'YOLO', 'R-CNN',
+  'VQA', 'RSVQA', 'RSVG', 'OVD', 'SR', 'SSR', 'LMM', 'GSD', 'SSR', 'SSRN', 'GFM',
+  'PolSAR', 'InSAR', 'NIR', 'TIR', 'IR', 'RGB-T', 'RGB-IR', 'DOTA', 'DIOR', 'FAIR1M',
 ]);
 
 function titleCaseWord(word) {
@@ -43,7 +36,7 @@ function titleCaseWord(word) {
   }
   const clean = word.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
   if (!clean) return word;
-  if (UPPER_KEEP.has(clean.toUpperCase())) {
+  if (UPPER_KEEP.has(clean) || UPPER_KEEP.has(clean.toUpperCase())) {
     return word.replace(clean, UPPER_KEEP.has(clean) ? clean : clean.toUpperCase());
   }
   if (/[A-Z].*[A-Z]/.test(clean) || /[a-z][A-Z]/.test(clean)) return word;
@@ -54,7 +47,6 @@ function makeCleanShortTitle(paper) {
   const title = (paper.title || '').trim();
   if (!title) return paper.shortTitle;
 
-  // 1. Check explicit colon acronym/name prefix like "SatMAE: ..." or "RS-Mamba: ..." (<= 22 chars)
   const colonIdx = title.indexOf(':');
   if (colonIdx > 1 && colonIdx <= 22) {
     const prefix = title.slice(0, colonIdx).trim();
@@ -66,13 +58,16 @@ function makeCleanShortTitle(paper) {
     }
   }
 
-  // 2. Check parenthesized model acronym in title e.g. "(DSIFN)", "(BANet)", "(RS3Mamba)"
   const parenMatch = title.match(/\(([A-Z][A-Za-z0-9\-+]{2,14})\)/);
-  if (parenMatch && !['RGB', 'SAR', 'UAV', 'VHR', 'CNN', 'GIS', 'DEM', 'DSM', 'HSI'].includes(parenMatch[1])) {
+  if (
+    parenMatch &&
+    !['RGB', 'SAR', 'UAV', 'VHR', 'CNN', 'GIS', 'DEM', 'DSM', 'HSI', 'MSI', 'OBB', 'VQA', 'VLM', 'LLM'].includes(
+      parenMatch[1],
+    )
+  ) {
     return parenMatch[1];
   }
 
-  // 3. Build crisp 2–3 word Title-Cased scholarly phrase from meaningful leading words
   const words = title
     .replace(/[:;,()[\]]/g, ' ')
     .split(/\s+/)
@@ -82,7 +77,10 @@ function makeCleanShortTitle(paper) {
   for (const w of words) {
     const low = w.toLowerCase();
     if (STOP.has(low)) continue;
-    if (picked.length === 0 && ['use', 'new', 'novel', 'improved', 'effective', 'efficient', 'accurate', 'method', 'approach'].includes(low)) {
+    if (
+      picked.length === 0 &&
+      ['use', 'new', 'novel', 'improved', 'effective', 'efficient', 'accurate', 'method', 'approach'].includes(low)
+    ) {
       continue;
     }
     picked.push(titleCaseWord(w));
@@ -97,60 +95,93 @@ function makeCleanShortTitle(paper) {
   return out || paper.shortTitle;
 }
 
-const used = new Set(bib.papers.map((p) => p.shortTitle));
-const renameMap = new Map();
-let updated = 0;
+function polishPair(bibRel, resRel) {
+  const bibPath = path.resolve(bibRel);
+  const resPath = path.resolve(resRel);
+  if (!fs.existsSync(bibPath)) return;
 
-for (const p of bib.papers) {
-  const cur = p.shortTitle || '';
-  if (locked.has(cur)) continue;
+  const bib = JSON.parse(fs.readFileSync(bibPath, 'utf8'));
+  const res = fs.existsSync(resPath) ? JSON.parse(fs.readFileSync(resPath, 'utf8')) : {};
 
-  const isAwkward =
-    !cur ||
-    /^[a-z]/.test(cur) ||
-    /\bOf\b|\bWith\b|\bOn\b/.test(cur) ||
-    /-[a-z]/.test(cur) ||
-    cur.length > 24 ||
-    /^(Semantic [Ss]egmentation|Change [Dd]etection|Remote [Ss]ensing)\s*\(\d{4}\)$/.test(cur) ||
-    cur === 'Remote Sensing Image' ||
-    /-\w{1,3}$/.test(cur) ||
-    /^[A-Za-z-]+ [a-z]{1,4}$/.test(cur);
+  const locked = new Set();
+  for (const ds of res.datasets || []) {
+    for (const pair of ds.papers || []) locked.add(pair[0]);
+  }
+  for (const bm of res.benchmarks || []) {
+    for (const name of bm.papers || []) locked.add(name);
+  }
+  for (const rel of res.relations || []) {
+    locked.add(rel.source);
+    locked.add(rel.target);
+  }
 
-  if (!isAwkward) continue;
+  const used = new Set(bib.papers.map((p) => p.shortTitle));
+  const renameMap = new Map();
+  let updated = 0;
 
-  let candidate = makeCleanShortTitle(p);
-  if (!candidate || candidate === cur) continue;
+  for (const p of bib.papers) {
+    const cur = p.shortTitle || '';
+    if (locked.has(cur)) continue;
 
-  // Ensure uniqueness across corpus
-  if (used.has(candidate) && candidate !== cur) {
-    const withYr = `${candidate} (${p.publicationYear || ''})`.trim();
-    if (!used.has(withYr)) {
-      candidate = withYr;
-    } else {
-      continue;
+    const isAwkward =
+      !cur ||
+      /^[a-z]/.test(cur) ||
+      /\bOf\b|\bWith\b|\bOn\b/.test(cur) ||
+      /-[a-z]/.test(cur) ||
+      cur.length > 24 ||
+      /^(Semantic [Ss]egmentation|Change [Dd]etection|Remote [Ss]ensing|Object [Dd]etection|Hyperspectral [Ii]mage)\s*\(\d{4}\)$/.test(
+        cur,
+      ) ||
+      cur === 'Remote Sensing Image' ||
+      /-\w{1,3}$/.test(cur) ||
+      /^[A-Za-z-]+ [a-z]{1,4}$/.test(cur);
+
+    if (!isAwkward) continue;
+
+    let candidate = makeCleanShortTitle(p);
+    if (!candidate || candidate === cur) continue;
+
+    if (used.has(candidate) && candidate !== cur) {
+      const withYr = `${candidate} (${p.publicationYear || ''})`.trim();
+      if (!used.has(withYr)) {
+        candidate = withYr;
+      } else {
+        continue;
+      }
+    }
+
+    used.delete(cur);
+    used.add(candidate);
+    renameMap.set(cur, candidate);
+    p.shortTitle = candidate;
+    updated++;
+  }
+
+  let relUpdated = 0;
+  for (const r of bib.relations || []) {
+    if (renameMap.has(r.source)) {
+      r.source = renameMap.get(r.source);
+      relUpdated++;
+    }
+    if (renameMap.has(r.target)) {
+      r.target = renameMap.get(r.target);
+      relUpdated++;
     }
   }
 
-  used.delete(cur);
-  used.add(candidate);
-  renameMap.set(cur, candidate);
-  p.shortTitle = candidate;
-  updated++;
+  const tmpPath = bibPath + '.tmp';
+  fs.writeFileSync(tmpPath, JSON.stringify(bib, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmpPath, bibPath);
+  console.log(`[polish] ${bibRel}: polished ${updated} shortTitles, synced ${relUpdated} relation endpoints.`);
 }
 
-// Keep all bibliography relations synced with renamed shortTitles
-let relUpdated = 0;
-for (const r of bib.relations || []) {
-  if (renameMap.has(r.source)) {
-    r.source = renameMap.get(r.source);
-    relUpdated++;
-  }
-  if (renameMap.has(r.target)) {
-    r.target = renameMap.get(r.target);
-    relUpdated++;
+const fileArg = process.argv.find((a) => a.startsWith('--file='));
+if (fileArg) {
+  const bib = fileArg.slice('--file='.length);
+  const res = bib.replace('bibliography.json', 'resources.json');
+  polishPair(bib, res);
+} else {
+  for (const [b, r] of DEFAULT_PAIRS) {
+    polishPair(b, r);
   }
 }
-
-fs.writeFileSync(BIB_PATH, JSON.stringify(bib, null, 2) + '\n', 'utf8');
-console.log(`Polished ${updated} shortTitles, synced ${relUpdated} relation endpoints.`);
-console.log('Sample renames:', [...renameMap.entries()].slice(0, 20));

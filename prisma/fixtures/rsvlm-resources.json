@@ -1,0 +1,361 @@
+{
+  "datasets": [
+    {
+      "name": "Million-AID",
+      "category": "Pretraining Corpora & Vision-Language Pairs",
+      "description": "Million-scale aerial scene classification and visual pretraining dataset containing 1,000,848 non-overlapping high-resolution scenes organized in a 51-class hierarchical geospatial taxonomy.",
+      "modality": "High-Resolution Optical Satellite RGB",
+      "resolution": "0.5–153 m (multi-scale)",
+      "numberOfImages": 1000848,
+      "classes": ["agriculture", "commercial", "industrial", "public service", "residential", "transportation", "water", "unutilized land (51 leaf classes)"],
+      "annotationType": "3-level hierarchical scene labels",
+      "geographicCoverage": "Global Google Earth imagery",
+      "officialSource": "https://captain-whu.github.io/DiRS/",
+      "papers": [
+        ["Million-AID", "Introducing publication"],
+        ["RVSA", "MAE pretraining backbone corpus"],
+        ["Scale-MAE", "Scale-aware MAE pretraining evaluation"]
+      ]
+    },
+    {
+      "name": "fMoW (Functional Map of the World)",
+      "category": "Pretraining Corpora & Vision-Language Pairs",
+      "description": "Canonical temporal satellite pretraining benchmark containing over 1 million multi-temporal multispectral and RGB scenes with rich geographic, timestamp, and GSD metadata across 63 categories.",
+      "modality": "Temporal Multispectral & RGB Satellite (WorldView)",
+      "resolution": "0.3–1.6 m with metadata",
+      "numberOfImages": 1047691,
+      "classes": ["63 functional land-use & facility classes"],
+      "annotationType": "Multi-temporal bounding boxes, class labels, GPS, timestamp & GSD metadata",
+      "geographicCoverage": "207 countries globally",
+      "officialSource": "https://github.com/fMoW/dataset",
+      "papers": [
+        ["fMoW", "Introducing publication"],
+        ["GASSL", "Geography-aware self-supervised pretraining"],
+        ["SatMAE", "Temporal & spectral MAE pretraining corpus"],
+        ["Scale-MAE", "GSD-conditioned pretraining corpus"],
+        ["DiffusionSat", "Metadata-conditioned generative diffusion corpus"]
+      ]
+    },
+    {
+      "name": "BigEarthNet (v1 / v2)",
+      "category": "Pretraining Corpora & Vision-Language Pairs",
+      "description": "Large-scale Sentinel-2 multispectral and Sentinel-1 SAR multi-label archive spanning 590,326 patches across 10 European countries with CORINE land-cover labels.",
+      "modality": "Sentinel-2 Multispectral (12 bands) + Sentinel-1 SAR",
+      "resolution": "10–60 m (120 × 120 px)",
+      "numberOfImages": 590326,
+      "classes": ["19 / 43 CORINE land-cover multi-labels"],
+      "annotationType": "Multi-label land-cover annotations paired with S1/S2",
+      "geographicCoverage": "10 European countries",
+      "officialSource": "https://bigearth.net/",
+      "papers": [
+        ["BigEarthNet", "Introducing publication"],
+        ["SeCo", "Downstream multi-label transfer benchmark"],
+        ["CROMA", "Multimodal Optical + SAR foundation evaluation"],
+        ["DOFA", "Multi-sensor wavelength foundation evaluation"]
+      ]
+    },
+    {
+      "name": "RS5M",
+      "category": "Pretraining Corpora & Vision-Language Pairs",
+      "description": "First 5-million-scale remote sensing image–text dataset filtered from web-scale archives and augmented with domain captions to train vision–language models like GeoRSCLIP.",
+      "modality": "Optical Satellite & Aerial RGB + Text",
+      "resolution": "Multi-resolution web & satellite corpus",
+      "numberOfImages": 5000000,
+      "classes": ["Open-vocabulary natural language captions"],
+      "annotationType": "5M paired remote sensing images and English text captions",
+      "geographicCoverage": "Global multi-source archive",
+      "officialSource": "https://github.com/om-ai-lab/RS5M",
+      "papers": [
+        ["RS5M", "Introducing publication (GeoRSCLIP)"]
+      ]
+    },
+    {
+      "name": "SkyScript",
+      "category": "Pretraining Corpora & Vision-Language Pairs",
+      "description": "2.6-million semantically diverse remote sensing image–text corpus linking Google Earth Engine imagery directly with OpenStreetMap semantic tags across 29K distinct geographic concepts.",
+      "modality": "Multi-Resolution Satellite/Aerial RGB + OSM Text",
+      "resolution": "0.1–30 m",
+      "numberOfImages": 2600000,
+      "classes": ["29,000+ OpenStreetMap semantic tags"],
+      "annotationType": "Automatically paired OSM semantic descriptions & imagery",
+      "geographicCoverage": "Global OpenStreetMap + GEE coverage",
+      "officialSource": "https://github.com/wangzhecheng/SkyScript",
+      "papers": [
+        ["SkyScript", "Introducing publication (SkyCLIP)"]
+      ]
+    },
+    {
+      "name": "RSICD",
+      "category": "VQA & Captioning Benchmarks",
+      "description": "Canonical remote sensing image captioning dataset containing 10,921 aerial images annotated with 54,605 natural-language sentences across 30 scene classes.",
+      "modality": "Optical Aerial & Satellite RGB + Text",
+      "resolution": "224 × 224 px multi-resolution scenes",
+      "numberOfImages": 10921,
+      "classes": ["30 scene types with 5 captions per image"],
+      "annotationType": "5 human-authored sentences per image (54,605 captions)",
+      "geographicCoverage": "Google Earth, Baidu Map & Tianditu global scenes",
+      "officialSource": "https://github.com/201528014227051/RSICD_optimal",
+      "papers": [
+        ["RSICD", "Introducing publication"],
+        ["RemoteCLIP", "Zero-shot retrieval & classification benchmark"],
+        ["RS5M", "Cross-modal text-image retrieval benchmark"]
+      ]
+    },
+    {
+      "name": "RSVQA (LR & HR)",
+      "category": "VQA & Captioning Benchmarks",
+      "description": "Pioneering Remote Sensing Visual Question Answering datasets built from Sentinel-2 (LR, 77K QA pairs) and USGS aerial orthophotos (HR, 1M+ QA pairs) testing counting, presence, and spatial area reasoning.",
+      "modality": "Sentinel-2 RGB & Aerial Orthophoto RGB + QA",
+      "resolution": "10 m (LR) and 0.15 m (HR)",
+      "numberOfImages": 11431,
+      "classes": ["presence", "comparison", "count", "rural/urban", "area"],
+      "annotationType": "Over 1.1M question–answer pairs derived from OpenStreetMap",
+      "geographicCoverage": "Netherlands (LR) & New York/Philadelphia, USA (HR)",
+      "officialSource": "https://rsvqa.sylvainlobry.com/",
+      "papers": [
+        ["RSVQA", "Introducing publication"],
+        ["GeoChat", "MLLM visual question answering benchmark"],
+        ["EarthGPT", "Multimodal RS VQA evaluation"]
+      ]
+    },
+    {
+      "name": "LEVIR-CC",
+      "category": "VQA & Captioning Benchmarks",
+      "description": "Flagship remote sensing image change captioning (RSICC) benchmark containing 10,077 bi-temporal image pairs and 50,385 natural-language sentences describing urban construction and land-cover changes.",
+      "modality": "Bi-temporal Optical RGB + Change Captions",
+      "resolution": "0.5 m (256 × 256 px pairs)",
+      "numberOfImages": 10077,
+      "classes": ["changed scenes (5,038 pairs)", "unchanged scenes (5,039 pairs)"],
+      "annotationType": "5 descriptive change sentences per bi-temporal pair (50,385 captions)",
+      "geographicCoverage": "20 regions in Texas, USA",
+      "officialSource": "https://github.com/Chen-Yang-Liu/RSICC",
+      "papers": [
+        ["RSICCFormer", "Introducing publication"],
+        ["Chg2Cap", "Change captioning transformer benchmark"]
+      ]
+    },
+    {
+      "name": "DIOR-RSVG",
+      "category": "Visual Grounding & MLLM Benchmarks",
+      "description": "Large-scale Remote Sensing Visual Grounding benchmark with 17,402 satellite images and 38,320 referring natural-language expressions localized to geospatial objects across 20 categories.",
+      "modality": "Optical Satellite RGB + Referring Expressions",
+      "resolution": "0.5–30 m (800 × 800 px)",
+      "numberOfImages": 17402,
+      "classes": ["20 geospatial categories with spatial/size/color referring attributes"],
+      "annotationType": "38,320 referring text expression–bounding box pairs",
+      "geographicCoverage": "Global satellite scenes",
+      "officialSource": "https://github.com/ZhanYang-nwpu/RSVG-pytorch",
+      "papers": [
+        ["DIOR-RSVG", "Introducing publication"],
+        ["GeoChat", "Referring expression visual grounding evaluation"],
+        ["LHRS-Bot", "Multimodal grounding benchmark"]
+      ]
+    },
+    {
+      "name": "GeoChat-Instruct",
+      "category": "Visual Grounding & MLLM Benchmarks",
+      "description": "First large-scale multimodal instruction-following corpus for remote sensing comprising 318K image–instruction conversations covering scene classification, VQA, region captioning, and visually grounded dialogue.",
+      "modality": "Multi-Source Optical RS RGB + Instruction Dialogues",
+      "resolution": "Multi-resolution aerial & satellite scenes",
+      "numberOfImages": 100000,
+      "classes": ["Scene QA", "Region Captioning", "Visual Grounding", "Multi-turn Dialogue"],
+      "annotationType": "318,000 multimodal instruction–response pairs with bounding coordinates",
+      "geographicCoverage": "Global multi-benchmark compilation",
+      "officialSource": "https://github.com/mbzuai-oryx/GeoChat",
+      "papers": [
+        ["GeoChat", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "VRSBench",
+      "category": "Visual Grounding & MLLM Benchmarks",
+      "description": "Human-verified versatile vision–language benchmark for remote sensing MLLMs featuring 29,614 images, 29K detailed captions, 52K referring grounding expressions, and 123K visual QA pairs.",
+      "modality": "Optical Aerial & Satellite RGB + Multi-Task Text",
+      "resolution": "Sub-meter to meter-level RGB",
+      "numberOfImages": 29614,
+      "classes": ["Detailed Captioning", "Object Referring Grounding", "Visual Question Answering"],
+      "annotationType": "Human-verified captions, boxes & QA pairs",
+      "geographicCoverage": "Global scenes curated from DOTA-v2 & DIOR",
+      "officialSource": "https://vrsbench.github.io/",
+      "papers": [
+        ["VRSBench", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "GEO-Bench",
+      "category": "Foundation Model Evaluation Suites",
+      "description": "Standardized multi-sensor benchmark suite of 6 classification and 6 segmentation tasks spanning RGB, Sentinel-2, SAR, and elevation data to evaluate geospatial foundation model transferability.",
+      "modality": "Multi-Sensor (RGB, Sentinel-2, SAR, DEM)",
+      "resolution": "0.1–30 m across 12 curated EO tasks",
+      "numberOfImages": 120000,
+      "classes": ["6 classification tasks + 6 dense segmentation tasks"],
+      "annotationType": "Unified standardized splits & balanced transfer evaluation",
+      "geographicCoverage": "Global multi-biome Earth observation regions",
+      "officialSource": "https://github.com/ServiceNow/geo-bench",
+      "papers": [
+        ["GEO-Bench", "Introducing publication"],
+        ["DOFA", "Multi-sensor foundation transfer evaluation"],
+        ["AnySat", "Any-resolution foundation evaluation"]
+      ]
+    },
+    {
+      "name": "SatlasPretrain",
+      "category": "Pretraining Corpora & Vision-Language Pairs",
+      "description": "Massive multi-sensor pretraining dataset combining 302 million labels across 137 geospatial categories on Sentinel-2, Landsat, and NAIP high-resolution aerial imagery.",
+      "modality": "Sentinel-2 + NAIP Aerial + Sentinel-1",
+      "resolution": "0.5–10 m (30TB multi-temporal archive)",
+      "numberOfImages": 856000,
+      "classes": ["137 geospatial categories (points, polygons, properties, segments)"],
+      "annotationType": "302M multi-task annotations aligned to satellite time series",
+      "geographicCoverage": "Global landmass coverage",
+      "officialSource": "https://satlas-pretrain.allen.ai/",
+      "papers": [
+        ["SatlasPretrain", "Introducing publication"]
+      ]
+    },
+    {
+      "name": "EarthVQA",
+      "category": "VQA & Captioning Benchmarks",
+      "description": "Relational reasoning remote sensing VQA benchmark containing 6,000 high-resolution scenes and 208,593 question–answer pairs emphasizing urban/rural spatial relationships and reasoning chains.",
+      "modality": "High-Resolution Optical RGB + Semantic Masks + QA",
+      "resolution": "0.3 m (1024 × 1024 px)",
+      "numberOfImages": 6000,
+      "classes": ["Basic judgment", "Counting", "Relational reasoning", "Comprehensive analysis"],
+      "annotationType": "208,593 QA pairs grounded on pixel-level land-cover masks",
+      "geographicCoverage": "Nanjing, Changzhou, and Wuhan, China",
+      "officialSource": "https://github.com/Junjue-Wang/EarthVQA",
+      "papers": [
+        ["EarthVQA", "Introducing publication"]
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "GEO-Bench • Geospatial Foundation Transfer",
+      "task": "Foundation model transfer evaluation",
+      "description": "Canonical 12-task benchmark measuring how effectively pretrained geospatial foundation models transfer across heterogeneous sensors (RGB, Sentinel-2, SAR) and domains.",
+      "evaluationProtocol": "Fine-tune and linear-probe backbones across 6 classification and 6 segmentation datasets; report interquartile mean (IQM) accuracy and mIoU.",
+      "metrics": ["IQM Accuracy", "IQM mIoU", "Multi-sensor Transfer"],
+      "officialUrl": "https://github.com/ServiceNow/geo-bench",
+      "datasets": ["GEO-Bench", "BigEarthNet (v1 / v2)"],
+      "papers": ["GEO-Bench", "SatMAE", "Scale-MAE", "CROMA", "DOFA", "SkySense", "AnySat"]
+    },
+    {
+      "name": "Zero-Shot RS Classification & Cross-Modal Retrieval",
+      "task": "Remote sensing vision–language alignment",
+      "description": "Standard RS-CLIP evaluation protocol measuring zero-shot scene classification across AID/RESISC45/EuroSAT/fMoW and bidirectional image–text retrieval on RSICD/RSITMD/UCM.",
+      "evaluationProtocol": "Evaluate zero-shot Top-1 accuracy without task fine-tuning and bidirectional Recall@1/5/10 (mR) on RSICD and RSITMD.",
+      "metrics": ["Zero-Shot Top-1", "R@1", "R@5", "mR"],
+      "officialUrl": "https://github.com/chen-yang-liu/RemoteCLIP",
+      "datasets": ["RS5M", "SkyScript", "RSICD"],
+      "papers": ["RemoteCLIP", "RS5M", "SkyScript"]
+    },
+    {
+      "name": "VRSBench • Holistic RS-MLLM Evaluation",
+      "task": "Multimodal LLM instruction & reasoning",
+      "description": "Comprehensive human-verified evaluation benchmark probing remote sensing MLLMs simultaneously on detailed image captioning, object-level referring grounding, and multi-attribute VQA.",
+      "evaluationProtocol": "Score captioning (BLEU/CIDEr/GPT-eval), visual grounding (Acc@0.5), and open/closed VQA accuracy across 10 fine-grained capability categories.",
+      "metrics": ["VQA Acc", "Grounding Acc@0.5", "CIDEr", "BLEU-4"],
+      "officialUrl": "https://vrsbench.github.io/",
+      "datasets": ["VRSBench", "GeoChat-Instruct"],
+      "papers": ["VRSBench", "GeoChat", "LHRS-Bot", "EarthGPT"]
+    },
+    {
+      "name": "RSVQA & EarthVQA • Spatial Visual QA",
+      "task": "Remote sensing visual question answering",
+      "description": "Standard VQA protocol measuring presence verification, object counting, area comparison, and relational urban–rural reasoning from satellite and aerial scenes.",
+      "evaluationProtocol": "Report per-category accuracy (Presence, Comparison, Area, Count) and overall average accuracy (OA / AA) on RSVQA-LR, RSVQA-HR, and EarthVQA.",
+      "metrics": ["OA", "AA", "Count Acc", "Reasoning Acc"],
+      "officialUrl": "https://rsvqa.sylvainlobry.com/",
+      "datasets": ["RSVQA (LR & HR)", "EarthVQA"],
+      "papers": ["RSVQA", "EarthVQA", "GeoChat", "EarthGPT", "LHRS-Bot"]
+    },
+    {
+      "name": "DIOR-RSVG • Referring Visual Grounding",
+      "task": "Remote sensing visual grounding",
+      "description": "Measures cross-modal phrase-to-region localization accuracy across multi-scale aerial objects described by relational, geometric, and appearance expressions.",
+      "evaluationProtocol": "Report Precision@0.5 (Pr@0.5), Pr@0.7, Pr@0.9, mean IoU, and cumulative IoU on the official DIOR-RSVG test split.",
+      "metrics": ["Pr@0.5", "Pr@0.7", "meanIoU", "cumIoU"],
+      "officialUrl": "https://github.com/ZhanYang-nwpu/RSVG-pytorch",
+      "datasets": ["DIOR-RSVG"],
+      "papers": ["DIOR-RSVG", "GeoChat", "LHRS-Bot", "SkyEyeGPT"]
+    },
+    {
+      "name": "LEVIR-CC • Remote Sensing Change Captioning",
+      "task": "Bi-temporal change description",
+      "description": "De-facto benchmark evaluating whether vision–language architectures accurately localize true structural changes while ignoring lighting/seasonal distractors to generate faithful change descriptions.",
+      "evaluationProtocol": "Evaluate generated sentences on 1,929 test pairs using BLEU-1..4, METEOR, ROUGE-L, CIDEr-D, and composite S*_m score.",
+      "metrics": ["BLEU-4", "METEOR", "ROUGE-L", "CIDEr-D", "S*_m"],
+      "officialUrl": "https://github.com/Chen-Yang-Liu/RSICC",
+      "datasets": ["LEVIR-CC"],
+      "papers": ["RSICCFormer", "Chg2Cap"]
+    },
+    {
+      "name": "RSICD • Remote Sensing Image Captioning",
+      "task": "Aerial scene captioning",
+      "description": "Canonical aerial image captioning suite measuring semantic completeness and geographic phrasing fidelity across 30 overhead scene categories.",
+      "evaluationProtocol": "Train/val/test split (80/10/10) scored by BLEU-1..4, METEOR, ROUGE-L, and CIDEr.",
+      "metrics": ["BLEU-4", "METEOR", "ROUGE-L", "CIDEr"],
+      "officialUrl": "https://github.com/201528014227051/RSICD_optimal",
+      "datasets": ["RSICD"],
+      "papers": ["RSICD", "RSGPT"]
+    },
+    {
+      "name": "fMoW & BigEarthNet • Self-Supervised EO Transfer",
+      "task": "Self-supervised geospatial pretraining",
+      "description": "Primary linear-probing and fine-tuning evaluation measuring how seasonal, spectral, and multi-sensor self-supervised pretraining transfers to global land-use recognition.",
+      "evaluationProtocol": "Evaluate Top-1 accuracy on fMoW-RGB/Multispectral and mAP on BigEarthNet (10% and 100% label regimes).",
+      "metrics": ["Top-1 Acc", "mAP (10%)", "mAP (100%)"],
+      "officialUrl": "https://github.com/fMoW/dataset",
+      "datasets": ["fMoW (Functional Map of the World)", "BigEarthNet (v1 / v2)", "Million-AID"],
+      "papers": ["GASSL", "SeCo", "SatMAE", "Scale-MAE", "CROMA", "SkySense", "DOFA", "SatlasPretrain"]
+    },
+    {
+      "name": "DiffusionSat • Generative Satellite Synthesis",
+      "task": "Controllable remote sensing diffusion",
+      "description": "Evaluates realism, text/metadata fidelity, and downstream utility of text-conditioned, temporal, and super-resolution satellite diffusion models.",
+      "evaluationProtocol": "Measure FID, CLIP Score, SSIM/LPIPS for conditional generation, and downstream accuracy gain when augmenting training sets.",
+      "metrics": ["FID", "CLIP Score", "SSIM", "LPIPS"],
+      "officialUrl": "https://samar-khanna.github.io/DiffusionSat/",
+      "datasets": ["fMoW (Functional Map of the World)"],
+      "papers": ["DiffusionSat", "MetaEarth"]
+    },
+    {
+      "name": "Multi-Modal Geo-Localization & Spatial Encoders",
+      "task": "Coordinate & cross-view visual alignment",
+      "description": "Measures worldwide coordinate localization and location-aware representation quality by aligning satellite imagery with GPS coordinates and ground/text modalities.",
+      "evaluationProtocol": "Report geodesic distance error thresholds (1km, 25km, 200km) and downstream geographic regression/classification accuracy.",
+      "metrics": ["Acc@25km", "Acc@200km", "R² / mIoU"],
+      "officialUrl": "https://github.com/microsoft/satclip",
+      "datasets": ["fMoW (Functional Map of the World)", "SatlasPretrain"],
+      "papers": ["SatCLIP", "GeoCLIP"]
+    }
+  ],
+  "relations": [
+    { "source": "SeCo", "target": "GASSL", "relationType": "SAME_FAMILY", "evidence": "Both pioneer geography- and season-aware contrastive self-supervised pretraining on unlabeled satellite time series without human annotations.", "evidenceSource": "SeCo (ICCV 2021)" },
+    { "source": "SatMAE", "target": "GASSL", "relationType": "IMPROVES", "evidence": "Replaces contrastive pretraining with temporal and spectral-grouped Masked Autoencoders tailored to fMoW and Sentinel-2 imagery.", "evidenceSource": "SatMAE (NeurIPS 2022)" },
+    { "source": "Scale-MAE", "target": "SatMAE", "relationType": "EXTENDS", "evidence": "Extends SatMAE with ground sample distance (GSD) positional encoding and multi-scale Laplacian pyramid reconstruction.", "evidenceSource": "Scale-MAE (ICCV 2023)" },
+    { "source": "RVSA", "target": "Million-AID", "relationType": "BENCHMARKS", "evidence": "Pretrains 100M-parameter ViT with Masked Autoencoding on Million-AID and introduces Rotated Varied-Size Window Attention for downstream EO tasks.", "evidenceSource": "RVSA (IEEE TGRS 2023)" },
+    { "source": "CROMA", "target": "SatMAE", "relationType": "EXTENDS", "evidence": "Unifies cross-modal contrastive learning and masked autoencoding across paired Sentinel-2 optical and Sentinel-1 SAR imagery.", "evidenceSource": "CROMA (NeurIPS 2023)" },
+    { "source": "SkySense", "target": "CROMA", "relationType": "IMPROVES", "evidence": "Scales factorized multi-modal spatio-temporal pretraining to 2.06B parameters across optical, SAR, and multi-temporal sequences.", "evidenceSource": "SkySense (CVPR 2024)" },
+    { "source": "DOFA", "target": "SatMAE", "relationType": "EXTENDS", "evidence": "Introduces wavelength-conditioned dynamic hypernetwork patch embeddings so a single neural foundation model ingests arbitrary spectral/SAR sensors.", "evidenceSource": "DOFA (2024)" },
+    { "source": "AnySat", "target": "DOFA", "relationType": "IMPROVES", "evidence": "Uses Joint Embedding Predictive Architecture (JEPA) with scale-adaptive spatial encoders to handle arbitrary resolutions, scales, and sensors simultaneously.", "evidenceSource": "AnySat (CVPR 2025)" },
+    { "source": "RemoteCLIP", "target": "RSICD", "relationType": "IMPROVES", "evidence": "Unifies detection, segmentation, and captioning corpora into image–text pairs to deliver the first dedicated remote sensing CLIP foundation model.", "evidenceSource": "RemoteCLIP (IEEE TGRS 2024)" },
+    { "source": "RS5M", "target": "RemoteCLIP", "relationType": "EXTENDS", "evidence": "Scales RS image–text pretraining to 5 million pairs (RS5M) and trains GeoRSCLIP for substantially stronger zero-shot classification and retrieval.", "evidenceSource": "RS5M / GeoRSCLIP (IEEE TGRS 2024)" },
+    { "source": "SkyScript", "target": "RemoteCLIP", "relationType": "EXTENDS", "evidence": "Constructs 2.6M semantically rich image–text pairs from OpenStreetMap tags to train SkyCLIP for fine-grained open-vocabulary EO understanding.", "evidenceSource": "SkyScript (AAAI 2024)" },
+    { "source": "SatCLIP", "target": "GeoCLIP", "relationType": "EXTENDS", "evidence": "Adapts location–image contrastive alignment from ground photos to global Sentinel-2 satellite imagery via spherical harmonic location encoders.", "evidenceSource": "SatCLIP (AAAI 2025)" },
+    { "source": "GeoChat", "target": "RSGPT", "relationType": "IMPROVES", "evidence": "Advances remote sensing MLLMs from basic captioning/VQA to grounded multi-turn region-level dialogue using the 318K GeoChat-Instruct corpus.", "evidenceSource": "GeoChat (CVPR 2024)" },
+    { "source": "EarthGPT", "target": "GeoChat", "relationType": "EXTENDS", "evidence": "Extends generalist geospatial MLLMs beyond optical RGB to jointly process optical, SAR, and infrared imagery with 1M+ multimodal instructions.", "evidenceSource": "EarthGPT (IEEE TGRS 2024)" },
+    { "source": "LHRS-Bot", "target": "GeoChat", "relationType": "IMPROVES", "evidence": "Introduces multi-level vision–language alignment and progressive curriculum learning on 1.15M volunteer-GIS-grounded remote sensing pairs.", "evidenceSource": "LHRS-Bot (ECCV 2024)" },
+    { "source": "SkyEyeGPT", "target": "GeoChat", "relationType": "SAME_FAMILY", "evidence": "Unifies single-image and remote sensing video understanding under a unified multimodal instruction-tuning framework.", "evidenceSource": "SkyEyeGPT (ISPRS JPRS 2025)" },
+    { "source": "EarthDial", "target": "EarthGPT", "relationType": "EXTENDS", "evidence": "Scales interactive Earth observation dialogues to 11.11M multi-sensor, multi-resolution, and multi-temporal instruction pairs.", "evidenceSource": "EarthDial (CVPR 2025)" },
+    { "source": "VRSBench", "target": "GeoChat", "relationType": "BENCHMARKS", "evidence": "Establishes a human-verified multi-task benchmark auditing captioning, visual grounding, and VQA across remote sensing MLLMs.", "evidenceSource": "VRSBench (NeurIPS 2024)" },
+    { "source": "EarthVQA", "target": "RSVQA", "relationType": "EXTENDS", "evidence": "Elevates remote sensing VQA from simple object counting to relational urban–rural reasoning grounded on high-resolution land-cover semantics.", "evidenceSource": "EarthVQA (AAAI 2024)" },
+    { "source": "DIOR-RSVG", "target": "RSVQA", "relationType": "EXTENDS", "evidence": "Extends geospatial vision–language comprehension from global image QA to precise object-level referring expression localization.", "evidenceSource": "DIOR-RSVG (IEEE TGRS 2023)" },
+    { "source": "RSICCFormer", "target": "RSICD", "relationType": "EXTENDS", "evidence": "Advances single-image aerial captioning to bi-temporal change captioning with cross-encoding difference attention on LEVIR-CC.", "evidenceSource": "RSICCFormer (IEEE TGRS 2022)" },
+    { "source": "Chg2Cap", "target": "RSICCFormer", "relationType": "IMPROVES", "evidence": "Introduces an attentive change encoder and hierarchical self-attention caption decoder to substantially boost LEVIR-CC CIDEr and BLEU scores.", "evidenceSource": "Chg2Cap (IEEE TGRS 2023)" },
+    { "source": "DiffusionSat", "target": "fMoW", "relationType": "EXTENDS", "evidence": "Conditions latent diffusion models on satellite GPS, timestamp, and GSD metadata to generate realistic single and multi-temporal Earth imagery.", "evidenceSource": "DiffusionSat (ICLR 2024)" },
+    { "source": "MetaEarth", "target": "DiffusionSat", "relationType": "EXTENDS", "evidence": "Introduces resolution-guided recursive self-cascading diffusion capable of generating unbounded multi-resolution global satellite scenes.", "evidenceSource": "MetaEarth (TPAMI 2025)" },
+    { "source": "GEO-Bench", "target": "SatlasPretrain", "relationType": "RELATED_TO", "evidence": "Complements large-scale pretraining archives with a standardized 12-task multi-sensor benchmark suite for fair geospatial foundation model comparison.", "evidenceSource": "GEO-Bench (NeurIPS 2023)" }
+  ]
+}
