@@ -72,15 +72,19 @@ function loadAtlas(slug: AtlasDomainSlug): Promise<OpenAtlasData> {
   if (existing) return Promise.resolve(existing);
   let pending = inflightAtlasByDomain.get(slug);
   if (!pending) {
-    const url =
+    const assetUrl = `/atlas/${encodeURIComponent(slug)}.json`;
+    const apiUrl =
       slug === DEFAULT_DOMAIN_SLUG
         ? '/api/atlas'
         : `/api/atlas?domain=${encodeURIComponent(slug)}`;
-    pending = endpoint(url).then((d: OpenAtlasData) => {
-      cachedAtlasByDomain.set(slug, d);
-      inflightAtlasByDomain.delete(slug);
-      return d;
-    });
+    pending = fetch(assetUrl)
+      .then((r) => (r.ok ? (r.json() as Promise<OpenAtlasData>) : endpoint(apiUrl)))
+      .catch(() => endpoint(apiUrl))
+      .then((d: OpenAtlasData) => {
+        cachedAtlasByDomain.set(slug, d);
+        inflightAtlasByDomain.delete(slug);
+        return d;
+      });
     inflightAtlasByDomain.set(slug, pending);
   }
   return pending;

@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export const GET = handle(async (req) => {
   const p = new URL(req.url).searchParams;
-  const atlas = getOpenAtlas(p.get('domain'));
+  const atlas = await getOpenAtlas(p.get('domain'));
   const q = (p.get('q') || '').trim().toLowerCase();
   const directionId = p.get('directionId') || '';
   const methodId = p.get('methodId') || '';

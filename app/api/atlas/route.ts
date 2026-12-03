@@ -5,5 +5,5 @@ export const dynamic = 'force-dynamic';
 
 export const GET = handle(async (req) => {
   const domain = new URL(req.url).searchParams.get('domain');
-  return json(getOpenAtlas(domain));
+  return json(await getOpenAtlas(domain));
 });

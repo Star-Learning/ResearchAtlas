@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -H 127.0.0.1",
-    "build": "prisma generate && next build",
+    "dev": "npm run build:atlas && next dev -H 127.0.0.1",
+    "build": "npm run build:atlas && prisma generate && next build",
+    "build:atlas": "tsx scripts/build-atlas-assets.ts",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:local": "node scripts/local-db.mjs",
@@ -14,8 +15,8 @@
     "test": "tsx --test tests/*.test.ts",
     "audit:data": "tsx scripts/data-audit.ts",
     "test:e2e": "playwright test",
-    "dev:vinext": "vite dev --port 3001",
-    "build:vinext": "vite build",
+    "dev:vinext": "npm run build:atlas && vite dev --port 3001",
+    "build:vinext": "npm run build:atlas && vite build",
     "start:vinext": "vite preview",
     "deploy:vinext": "vinext-cloudflare deploy"
   },

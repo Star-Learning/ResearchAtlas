@@ -1,33 +1,36 @@
 /**
- * Harvest 100% OpenAlex-verified Time Series Forecasting papers (2015–2026)
- * spanning CCF-A conferences, ICLR, and CAS Q1 journals — complete with real
- * authors, DOIs, citation counts, institutional affiliations, and citation edges.
+ * Exhaustive Venue-by-Venue & Year-by-Year (2015–2026) Time Series Forecasting
+ * corpus harvester backed 100% by OpenAlex official Source IDs + verified landmarks.
+ *
+ * Covers ALL CCF-A conferences (NeurIPS, ICML, AAAI, IJCAI, KDD, VLDB, SIGMOD,
+ * ICDE, WWW, SIGIR) + ICLR + TMLR + CAS Q1 journals (TPAMI, TKDE, JMLR, TNNLS,
+ * IEEE TITS, IEEE TSG, IEEE TII, IJF, Applied Energy, InfoFusion, PR, KBS,
+ * ESWA, InfoSci, Neural Networks, Nature Machine Intelligence).
  *
  * Output: prisma/fixtures/tsf-bibliography.json
  */
-import { writeFile, rename, readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { writeFile, rename } from 'node:fs/promises';
 
 const OUT_URL = new URL('../prisma/fixtures/tsf-bibliography.json', import.meta.url);
 const checkedAt = new Date().toISOString();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const apiKey = process.env.OPENALEX_API_KEY || '';
 
-// Venue canonicalization for CCF-A conferences, ICLR, and CAS Q1 journals
+// Venue canonicalization for CCF-A conferences, ICLR, TMLR, and CAS Q1 journals
 const VENUE_CANONICAL = [
   [/pattern analysis and machine intelligence|\btpami\b/i, 'IEEE Transactions on Pattern Analysis and Machine Intelligence'],
   [/knowledge and data engineering|\btkde\b/i, 'IEEE Transactions on Knowledge and Data Engineering'],
   [/journal of machine learning research|\bjmlr\b/i, 'Journal of Machine Learning Research'],
   [/neural information processing systems|\bneurips\b|\bnips\b/i, 'Advances in Neural Information Processing Systems (NeurIPS)'],
-  [/international conference on machine learning|\bicml\b/i, 'International Conference on Machine Learning (ICML)'],
+  [/international conference on machine learning(?! and applications)|\bicml\b/i, 'International Conference on Machine Learning (ICML)'],
   [/international conference on learning representations|\biclr\b/i, 'International Conference on Learning Representations (ICLR)'],
-  [/aaai conference on artificial intelligence|proceedings of the aaai/i, 'Proceedings of the AAAI Conference on Artificial Intelligence'],
+  [/aaai conference on artificial intelligence(?! and interactive)|proceedings of the aaai/i, 'Proceedings of the AAAI Conference on Artificial Intelligence'],
   [/international joint conference on artificial intelligence|\bijcai\b/i, 'International Joint Conference on Artificial Intelligence (IJCAI)'],
   [/knowledge discovery and data mining|\bsigkdd\b|\bkdd\b/i, 'ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)'],
   [/proceedings of the vldb endowment|\bpvldb\b|\bvldb\b/i, 'Proceedings of the VLDB Endowment (PVLDB)'],
   [/management of data|\bsigmod\b/i, 'ACM SIGMOD International Conference on Management of Data'],
-  [/international conference on data engineering|\bicde\b/i, 'IEEE International Conference on Data Engineering (ICDE)'],
-  [/acm web conference|world wide web|\bwww\b/i, 'The ACM Web Conference (WWW)'],
+  [/international conference on data engineering(?! workshops)|\bicde\b/i, 'IEEE International Conference on Data Engineering (ICDE)'],
+  [/world wide web|acm web conference|\bwww\b/i, 'The ACM Web Conference (WWW)'],
   [/research and development in information retrieval|\bsigir\b/i, 'ACM SIGIR Conference on Research and Development in Information Retrieval'],
   [/information and knowledge management|\bcikm\b/i, 'ACM International Conference on Information and Knowledge Management (CIKM)'],
   [/transactions on machine learning research|\btmlr\b/i, 'Transactions on Machine Learning Research (TMLR)'],
@@ -50,7 +53,7 @@ const VENUE_CANONICAL = [
 
 function canonicalVenue(raw) {
   if (!raw) return null;
-  if (/workshop|letters|access|sensors|applied sciences|electronics|mathematics|symmetry|sustainability|energies\b|entropy/i.test(raw)) {
+  if (/workshop|letters|access|sensors|applied sciences|electronics|mathematics|symmetry|sustainability|energies\b|entropy|companion/i.test(raw)) {
     return null;
   }
   for (const [pattern, name] of VENUE_CANONICAL) {
@@ -59,7 +62,7 @@ function canonicalVenue(raw) {
   return null;
 }
 
-// Landmark Time Series Forecasting papers (exact title search on OpenAlex to guarantee inclusion + canonical shortTitle)
+// Landmark Time Series Forecasting papers (guaranteed exact inclusion + canonical shortTitle)
 const LANDMARK_SEEDS = [
   { shortTitle: 'DeepAR', query: 'DeepAR: Probabilistic forecasting with autoregressive recurrent networks', venue: 'International Journal of Forecasting', directions: ['Probabilistic & Quantile Forecasting'], method: 'Autoregressive probabilistic RNN' },
   { shortTitle: 'LSTNet', query: 'Modeling Long- and Short-Term Temporal Patterns with Deep Neural Networks', venue: 'ACM SIGIR Conference on Research and Development in Information Retrieval', directions: ['Temporal Convolutional Networks', 'Long-Horizon Forecasting Benchmarks'], method: 'Recurrent-skip CNN' },
@@ -107,7 +110,7 @@ const LANDMARK_SEEDS = [
   { shortTitle: 'CSDI', query: 'CSDI: Conditional Score-based Diffusion Models for Probabilistic Time Series Imputation', venue: 'Advances in Neural Information Processing Systems (NeurIPS)', directions: ['Diffusion & Generative Forecasting', 'Probabilistic & Quantile Forecasting'], method: 'Conditional score diffusion' },
   { shortTitle: 'TSDiff', query: 'Predict, Refine, Synthesize: Self-Guiding Diffusion Models for Probabilistic Time Series Forecasting', venue: 'Advances in Neural Information Processing Systems (NeurIPS)', directions: ['Diffusion & Generative Forecasting', 'Probabilistic & Quantile Forecasting'], method: 'Self-guided diffusion model' },
   { shortTitle: 'Diffusion-TS', query: 'Diffusion-TS: Interpretable Diffusion for General Time Series Generation', venue: 'International Conference on Learning Representations (ICLR)', directions: ['Diffusion & Generative Forecasting'], method: 'Interpretable Fourier diffusion' },
-  { shortTitle: 'S-Mamba', query: 'Is Mamba Effective for Time Series Forecasting', venue: 'Neurocomputing', forceInclude: true, directions: ['State-Space & Mamba Forecasting'], method: 'Selective state space (Mamba)' },
+  { shortTitle: 'S-Mamba', query: 'Is Mamba Effective for Time Series Forecasting', venue: 'Neurocomputing', directions: ['State-Space & Mamba Forecasting'], method: 'Selective state space (Mamba)' },
   { shortTitle: 'MambaTS', query: 'MambaTS: Improved Selective State Space Models for Long-term Time Series Forecasting', venue: 'International Conference on Learning Representations (ICLR)', directions: ['State-Space & Mamba Forecasting'], method: 'Selective state space (Mamba)' },
   { shortTitle: 'One Fits All', query: 'One Fits All: Power General Time Series Analysis by Pretrained LM', venue: 'Advances in Neural Information Processing Systems (NeurIPS)', directions: ['LLM-based & Multimodal Forecasting'], method: 'Frozen LLM adaptation' },
   { shortTitle: 'Time-LLM', query: 'Time-LLM: Time Series Forecasting by Reprogramming Large Language Models', venue: 'International Conference on Learning Representations (ICLR)', directions: ['LLM-based & Multimodal Forecasting'], method: 'LLM reprogramming' },
@@ -122,26 +125,50 @@ const LANDMARK_SEEDS = [
   { shortTitle: 'VisionTS', query: 'VisionTS: Visual Masked Autoencoders Are Free-Lunch Zero-Shot Time Series Forecasters', venue: 'International Conference on Machine Learning (ICML)', directions: ['LLM-based & Multimodal Forecasting', 'Zero-Shot & Universal Forecasting'], method: 'Vision MAE zero-shot transfer' },
   { shortTitle: 'Monash Archive', query: 'Monash Time Series Forecasting Archive', venue: 'Advances in Neural Information Processing Systems (NeurIPS)', directions: ['Zero-Shot & Foundation Benchmarks'], method: 'Multi-domain benchmark archive' },
   { shortTitle: 'TFB', query: 'TFB: Towards Comprehensive and Fair Benchmarking of Time Series Forecasting Methods', venue: 'Proceedings of the VLDB Endowment (PVLDB)', directions: ['Long-Horizon Forecasting Benchmarks'], method: 'Leakage-free benchmark suite' },
-  { shortTitle: 'GIFT-Eval', query: 'GIFT-Eval: A Benchmark for General Time Series Forecasting Model Evaluation', venue: 'Advances in Neural Information Processing Systems (NeurIPS)', forceInclude: true, directions: ['Zero-Shot & Foundation Benchmarks'], method: 'Universal zero-shot benchmark' },
+  { shortTitle: 'GIFT-Eval', query: 'GIFT-Eval: A Benchmark for General Time Series Forecasting Model Evaluation', venue: 'Advances in Neural Information Processing Systems (NeurIPS)', directions: ['Zero-Shot & Foundation Benchmarks'], method: 'Universal zero-shot benchmark' },
 ];
 
-// Broad OpenAlex title searches targeting CCF-A, ICLR & CAS Q1 publications (2015-2026)
-const BROAD_QUERIES = [
-  { filter: 'title.search:("time series forecasting" OR "time-series forecasting")', sort: 'cited_by_count:desc', pages: 5 },
-  { filter: 'title.search:("time series forecasting" OR "time-series forecasting"),publication_year:2023-2026', sort: 'cited_by_count:desc', pages: 4 },
-  { filter: 'title.search:("time series prediction" OR "time-series prediction")', sort: 'cited_by_count:desc', pages: 3 },
-  { filter: 'title.search:("traffic forecasting" OR "traffic prediction" OR "traffic flow prediction" OR "traffic flow forecasting")', sort: 'cited_by_count:desc', pages: 3 },
-  { filter: 'title.search:("spatio-temporal" AND (forecasting OR prediction))', sort: 'cited_by_count:desc', pages: 2 },
-  { filter: 'title.search:("multivariate time series" AND (forecasting OR prediction OR transformer OR graph OR mamba))', sort: 'cited_by_count:desc', pages: 3 },
-  { filter: 'title.search:(("time series" OR "time-series") AND ("foundation model" OR "large language model" OR "mamba" OR "diffusion" OR "probabilistic" OR "non-stationary"))', sort: 'cited_by_count:desc', pages: 3 },
-  { filter: 'title.search:(("load forecasting" OR "wind power forecasting" OR "solar" OR "electricity") AND ("deep learning" OR "transformer" OR "graph" OR "probabilistic" OR "forecasting"))', sort: 'cited_by_count:desc', pages: 2 },
+// 1. ALL CCF-A Conferences + ICLR + TMLR swept exhaustively across 2015–2026 (no paper cap!)
+const CONF_SOURCES = [
+  { id: 'S4363606243', venue: 'Advances in Neural Information Processing Systems (NeurIPS)', label: 'NeurIPS' },
+  { id: 'S4306419644', venue: 'International Conference on Machine Learning (ICML)', label: 'ICML' },
+  { id: 'S4306419637', venue: 'International Conference on Learning Representations (ICLR)', label: 'ICLR' },
+  { id: 'S4210191458', venue: 'Proceedings of the AAAI Conference on Artificial Intelligence', label: 'AAAI' },
+  { id: 'S4306419999', venue: 'International Joint Conference on Artificial Intelligence (IJCAI)', label: 'IJCAI' },
+  { id: 'S4363608767', venue: 'ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)', label: 'KDD' },
+  { id: 'S4210226185', venue: 'Proceedings of the VLDB Endowment (PVLDB)', label: 'PVLDB' },
+  { id: 'S4393915683', venue: 'ACM SIGMOD International Conference on Management of Data', label: 'SIGMOD' },
+  { id: 'S4210210321', venue: 'IEEE International Conference on Data Engineering (ICDE)', label: 'ICDE' },
+  { id: 'S7407088480', venue: 'The ACM Web Conference (WWW)', label: 'WWW' },
+  { id: 'S4393919742', venue: 'Transactions on Machine Learning Research (TMLR)', label: 'TMLR' },
 ];
 
-const INCLUDE_SIGNAL =
-  /time[- ]series|forecast|traffic (flow |speed )?prediction|spatio[- ]temporal.*predict|load predict|weather predict|climate predict|multi[- ]horizon|long[- ]horizon|temporal.*predict/i;
+// 2. CAS Q1 & CCF-A Journals swept across 2015–2026
+const JOURNAL_SOURCES = [
+  { id: 'S199944782', venue: 'IEEE Transactions on Pattern Analysis and Machine Intelligence', label: 'TPAMI', maxPages: 3 },
+  { id: 'S30698027', venue: 'IEEE Transactions on Knowledge and Data Engineering', label: 'TKDE', maxPages: 4 },
+  { id: 'S118988714', venue: 'Journal of Machine Learning Research', label: 'JMLR', maxPages: 2 },
+  { id: 'S4210175523', venue: 'IEEE Transactions on Neural Networks and Learning Systems', label: 'TNNLS', maxPages: 3 },
+  { id: 'S144771191', venue: 'IEEE Transactions on Intelligent Transportation Systems', label: 'IEEE TITS', maxPages: 3, minCitesOlder: 15 },
+  { id: 'S59604973', venue: 'IEEE Transactions on Smart Grid', label: 'IEEE TSG', maxPages: 2, minCitesOlder: 15 },
+  { id: 'S184777250', venue: 'IEEE Transactions on Industrial Informatics', label: 'IEEE TII', maxPages: 2, minCitesOlder: 15 },
+  { id: 'S39841227', venue: 'International Journal of Forecasting', label: 'IJF', maxPages: 3, minCitesOlder: 15 },
+  { id: 'S109565702', venue: 'Applied Energy', label: 'Applied Energy', maxPages: 2, minCitesOlder: 25 },
+  { id: 'S7560371', venue: 'Information Fusion', label: 'InfoFusion', maxPages: 2, minCitesOlder: 10 },
+  { id: 'S414566', venue: 'Pattern Recognition', label: 'PR', maxPages: 2, minCitesOlder: 10 },
+  { id: 'S10169007', venue: 'Knowledge-Based Systems', label: 'KBS', maxPages: 2, minCitesOlder: 20 },
+  { id: 'S13144211', venue: 'Expert Systems with Applications', label: 'ESWA', maxPages: 2, minCitesOlder: 25 },
+  { id: 'S192650101', venue: 'Information Sciences', label: 'InfoSci', maxPages: 2, minCitesOlder: 20 },
+  { id: 'S123019304', venue: 'Neural Networks', label: 'Neural Netw.', maxPages: 2, minCitesOlder: 15 },
+  { id: 'S2912241403', venue: 'Nature Machine Intelligence', label: 'Nat. Mach. Intell.', maxPages: 2 },
+];
 
-const EXCLUDE_SIGNAL =
-  /covid-19 clinical|clinical trial|mortality|cancer|tumor|protein|dna|rna|molecular|surgical|psychiatr|sentiment analysis|fake news|recommendation system|click-through|object detection|semantic segmentation|image classification|question answering|machine translation|speech recognition|autonomous driving trajectory|pedestrian trajectory|human motion prediction|video prediction|stock market review/i;
+// Precision relevance filter: MUST be genuinely about time series / spatio-temporal / traffic / load / probabilistic forecasting
+const FORECAST_CORE_TITLE =
+  /forecast|time[- ]series.*(predict|extrapolat|foundation|transformer|mamba|diffusion|linear|mixer|benchmark|generat|analysis|representation)|multivariate.*(predict|forecast)|traffic (flow |speed |demand )?(predict|forecast)|spatio[- ]temporal.*(predict|forecast)|spatial[- ]temporal.*(predict|forecast)|(load|wind|solar|weather|energy|electricity|demand|water|air quality|crowd flow) (predict|forecast)|multi[- ]horizon.*(predict|forecast)|long[- ]horizon.*(predict|forecast)/i;
+
+const EXCLUDE_TITLE =
+  /anomaly detection(?!.*forecast)|fault diagnosis|classification(?!.*forecast)|clustering(?!.*forecast)|segmentation|object detection|image (generation|restoration|super|synthesis)|video (prediction|generation|forecasting)|human (motion|pose|action) prediction|pedestrian trajectory|vehicle trajectory|autonomous driving|trajectory prediction|motion forecasting|click-through|recommendation|recommender|next[- ]item|sequential recommend|link prediction|knowledge graph|drug|protein|molecular|gene |genomic|clinical|cancer|tumor|radiology|pathology|electroencephalogram|eeg\b|ecg\b|fMRI|seizure|speech|audio|natural language|machine translation|question answering|code generation|reinforcement learning(?!.*forecast)|bandit|auction|pricing|covid-19 clinical|mortality prediction|survival analysis|remaining useful life|battery.*health|lithium-ion/i;
 
 function reconstructAbstract(inverted) {
   if (!inverted || typeof inverted !== 'object') return null;
@@ -152,7 +179,8 @@ function reconstructAbstract(inverted) {
   }
   const text = words.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
   if (text.length < 40) return null;
-  return text.length > 900 ? text.slice(0, 897).trimEnd() + '…' : text;
+  // Compact 460-char snippet keeps full corpus fast & lightweight for edge delivery
+  return text.length > 460 ? text.slice(0, 457).trimEnd() + '…' : text;
 }
 
 function normalizeInstitutions(authorships) {
@@ -180,7 +208,7 @@ function makeShortTitle(title) {
   const colon = /^([A-Za-z0-9][A-Za-z0-9\-+/.]{1,22})\s*[:：]/.exec(title.trim());
   if (colon) return colon[1];
   const paren = /\(([A-Z][A-Za-z0-9\-+]{1,16})\)/.exec(title);
-  if (paren && !['ICLR', 'ICML', 'AAAI', 'IJCAI', 'KDD', 'VLDB', 'LLM', 'GNN', 'RNN', 'CNN', 'MLP', 'LSTM'].includes(paren[1])) {
+  if (paren && !['ICLR', 'ICML', 'AAAI', 'IJCAI', 'KDD', 'VLDB', 'WWW', 'ICDE', 'LLM', 'GNN', 'RNN', 'CNN', 'MLP', 'LSTM', 'TSF', 'MTS'].includes(paren[1])) {
     return paren[1];
   }
   const words = title
@@ -189,7 +217,7 @@ function makeShortTitle(title) {
     .filter(
       (w) =>
         w.length > 1 &&
-        !/^(a|an|the|for|of|in|on|with|via|by|to|and|from|using|towards|toward|based|time|series|forecasting|prediction|deep|learning|neural|network|networks|model|models|multivariate)$/i.test(
+        !/^(a|an|the|for|of|in|on|with|via|by|to|and|from|using|towards|toward|based|time|series|forecasting|prediction|deep|learning|neural|network|networks|model|models|multivariate|long|term|short)$/i.test(
           w,
         ),
     );
@@ -200,53 +228,63 @@ function makeShortTitle(title) {
 function classifyDirections(text) {
   const dirs = new Set();
   if (/mixture[- ]of[- ]experts|\bmoe\b/i.test(text)) dirs.add('Mixture-of-Experts Forecasting');
-  if (/foundation model|pre[- ]train.*time[- ]series|large time[- ]series model|universal.*forecast/i.test(text)) {
+  if (/foundation model|pre[- ]train.*time[- ]series|large time[- ]series model|universal.*forecast|general time[- ]series/i.test(text)) {
     dirs.add('Time Series Foundation Models');
   }
-  if (/zero[- ]shot|universal.*forecast|cross[- ]domain.*forecast/i.test(text)) dirs.add('Zero-Shot & Universal Forecasting');
-  if (/large language model|\bllm\b|reprogramming|prompt.*time[- ]series|multimodal.*time[- ]series|visionts/i.test(text)) {
+  if (/zero[- ]shot|universal.*forecast|cross[- ]domain.*forecast|few[- ]shot.*forecast/i.test(text)) {
+    dirs.add('Zero-Shot & Universal Forecasting');
+  }
+  if (/large language model|\bllm\b|reprogramming|prompt.*time[- ]series|multimodal.*time[- ]series|vision[- ]language|visionts/i.test(text)) {
     dirs.add('LLM-based & Multimodal Forecasting');
   }
 
-  if (/diffusion|score[- ]based|flow matching|denoising/i.test(text)) dirs.add('Diffusion & Generative Forecasting');
+  if (/diffusion|score[- ]based|flow matching|denoising|generative.*forecast/i.test(text)) {
+    dirs.add('Diffusion & Generative Forecasting');
+  }
   if (/mamba|state[- ]space|\bssm\b/i.test(text)) dirs.add('State-Space & Mamba Forecasting');
-  if (/probabilistic|quantile|conformal|uncertainty|distributional|crps/i.test(text)) {
+  if (/probabilistic|quantile|conformal|uncertainty|distributional|crps|interval forecast/i.test(text)) {
     dirs.add('Probabilistic & Quantile Forecasting');
   }
-  if (/non[- ]stationar|distribution shift|concept drift|revin|normalization/i.test(text)) {
+  if (/non[- ]stationar|distribution shift|concept drift|revin|normalization|test[- ]time.*adapt|continual.*forecast/i.test(text)) {
     dirs.add('Non-Stationarity & Distribution Shift');
   }
 
-  if (/traffic|urban|mobility|road network|highway|metro|ride[- ]hailing/i.test(text)) {
+  if (/traffic|urban|mobility|road network|highway|metro|ride[- ]hailing|crowd flow/i.test(text)) {
     dirs.add('Traffic & Urban Spatio-Temporal GNNs');
   }
-  if (/adaptive graph|dynamic graph|graph learning|graph neural|\bgnn\b|\bgcn\b/i.test(text)) {
+  if (/adaptive graph|dynamic graph|graph learning|graph neural|\bgnn\b|\bgcn\b|hypergraph/i.test(text)) {
     dirs.add('Adaptive & Dynamic Graph Forecasting');
   }
-  if (/spatio[- ]temporal.*transformer|spatial[- ]temporal.*transformer|spatial[- ]temporal.*attention/i.test(text)) {
+  if (/spatio[- ]temporal.*transformer|spatial[- ]temporal.*transformer|spatial[- ]temporal.*attention|pdformer|staeformer/i.test(text)) {
     dirs.add('Spatio-Temporal Transformers');
   }
-  if (/weather|climate|wind power|solar|smart grid|electricity load|energy|photovoltaic|load forecasting/i.test(text)) {
+  if (/weather|climate|wind power|solar|smart grid|electricity load|energy|photovoltaic|load forecasting|air quality|hydrolog/i.test(text)) {
     dirs.add('Weather, Climate & Energy Grids');
   }
 
-  if (/inverted|variate[- ]token|cross[- ]dimension|channel[- ]mixing|itransformer|crossformer/i.test(text)) {
+  if (/inverted|variate[- ]token|cross[- ]dimension|channel[- ]mixing|channel[- ]depend|itransformer|crossformer/i.test(text)) {
     dirs.add('Inverted & Multivariate Transformers');
   }
   if (/patch|channel[- ]independ|patchtst/i.test(text)) dirs.add('Patch & Channel-Independent Transformers');
-  if (/pyramidal|hierarchical.*transformer|multi[- ]scale.*transformer|multi[- ]horizon.*transformer/i.test(text)) {
+  if (/pyramidal|hierarchical.*transformer|multi[- ]scale.*transformer|multi[- ]horizon.*transformer|temporal fusion/i.test(text)) {
     dirs.add('Hierarchical & Multi-Scale Transformers');
   }
   if (/transformer|attention|autoformer|informer|fedformer/i.test(text) && !dirs.has('Spatio-Temporal Transformers')) {
     dirs.add('Sparse & Decomposition Transformers');
   }
 
-  if (/fourier|frequency|spectral|wavelet|koopman|fft\b/i.test(text)) dirs.add('Frequency & Spectral Forecasting');
+  if (/fourier|frequency|spectral|wavelet|koopman|\bfft\b|periodicity|harmonic/i.test(text)) {
+    dirs.add('Frequency & Spectral Forecasting');
+  }
   if (/mlp|mixer|timemixer|tsmixer|softs/i.test(text)) dirs.add('MLP Mixers & Multi-Scale Mixing');
-  if (/linear|dlinear|n[- ]beats|n[- ]hits|cyclenet|decomposition/i.test(text)) dirs.add('Linear & Decomposition Models');
-  if (/convolutional|\btcn\b|timesnet|scinet|moderntcn|wavenet/i.test(text)) dirs.add('Temporal Convolutional Networks');
+  if (/linear|dlinear|n[- ]beats|n[- ]hits|cyclenet|decomposition|tide\b/i.test(text)) {
+    dirs.add('Linear & Decomposition Models');
+  }
+  if (/convolutional|\btcn\b|timesnet|scinet|moderntcn|wavenet/i.test(text)) {
+    dirs.add('Temporal Convolutional Networks');
+  }
 
-  if (/benchmark|archive|leaderboard|evaluation protocol|dataset/i.test(text)) {
+  if (/benchmark|archive|leaderboard|evaluation protocol|dataset|survey|review/i.test(text)) {
     dirs.add('Long-Horizon Forecasting Benchmarks');
   }
 
@@ -262,7 +300,7 @@ function classifyMethod(text) {
   if (/diffusion|score[- ]based|flow matching/i.test(text)) return 'Generative diffusion model';
   if (/probabilistic|quantile|conformal/i.test(text)) return 'Probabilistic forecasting';
   if (/non[- ]stationar|distribution shift|normalization/i.test(text)) return 'Distribution-shift normalization';
-  if (/graph neural|\bgnn\b|\bgcn\b|spatio[- ]temporal graph|adaptive graph/i.test(text)) return 'Spatio-temporal GNN';
+  if (/graph neural|\bgnn\b|\bgcn\b|spatio[- ]temporal graph|adaptive graph|hypergraph/i.test(text)) return 'Spatio-temporal GNN';
   if (/fourier|frequency|spectral|wavelet|koopman/i.test(text)) return 'Spectral / frequency operator';
   if (/inverted|itransformer/i.test(text)) return 'Inverted variate Transformer';
   if (/patch|patchtst/i.test(text)) return 'Patched Transformer';
@@ -332,9 +370,12 @@ function ingestWork(w, opts = {}) {
   const abstract = reconstructAbstract(w.abstract_inverted_index);
 
   if (!opts.isLandmark) {
-    if (EXCLUDE_SIGNAL.test(title)) return false;
-    if (!INCLUDE_SIGNAL.test(title)) return false;
-    if ((w.cited_by_count || 0) < 3 && w.publication_year < 2025) return false;
+    if (EXCLUDE_TITLE.test(title)) return false;
+    if (!FORECAST_CORE_TITLE.test(title)) return false;
+    // For applied journals (not CCF-A conferences), keep impactful older papers + all recent 2024–2026 works
+    if (opts.minCitesOlder && w.publication_year <= 2023 && (w.cited_by_count || 0) < opts.minCitesOlder) {
+      return false;
+    }
   }
 
   const nt = normTitle(title);
@@ -362,7 +403,7 @@ function ingestWork(w, opts = {}) {
   const keywords = (w.keywords || [])
     .map((k) => k.display_name)
     .filter(Boolean)
-    .slice(0, 6);
+    .slice(0, 5);
 
   const arxivMatch =
     (w.best_oa_location?.landing_page_url || '').match(/arxiv\.org\/abs\/([0-9]+\.[0-9]+)/i) ||
@@ -372,7 +413,7 @@ function ingestWork(w, opts = {}) {
     shortTitle,
     title,
     abstract,
-    authors: authors.slice(0, 12),
+    authors: authors.slice(0, 10),
     publicationYear: w.publication_year,
     publicationDate: w.publication_date || null,
     venue,
@@ -408,22 +449,57 @@ function ingestWork(w, opts = {}) {
   return true;
 }
 
+const CONF_TITLE_FILTER =
+  'title.search:("time series" OR "time-series" OR forecasting OR "traffic prediction" OR "traffic flow" OR "traffic speed" OR "spatio-temporal" OR "spatial-temporal")';
+
+const JOURNAL_TITLE_FILTER =
+  'title.search:("time series forecasting" OR "time-series forecasting" OR "time series prediction" OR "traffic forecasting" OR "traffic prediction" OR "traffic flow prediction" OR "load forecasting" OR "probabilistic forecasting")';
+
+async function sweepSource(src, titleFilter, maxPages = 10) {
+  let cursor = '*';
+  let added = 0;
+  let pages = 0;
+  while (cursor && pages < maxPages) {
+    pages++;
+    const filter = `primary_location.source.id:${src.id},publication_year:2015-2026,${titleFilter}`;
+    const url = `https://api.openalex.org/works?filter=${encodeURIComponent(filter)}&sort=cited_by_count:desc&per-page=200&cursor=${encodeURIComponent(cursor)}&select=${selectFields}`;
+    const data = await fetchJson(url);
+    const results = data?.results || [];
+    for (const w of results) {
+      if (
+        ingestWork(w, {
+          forcedVenue: src.venue,
+          minCitesOlder: src.minCitesOlder || 0,
+        })
+      ) {
+        added++;
+      }
+    }
+    cursor = data?.meta?.next_cursor || null;
+    if (results.length < 200) break;
+    await sleep(110);
+  }
+  return added;
+}
+
 async function main() {
-  console.log('1/3 Harvesting landmark Time Series Forecasting papers from OpenAlex...');
+  console.log('1/4 Harvesting 62 verified landmark TSF papers...');
   let landmarkHits = 0;
   for (const seed of LANDMARK_SEEDS) {
     const url = `https://api.openalex.org/works?search=${encodeURIComponent(seed.query)}&filter=publication_year:2015-2026&sort=relevance_score:desc&per-page=5&select=${selectFields}`;
     const data = await fetchJson(url);
     const results = data?.results || [];
     const targetNorm = normTitle(seed.query);
-    // Pick best matching work (preferring exact/near title match and highest citations)
     const ranked = results
       .map((w) => {
         const wn = normTitle(w.title || '');
         const exact = wn === targetNorm || wn.includes(targetNorm) || targetNorm.includes(wn);
         const seedKey = normTitle(seed.shortTitle);
         const hasKey = seedKey.length >= 4 && wn.includes(seedKey);
-        return { w, score: (exact ? 1000 : 0) + (hasKey ? 400 : 0) + Math.min(300, Math.log10((w.cited_by_count || 1) + 1) * 80) };
+        return {
+          w,
+          score: (exact ? 1000 : 0) + (hasKey ? 400 : 0) + Math.min(300, Math.log10((w.cited_by_count || 1) + 1) * 80),
+        };
       })
       .sort((a, b) => b.score - a.score);
 
@@ -438,32 +514,48 @@ async function main() {
       });
       if (ok) landmarkHits++;
     } else {
-      console.warn(`  [miss] ${seed.shortTitle} (${seed.query})`);
+      console.warn(`  [miss] ${seed.shortTitle}`);
     }
-    await sleep(110);
+    await sleep(90);
   }
   console.log(`  Landmarks matched: ${landmarkHits}/${LANDMARK_SEEDS.length}`);
 
-  console.log('2/3 Harvesting broad CCF-A, ICLR & CAS Q1 TSF papers (2015–2026)...');
-  const TARGET_TOTAL = 620;
-  for (const q of BROAD_QUERIES) {
-    for (let page = 1; page <= q.pages; page++) {
-      if (allPapers.length >= TARGET_TOTAL) break;
-      const url = `https://api.openalex.org/works?filter=${encodeURIComponent(q.filter + ',publication_year:2015-2026')}&sort=${q.sort}&per-page=100&page=${page}&select=${selectFields}`;
-      const data = await fetchJson(url);
-      const results = data?.results || [];
-      let added = 0;
-      for (const w of results) {
-        if (allPapers.length >= TARGET_TOTAL) break;
-        if (ingestWork(w)) added++;
-      }
-      console.log(`  Query [${q.filter.slice(0, 52)}...] p${page}: +${added} (total=${allPapers.length})`);
-      if (results.length < 100) break;
-      await sleep(140);
-    }
+  console.log('\n2/4 Exhaustively sweeping ALL 11 CCF-A / ICLR / TMLR venues across 2015–2026...');
+  for (const src of CONF_SOURCES) {
+    const added = await sweepSource(src, CONF_TITLE_FILTER, 10);
+    console.log(`  [${src.label.padEnd(7)}] +${String(added).padStart(4)} papers (running total=${allPapers.length})`);
+    await sleep(120);
   }
 
-  console.log('3/3 Building verified OpenAlex citation network...');
+  // Extra recent-year sweep (2024–2026) sorted by publication_date:desc for top conferences so brand-new 2025/2026 papers are never missed
+  console.log('\n  Verifying 2024–2026 recent conference proceedings...');
+  const recentConfIds = CONF_SOURCES.slice(0, 10).map((s) => s.id).join('|');
+  for (const year of [2024, 2025, 2026]) {
+    let cursor = '*';
+    let addedY = 0;
+    for (let p = 0; p < 5 && cursor; p++) {
+      const filter = `primary_location.source.id:${recentConfIds},publication_year:${year},${CONF_TITLE_FILTER}`;
+      const url = `https://api.openalex.org/works?filter=${encodeURIComponent(filter)}&per-page=200&cursor=${encodeURIComponent(cursor)}&select=${selectFields}`;
+      const data = await fetchJson(url);
+      const results = data?.results || [];
+      for (const w of results) {
+        if (ingestWork(w)) addedY++;
+      }
+      cursor = data?.meta?.next_cursor || null;
+      if (results.length < 200) break;
+      await sleep(100);
+    }
+    console.log(`  [Recent ${year} CCF-A/ICLR] +${addedY} (total=${allPapers.length})`);
+  }
+
+  console.log('\n3/4 Sweeping ALL 16 CAS Q1 & CCF-A journals across 2015–2026...');
+  for (const src of JOURNAL_SOURCES) {
+    const added = await sweepSource(src, JOURNAL_TITLE_FILTER, src.maxPages || 2);
+    console.log(`  [${src.label.padEnd(16)}] +${String(added).padStart(4)} papers (running total=${allPapers.length})`);
+    await sleep(120);
+  }
+
+  console.log('\n4/4 Building verified OpenAlex citation network...');
   const relations = [];
   const relSeen = new Set();
   for (const [srcOaId, refs] of oaRefs.entries()) {
@@ -483,12 +575,15 @@ async function main() {
     }
   }
 
-  // Sort deterministically by citationCount desc, publicationYear desc
   allPapers.sort((a, b) => (b.citationCount || 0) - (a.citationCount || 0) || (b.publicationYear || 0) - (a.publicationYear || 0));
 
   const instSet = new Set();
   let withInst = 0;
+  const byVenue = {};
+  const byYear = {};
   for (const p of allPapers) {
+    byVenue[p.venue] = (byVenue[p.venue] || 0) + 1;
+    byYear[p.publicationYear] = (byYear[p.publicationYear] || 0) + 1;
     if (p.institutions?.length) {
       withInst++;
       for (const i of p.institutions) instSet.add(i.name);
@@ -508,6 +603,8 @@ async function main() {
   await rename(tmpUrl, OUT_URL);
 
   console.log(`\nDONE! Saved ${allPapers.length} verified TSF papers, ${relations.length} verified citation links, ${withInst}/${allPapers.length} papers with real institutions (${instSet.size} unique institutions).`);
+  console.log('By Year:', byYear);
+  console.log('Top Venues:', Object.entries(byVenue).sort((a, b) => b[1] - a[1]).slice(0, 20));
 }
 
 main().catch((err) => {

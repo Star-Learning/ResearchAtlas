@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export const GET = handle(async (req) => {
   const p = new URL(req.url).searchParams;
-  const atlas = getOpenAtlas(p.get('domain'));
+  const atlas = await getOpenAtlas(p.get('domain'));
   const format = (p.get('format') || 'bibtex').toLowerCase();
   if (!['bibtex', 'ris', 'csv', 'json'].includes(format)) {
     fail(400, 'Unsupported export format.');
