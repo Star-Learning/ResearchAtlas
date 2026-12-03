@@ -33,8 +33,20 @@ export default function OpenPaperDrawer({
   const { t, term, number: formatNumber } = useLocale();
   const [tab, setTab] = useState<'overview' | 'lineage'>('overview');
 
-  const paperMap = new Map(data.papers.map((p) => [p.id, p]));
-  const outgoing = data.relations
+  const papers = Array.isArray(data.papers) ? data.papers : [];
+  const relations = Array.isArray(data.relations) ? data.relations : [];
+  const datasets = Array.isArray(data.datasets) ? data.datasets : [];
+  const directions = Array.isArray(data.directions) ? data.directions : [];
+  const methods = Array.isArray(data.methods) ? data.methods : [];
+  const authors = Array.isArray(paper.authors) ? paper.authors : [];
+  const datasetIds = Array.isArray(paper.datasetIds) ? paper.datasetIds : [];
+  const directionIds = Array.isArray(paper.directionIds) ? paper.directionIds : [];
+  const methodIds = Array.isArray(paper.methodIds) ? paper.methodIds : [];
+  const institutions = Array.isArray(paper.institutions) ? paper.institutions : [];
+  const keywords = Array.isArray(paper.keywords) ? paper.keywords : [];
+
+  const paperMap = new Map(papers.map((p) => [p.id, p]));
+  const outgoing = relations
     .filter((r) => r.sourcePaperId === paper.id)
     .map((r) => ({ rel: r, target: paperMap.get(r.targetPaperId) }))
     .filter((x): x is { rel: typeof x.rel; target: EnrichedPaper } => Boolean(x.target))
@@ -45,7 +57,7 @@ export default function OpenPaperDrawer({
         (b.target.citationCount || 0) - (a.target.citationCount || 0),
     );
 
-  const incoming = data.relations
+  const incoming = relations
     .filter((r) => r.targetPaperId === paper.id)
     .map((r) => ({ rel: r, source: paperMap.get(r.sourcePaperId) }))
     .filter((x): x is { rel: typeof x.rel; source: EnrichedPaper } => Boolean(x.source))
@@ -56,9 +68,7 @@ export default function OpenPaperDrawer({
         (b.source.citationCount || 0) - (a.source.citationCount || 0),
     );
 
-  const linkedDatasets = data.datasets.filter((ds) =>
-    paper.datasetIds.includes(ds.id),
-  );
+  const linkedDatasets = datasets.filter((ds) => datasetIds.includes(ds.id));
 
   const links = [
     ['DOI / Source', paper.doi ? 'https://doi.org/' + paper.doi : paper.url, ExternalLink],
@@ -81,7 +91,7 @@ export default function OpenPaperDrawer({
           {paper.venue || t('Venue unrecorded')}
         </div>
         <h2>{paper.title}</h2>
-        <p>{paper.authors.join(', ') || t('Authors unrecorded')}</p>
+        <p>{authors.join(', ') || t('Authors unrecorded')}</p>
 
         <div className="detail-impact-strip">
           {paper.venueTier && (
@@ -114,8 +124,8 @@ export default function OpenPaperDrawer({
         </div>
 
         <div className="tag-row">
-          {paper.directionIds.map((id) => {
-            const d = data.directions.find((x) => x.id === id);
+          {directionIds.map((id) => {
+            const d = directions.find((x) => x.id === id);
             return (
               d && (
                 <span className="tag" key={id}>
@@ -124,8 +134,8 @@ export default function OpenPaperDrawer({
               )
             );
           })}
-          {paper.methodIds.map((id) => {
-            const m = data.methods.find((x) => x.id === id);
+          {methodIds.map((id) => {
+            const m = methods.find((x) => x.id === id);
             return (
               m && (
                 <span className="tag tag-method" key={id}>
@@ -182,11 +192,11 @@ export default function OpenPaperDrawer({
                 <p>{paper.abstract || t('No abstract recorded.')}</p>
               </div>
 
-              {paper.institutions && paper.institutions.length > 0 && (
+              {institutions.length > 0 && (
                 <section style={{ margin: '14px 0' }}>
                   <h3>{t('Affiliated institutions')}</h3>
                   <div className="tag-row" style={{ marginTop: 8 }}>
-                    {paper.institutions.map((inst) => (
+                    {institutions.map((inst) => (
                       <span className="tag" key={inst.name}>
                         {term(inst.name)}
                         {inst.country ? ` · ${inst.country}` : ''}
@@ -209,11 +219,11 @@ export default function OpenPaperDrawer({
                 </section>
               )}
 
-              {paper.keywords && paper.keywords.length > 0 && (
+              {keywords.length > 0 && (
                 <section style={{ margin: '14px 0' }}>
                   <h3>{t('Keywords')}</h3>
                   <div className="tag-row" style={{ marginTop: 8 }}>
-                    {paper.keywords.map((kw) => (
+                    {keywords.map((kw) => (
                       <span className="tag" key={kw}>
                         {kw}
                       </span>

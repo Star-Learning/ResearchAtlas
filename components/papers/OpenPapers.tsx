@@ -50,25 +50,40 @@ export default function OpenPapers() {
     setPage(1);
   }, [domainSlug]);
 
+  const papers = useMemo(
+    () => (Array.isArray(data.papers) ? data.papers : []),
+    [data.papers],
+  );
+  const directions = useMemo(
+    () => (Array.isArray(data.directions) ? data.directions : []),
+    [data.directions],
+  );
+  const methods = useMemo(
+    () => (Array.isArray(data.methods) ? data.methods : []),
+    [data.methods],
+  );
+
   const venueOptions = useMemo(() => {
     const map = new Map<string, number>();
-    for (const p of data.papers) {
+    for (const p of papers) {
       if (!p.venueAcronym) continue;
       map.set(p.venueAcronym, (map.get(p.venueAcronym) || 0) + 1);
     }
     return [...map.entries()].sort((a, b) => b[1] - a[1]);
-  }, [data.papers]);
+  }, [papers]);
 
   const filtered = useMemo(() => {
     const qLower = q.trim().toLowerCase();
-    const allowedDirs = dir ? directionBranch(dir, data.directions) : null;
-    const list = data.papers.filter((p) => {
+    const allowedDirs = dir ? directionBranch(dir, directions) : null;
+    const list = papers.filter((p) => {
+      const pDirectionIds = Array.isArray(p.directionIds) ? p.directionIds : [];
+      const pMethodIds = Array.isArray(p.methodIds) ? p.methodIds : [];
       if (tier === 'ccf-a' && !p.isCcfA) return false;
       if (tier === 'cas-q1' && !p.isCasQ1) return false;
       if (tier === 'code' && !p.codeUrl) return false;
-      if (allowedDirs && !p.directionIds.some((id) => allowedDirs.has(id)))
+      if (allowedDirs && !pDirectionIds.some((id) => allowedDirs.has(id)))
         return false;
-      if (method && !p.methodIds.includes(method)) return false;
+      if (method && !pMethodIds.includes(method)) return false;
       if (venue && p.venueAcronym !== venue) return false;
       if (qLower) {
         const hay = [
@@ -78,9 +93,11 @@ export default function OpenPapers() {
           p.venue,
           p.venueAcronym,
           p.doi,
-          ...p.authors,
-          ...(p.institutions || []).flatMap((i) => [i.name, term(i.name)]),
-          ...(p.keywords || []),
+          ...(Array.isArray(p.authors) ? p.authors : []),
+          ...(Array.isArray(p.institutions) ? p.institutions : []).flatMap((i) =>
+            i?.name ? [i.name, term(i.name)] : [],
+          ),
+          ...(Array.isArray(p.keywords) ? p.keywords : []),
         ]
           .filter(Boolean)
           .join(' ')
@@ -103,14 +120,14 @@ export default function OpenPapers() {
           (b.citationCount || 0) - (a.citationCount || 0)
         );
       }
-      if (sort === 'title') return a.title.localeCompare(b.title);
+      if (sort === 'title') return (a.title || '').localeCompare(b.title || '');
       return (
         (b.citationCount || 0) - (a.citationCount || 0) ||
         (b.publicationYear || 0) - (a.publicationYear || 0)
       );
     });
     return list;
-  }, [data.papers, data.directions, q, tier, dir, method, venue, sort]);
+  }, [papers, directions, q, tier, dir, method, venue, sort, term]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(page, totalPages);
@@ -138,7 +155,7 @@ export default function OpenPapers() {
           <p>
             {t(
               'Browse {count} verified papers indexed across CCF-A conferences and CAS Q1 journals.',
-              { count: formatNumber(data.papers.length) },
+              { count: formatNumber(papers.length) },
             )}
           </p>
           <DomainInlineSwitch
@@ -224,7 +241,7 @@ export default function OpenPapers() {
             }}
           >
             <option value="">{t('All directions')}</option>
-            {data.directions.map((x) => (
+            {directions.map((x) => (
               <option key={x.id} value={x.id}>
                 {x.parentId ? '· ' : ''}
                 {term(x.name)}
@@ -241,7 +258,7 @@ export default function OpenPapers() {
             }}
           >
             <option value="">{t('All methods')}</option>
-            {data.methods.map((x) => (
+            {methods.map((x) => (
               <option key={x.id} value={x.id}>
                 {term(x.name)}
               </option>
@@ -294,11 +311,15 @@ export default function OpenPapers() {
             </thead>
             <tbody>
               {rows.map((p) => {
-                const pDirs = p.directionIds
-                  .map((id) => data.directions.find((x) => x.id === id))
+                const pDirectionIds = Array.isArray(p.directionIds) ? p.directionIds : [];
+                const pMethodIds = Array.isArray(p.methodIds) ? p.methodIds : [];
+                const pAuthors = Array.isArray(p.authors) ? p.authors : [];
+                const pInstitutions = Array.isArray(p.institutions) ? p.institutions : [];
+                const pDirs = pDirectionIds
+                  .map((id) => directions.find((x) => x.id === id))
                   .filter(Boolean);
-                const pMethod = p.methodIds
-                  .map((id) => data.methods.find((m) => m.id === id))
+                const pMethod = pMethodIds
+                  .map((id) => methods.find((m) => m.id === id))
                   .find(Boolean);
                 const pdfHref = safeLink(p.pdfUrl);
                 const codeHref = safeLink(p.codeUrl);
@@ -310,6 +331,7 @@ export default function OpenPapers() {
                   <tr key={p.id}>
                     <td>
                       <button
+                        type="button"
                         className="paper-title"
                         onClick={() => openPaper(p.id)}
                       >
@@ -317,22 +339,22 @@ export default function OpenPapers() {
                       </button>
                       <small className="paper-authors-row">
                         <span>
-                          {p.authors.slice(0, 3).join(', ')}
-                          {p.authors.length > 3 ? ' et al.' : ''}
+                          {pAuthors.slice(0, 3).join(', ')}
+                          {pAuthors.length > 3 ? ' et al.' : ''}
                         </span>
-                        {p.institutions && p.institutions.length > 0 && (
+                        {pInstitutions[0]?.name && (
                           <button
                             type="button"
                             className="paper-inst-pill"
                             title={t('Filter papers from this institution')}
                             onClick={(e) => {
                               e.stopPropagation();
-                              setQ(p.institutions[0].name);
+                              setQ(pInstitutions[0].name);
                               setPage(1);
                             }}
                           >
                             <Building2 size={10} />
-                            <span>{term(p.institutions[0].name)}</span>
+                            <span>{term(pInstitutions[0].name)}</span>
                           </button>
                         )}
                       </small>

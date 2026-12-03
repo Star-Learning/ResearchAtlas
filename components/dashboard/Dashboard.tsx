@@ -17,7 +17,6 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
-  Code2,
   Compass,
   Database,
   FileClock,
@@ -28,6 +27,7 @@ import {
 } from 'lucide-react';
 import { useWorkspace } from '@/components/layout/context';
 import { Empty, Panel } from '@/components/shared/UI';
+import { PaperRows } from '@/components/shared/PaperRows';
 import { Terrain } from '@/components/shared/Brand';
 import {
   AnimatedNumber,
@@ -39,6 +39,8 @@ import {
 import { annual, counts, groups } from '@/lib/ui';
 import { AtlasData, Paper } from '@/lib/types';
 import { useLocale } from '@/components/shared/Language';
+
+export { PaperRows };
 
 export function Trend({ papers }: { papers: Paper[] }) {
   const { t } = useLocale();
@@ -191,57 +193,6 @@ export function Bars({
     </div>
   ) : (
     <Empty title={t('No linked records')} />
-  );
-}
-
-export function PaperRows({
-  papers,
-  onPaper,
-}: {
-  papers: Paper[];
-  onPaper: (id: string) => void;
-}) {
-  const { t, number: formatNumber } = useLocale();
-  return papers.length ? (
-    <div className="paper-rows">
-      {papers.map((p) => (
-        <button key={p.id} onClick={() => onPaper(p.id)}>
-          <span className="paper-glyph">
-            <BookOpen size={16} />
-          </span>
-          <span style={{ minWidth: 0, flex: 1 }}>
-            <strong>{p.title}</strong>
-            <small>
-              {p.authors.slice(0, 2).join(', ')}
-              {p.authors.length > 2 ? ' et al.' : ''}
-              {p.venue ? ` · ${p.venue}` : ''}
-            </small>
-          </span>
-          <span className="paper-row-meta">
-            {p.codeUrl && (
-              <span className="tag" title={t('Code available')}>
-                <Code2 size={11} />
-              </span>
-            )}
-            {typeof p.citationCount === 'number' && p.citationCount > 0 && (
-              <span
-                className={
-                  'cite-pill ' + (p.citationCount >= 1000 ? 'seminal' : '')
-                }
-              >
-                <Quote size={10} />
-                {p.citationCount >= 1000
-                  ? `${(p.citationCount / 1000).toFixed(1)}k`
-                  : formatNumber(p.citationCount)}
-              </span>
-            )}
-            <em>{p.publicationYear || '—'}</em>
-          </span>
-        </button>
-      ))}
-    </div>
-  ) : (
-    <Empty title={t('No papers in this selection')} />
   );
 }
 

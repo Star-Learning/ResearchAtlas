@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import {
@@ -29,30 +29,88 @@ import {
 } from '@/lib/domains';
 import { endpoint } from '@/lib/ui';
 import { Brand } from '@/components/shared/Brand';
+import { SectionErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { LanguageSwitch, useLocale } from '@/components/shared/Language';
 import { EASE_OUT_EXPO, SPRING_SNAPPY } from '@/components/shared/Motion';
 import { VisualizationLoading } from '@/components/shared/UI';
 import { AmbientCanvas } from '@/components/ui/AmbientCanvas';
 import { Modal } from '@/components/ui/dialog';
-import { OpenAtlasContext, type EngagementState } from './open-context';
+import OpenPapers from '@/components/papers/OpenPapers';
+import OpenExplorer from '@/components/datasets/OpenExplorer';
+import OpenPaperDrawer from '@/components/papers/OpenPaperDrawer';
+import {
+  OpenAtlasContext,
+  type EngagementState,
+  type OpenSection,
+} from './open-context';
+
+export type { OpenSection };
 
 const UnifiedAtlas = dynamic(() => import('@/components/viz/UnifiedAtlas'), {
   ssr: false,
   loading: () => <VisualizationLoading />,
 });
-const OpenPapers = dynamic(() => import('@/components/papers/OpenPapers'));
-const OpenExplorer = dynamic(() => import('@/components/datasets/OpenExplorer'));
-const OpenPaperDrawer = dynamic(
-  () => import('@/components/papers/OpenPaperDrawer'),
-);
-
-export type OpenSection = 'atlas' | 'papers' | 'datasets' | 'benchmarks';
 
 const DOMAIN_STORAGE_KEY = 'research-atlas-domain';
 const cachedAtlasByDomain = new Map<AtlasDomainSlug, OpenAtlasData>();
 const inflightAtlasByDomain = new Map<AtlasDomainSlug, Promise<OpenAtlasData>>();
 let cachedEngagement: EngagementState | null = null;
 let inflightVisit: Promise<EngagementState> | null = null;
+
+function sectionFromPathname(pathname: string): OpenSection {
+  const trimmed = pathname.replace(/\/+$/, '');
+  if (trimmed === '/papers') return 'papers';
+  if (trimmed === '/datasets') return 'datasets';
+  if (trimmed === '/benchmarks') return 'benchmarks';
+  return 'atlas';
+}
+
+function pathnameForSection(section: OpenSection): string {
+  return section === 'atlas' ? '/' : `/${section}`;
+}
+
+function isPlainLeftClick(e: ReactMouseEvent<HTMLAnchorElement>): boolean {
+  return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
+function isValidAtlasPayload(value: unknown): value is OpenAtlasData {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Partial<OpenAtlasData>;
+  return (
+    Array.isArray(candidate.papers) &&
+    Array.isArray(candidate.datasets) &&
+    Array.isArray(candidate.benchmarks) &&
+    Array.isArray(candidate.directions)
+  );
+}
+
+function buildSectionUrl(
+  nextSection: OpenSection,
+  domainSlug: AtlasDomainSlug,
+  directionId?: string,
+): string {
+  const pathname = pathnameForSection(nextSection);
+  if (typeof window === 'undefined') {
+    const params = new URLSearchParams();
+    if (domainSlug !== DEFAULT_DOMAIN_SLUG) params.set('domain', domainSlug);
+    if (nextSection === 'atlas' && directionId) params.set('direction', directionId);
+    const qs = params.toString();
+    return qs ? `${pathname}?${qs}` : pathname;
+  }
+  const url = new URL(window.location.href);
+  url.pathname = pathname;
+  if (domainSlug === DEFAULT_DOMAIN_SLUG) {
+    url.searchParams.delete('domain');
+  } else {
+    url.searchParams.set('domain', domainSlug);
+  }
+  if (nextSection === 'atlas' && directionId) {
+    url.searchParams.set('direction', directionId);
+  } else {
+    url.searchParams.delete('direction');
+  }
+  return url.pathname + url.search + url.hash;
+}
 
 function readInitialDomainSlug(): AtlasDomainSlug {
   if (typeof window === 'undefined') return DEFAULT_DOMAIN_SLUG;
@@ -78,12 +136,23 @@ function loadAtlas(slug: AtlasDomainSlug): Promise<OpenAtlasData> {
         ? '/api/atlas'
         : `/api/atlas?domain=${encodeURIComponent(slug)}`;
     pending = fetch(assetUrl)
-      .then((r) => (r.ok ? (r.json() as Promise<OpenAtlasData>) : endpoint(apiUrl)))
-      .catch(() => endpoint(apiUrl))
+      .then(async (r) => {
+        if (r.ok) {
+          const parsed: unknown = await r.json();
+          if (isValidAtlasPayload(parsed)) return parsed;
+        }
+        return endpoint(apiUrl) as Promise<OpenAtlasData>;
+      })
+      .catch(() => endpoint(apiUrl) as Promise<OpenAtlasData>)
       .then((d: OpenAtlasData) => {
+        if (!isValidAtlasPayload(d)) {
+          throw new Error('Invalid atlas payload');
+        }
         cachedAtlasByDomain.set(slug, d);
-        inflightAtlasByDomain.delete(slug);
         return d;
+      })
+      .finally(() => {
+        inflightAtlasByDomain.delete(slug);
       });
     inflightAtlasByDomain.set(slug, pending);
   }
@@ -136,6 +205,12 @@ const navItems = [
 export function OpenShell({ section }: { section: OpenSection }) {
   const { locale, t, term, number: formatNumber } = useLocale();
   const isZh = locale === 'zh-CN';
+  const [activeSection, setActiveSection] = useState<OpenSection>(section);
+  const [requestedDirection, setRequestedDirection] = useState<{
+    id: string;
+    seq: number;
+  } | null>(null);
+  const directionSeqRef = useRef(0);
   const [domainSlug, setDomainSlugState] = useState<AtlasDomainSlug>(DEFAULT_DOMAIN_SLUG);
   const [hydratedDomain, setHydratedDomain] = useState(false);
   const [data, setData] = useState<OpenAtlasData | null>(
@@ -150,10 +225,71 @@ export function OpenShell({ section }: { section: OpenSection }) {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
+    setActiveSection(section);
+  }, [section]);
+
+  useEffect(() => {
     const initial = readInitialDomainSlug();
     setDomainSlugState(initial);
     setHydratedDomain(true);
   }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveSection(sectionFromPathname(window.location.pathname));
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('domain');
+      setDomainSlugState(fromUrl ? resolveDomainSlug(fromUrl) : DEFAULT_DOMAIN_SLUG);
+      const dir = params.get('direction');
+      if (dir) {
+        directionSeqRef.current += 1;
+        setRequestedDirection({ id: dir, seq: directionSeqRef.current });
+      }
+      setPaperId('');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const setSection = useCallback(
+    (next: OpenSection, options?: { directionId?: string }) => {
+      const directionId = options?.directionId;
+      setActiveSection(next);
+      setPaperId('');
+      if (next === 'atlas' && directionId) {
+        directionSeqRef.current += 1;
+        setRequestedDirection({ id: directionId, seq: directionSeqRef.current });
+      }
+      try {
+        const nextUrl = buildSectionUrl(next, domainSlug, directionId);
+        const currentUrl =
+          window.location.pathname + window.location.search + window.location.hash;
+        if (nextUrl !== currentUrl) {
+          window.history.pushState(null, '', nextUrl);
+        }
+      } catch {
+        // Ignore history restrictions inside sandboxed iframes
+      }
+      if (typeof window !== 'undefined' && !directionId) {
+        try {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } catch {
+          // ignore
+        }
+      }
+    },
+    [domainSlug],
+  );
+
+  const handleSectionLinkClick = (
+    e: ReactMouseEvent<HTMLAnchorElement>,
+    next: OpenSection,
+    options?: { directionId?: string },
+  ) => {
+    if (!isPlainLeftClick(e)) return;
+    e.preventDefault();
+    setSection(next, options);
+  };
 
   const setDomainSlug = (next: AtlasDomainSlug) => {
     const resolved = resolveDomainSlug(next);
@@ -161,6 +297,10 @@ export function OpenShell({ section }: { section: OpenSection }) {
     setPaperId('');
     try {
       window.localStorage.setItem(DOMAIN_STORAGE_KEY, resolved);
+    } catch {
+      // ignore storage errors
+    }
+    try {
       const url = new URL(window.location.href);
       if (resolved === DEFAULT_DOMAIN_SLUG) {
         url.searchParams.delete('domain');
@@ -168,9 +308,9 @@ export function OpenShell({ section }: { section: OpenSection }) {
         url.searchParams.set('domain', resolved);
       }
       url.searchParams.delete('direction');
-      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     } catch {
-      // ignore history/storage errors
+      // ignore history errors
     }
   };
 
@@ -268,17 +408,20 @@ export function OpenShell({ section }: { section: OpenSection }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const activePaper = useMemo(
-    () => (data && paperId ? data.papers.find((p) => p.id === paperId) : null),
-    [data, paperId],
-  );
+  const activePaper = useMemo(() => {
+    if (!data || !paperId || !Array.isArray(data.papers)) return null;
+    return data.papers.find((p) => p.id === paperId) || null;
+  }, [data, paperId]);
 
   const qLower = query.trim().toLowerCase();
   const searchResults = useMemo(() => {
     if (!data) return { papers: [], datasets: [], directions: [] };
+    const papers = Array.isArray(data.papers) ? data.papers : [];
+    const directions = Array.isArray(data.directions) ? data.directions : [];
+    const datasets = Array.isArray(data.datasets) ? data.datasets : [];
     if (!qLower) {
       return {
-        papers: [...data.papers]
+        papers: [...papers]
           .sort((a, b) => (b.citationCount || 0) - (a.citationCount || 0))
           .slice(0, 8),
         datasets: [],
@@ -286,19 +429,23 @@ export function OpenShell({ section }: { section: OpenSection }) {
       };
     }
     return {
-      directions: data.directions
+      directions: directions
         .filter(
           (d) =>
-            d.name.toLowerCase().includes(qLower) ||
-            term(d.name).toLowerCase().includes(qLower),
+            (d.name || '').toLowerCase().includes(qLower) ||
+            term(d.name || '').toLowerCase().includes(qLower),
         )
         .slice(0, 4),
-      datasets: data.datasets
+      datasets: datasets
         .filter((ds) =>
-          [ds.name, ds.modality, ds.category].join(' ').toLowerCase().includes(qLower),
+          [ds.name, ds.modality, ds.category]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+            .includes(qLower),
         )
         .slice(0, 4),
-      papers: data.papers
+      papers: papers
         .filter((p) =>
           [
             p.title,
@@ -306,8 +453,8 @@ export function OpenShell({ section }: { section: OpenSection }) {
             p.venue,
             p.venueAcronym,
             p.doi,
-            ...p.authors,
-            ...(p.keywords || []),
+            ...(Array.isArray(p.authors) ? p.authors : []),
+            ...(Array.isArray(p.keywords) ? p.keywords : []),
           ]
             .filter(Boolean)
             .join(' ')
@@ -332,9 +479,13 @@ export function OpenShell({ section }: { section: OpenSection }) {
       <header className="open-header">
         <div className="open-header-inner">
           <div className="open-brand-group">
-            <Link href={'/' + domainQuery} className="open-brand-wrap">
+            <a
+              href={'/' + domainQuery}
+              className="open-brand-wrap"
+              onClick={(e) => handleSectionLinkClick(e, 'atlas')}
+            >
               <Brand />
-            </Link>
+            </a>
             <span
               className="open-update-pill"
               title={t('Updated monthly · Next sync {next}', {
@@ -350,21 +501,22 @@ export function OpenShell({ section }: { section: OpenSection }) {
 
           <nav className="open-nav" aria-label={t('Primary navigation')}>
             {navItems.map(({ id, href, label, Icon }) => {
-              const isActive = section === id;
+              const isActive = activeSection === id;
               const count =
                 id === 'papers'
-                  ? data?.papers.length
+                  ? data?.papers?.length
                   : id === 'datasets'
-                    ? data?.datasets.length
+                    ? data?.datasets?.length
                     : id === 'benchmarks'
-                      ? data?.benchmarks.length
+                      ? data?.benchmarks?.length
                       : undefined;
               return (
-                <Link
+                <a
                   key={id}
                   href={href + domainQuery}
                   className={'open-nav-item ' + (isActive ? 'active' : '')}
                   aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleSectionLinkClick(e, id)}
                 >
                   {isActive && (
                     <motion.span
@@ -380,7 +532,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
                       <em className="open-nav-count">{formatNumber(count)}</em>
                     )}
                   </span>
-                </Link>
+                </a>
               );
             })}
           </nav>
@@ -430,6 +582,9 @@ export function OpenShell({ section }: { section: OpenSection }) {
           <OpenAtlasContext.Provider
             value={{
               data,
+              section: activeSection,
+              setSection,
+              requestedDirection,
               domainSlug,
               setDomainSlug,
               switchingDomain,
@@ -440,27 +595,31 @@ export function OpenShell({ section }: { section: OpenSection }) {
             }}
           >
             <motion.div
-              key={section}
+              key={activeSection}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.26, ease: EASE_OUT_EXPO }}
             >
-              {section === 'atlas' ? (
-                <UnifiedAtlas />
-              ) : section === 'papers' ? (
-                <OpenPapers />
-              ) : (
-                <OpenExplorer kind={section} />
-              )}
+              <SectionErrorBoundary resetKey={`${activeSection}:${domainSlug}`}>
+                {activeSection === 'atlas' ? (
+                  <UnifiedAtlas />
+                ) : activeSection === 'papers' ? (
+                  <OpenPapers />
+                ) : (
+                  <OpenExplorer kind={activeSection} />
+                )}
+              </SectionErrorBoundary>
             </motion.div>
 
             {activePaper && (
-              <OpenPaperDrawer
-                data={data}
-                paper={activePaper}
-                close={() => setPaperId('')}
-                onPaper={setPaperId}
-              />
+              <SectionErrorBoundary resetKey={activePaper.id}>
+                <OpenPaperDrawer
+                  data={data}
+                  paper={activePaper}
+                  close={() => setPaperId('')}
+                  onPaper={setPaperId}
+                />
+              </SectionErrorBoundary>
             )}
           </OpenAtlasContext.Provider>
         ) : (
@@ -530,9 +689,9 @@ export function OpenShell({ section }: { section: OpenSection }) {
               ? t(
                   '{papers} verified papers · {institutions} institutions · {relations} citation & lineage links · OpenAlex & Crossref',
                   {
-                    papers: formatNumber(data.papers.length),
+                    papers: formatNumber(data.papers?.length || 0),
                     institutions: formatNumber(data.meta?.institutionCount || 0),
-                    relations: formatNumber(data.relations.length),
+                    relations: formatNumber(data.relations?.length || 0),
                   },
                 )
               : ''}
@@ -554,7 +713,7 @@ export function OpenShell({ section }: { section: OpenSection }) {
           </div>
           <div className="search-list">
             {searchResults.directions.map((d) => (
-              <Link
+              <a
                 key={'dir-' + d.id}
                 href={
                   '/?' +
@@ -564,64 +723,74 @@ export function OpenShell({ section }: { section: OpenSection }) {
                   }).toString()
                 }
                 className="cmd-row-link"
-                onClick={() => setSearchOpen(false)}
+                onClick={(e) => {
+                  setSearchOpen(false);
+                  handleSectionLinkClick(e, 'atlas', { directionId: d.id });
+                }}
               >
                 <GitBranch size={15} />
                 <span>{term(d.name)}</span>
                 <small className="cmd-tag">{t('Direction')}</small>
-              </Link>
+              </a>
             ))}
             {searchResults.datasets.map((ds) => (
-              <Link
+              <a
                 key={'ds-' + ds.id}
                 href={'/datasets' + domainQuery}
                 className="cmd-row-link"
-                onClick={() => setSearchOpen(false)}
+                onClick={(e) => {
+                  setSearchOpen(false);
+                  handleSectionLinkClick(e, 'datasets');
+                }}
               >
                 <Database size={15} />
                 <span>{ds.name}</span>
                 <small className="cmd-tag">{t('Dataset')}</small>
-              </Link>
+              </a>
             ))}
-            {searchResults.papers.map((p) => (
-              <button
-                key={p.id}
-                onClick={() => {
-                  setSearchOpen(false);
-                  setPaperId(p.id);
-                }}
-              >
-                <BookOpen size={15} />
-                <span className="cmd-paper-title">
-                  <strong>
-                    {p.shortTitle ? `${p.shortTitle} · ` : ''}
-                    {p.title}
-                  </strong>
-                  <small>
-                    {p.authors.slice(0, 2).join(', ')}
-                    {p.publicationYear ? ` · ${p.publicationYear}` : ''}
-                    {p.venueAcronym ? ` · ${p.venueAcronym}` : ''}
-                    {p.citationCount ? ` · ${formatNumber(p.citationCount)} cit.` : ''}
-                  </small>
-                </span>
-                {p.venueTier && (
-                  <span
-                    className={
-                      'tier-badge ' +
-                      (p.isCcfA && p.isCasQ1
-                        ? 'tier-dual'
-                        : p.isCcfA
-                          ? 'tier-ccfa'
-                          : p.isCasQ1
-                            ? 'tier-cas'
-                            : '')
-                    }
-                  >
-                    {t(p.venueTier)}
+            {searchResults.papers.map((p) => {
+              const authors = Array.isArray(p.authors) ? p.authors : [];
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setPaperId(p.id);
+                  }}
+                >
+                  <BookOpen size={15} />
+                  <span className="cmd-paper-title">
+                    <strong>
+                      {p.shortTitle ? `${p.shortTitle} · ` : ''}
+                      {p.title}
+                    </strong>
+                    <small>
+                      {authors.slice(0, 2).join(', ')}
+                      {p.publicationYear ? ` · ${p.publicationYear}` : ''}
+                      {p.venueAcronym ? ` · ${p.venueAcronym}` : ''}
+                      {p.citationCount ? ` · ${formatNumber(p.citationCount)} cit.` : ''}
+                    </small>
                   </span>
-                )}
-              </button>
-            ))}
+                  {p.venueTier && (
+                    <span
+                      className={
+                        'tier-badge ' +
+                        (p.isCcfA && p.isCasQ1
+                          ? 'tier-dual'
+                          : p.isCcfA
+                            ? 'tier-ccfa'
+                            : p.isCasQ1
+                              ? 'tier-cas'
+                              : '')
+                      }
+                    >
+                      {t(p.venueTier)}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </Modal>
       )}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import {
   Activity,
   Database,
@@ -15,11 +15,11 @@ import { useOpenAtlas } from '@/components/layout/open-context';
 import { DomainInlineSwitch } from '@/components/viz/DomainSelector';
 import { DEFAULT_DOMAIN_SLUG, getDomainEntry } from '@/lib/domains';
 import { Empty, Searchbox } from '@/components/shared/UI';
+import { PaperRows } from '@/components/shared/PaperRows';
 import { StaggerGrid, StaggerItem } from '@/components/shared/Motion';
 import { Modal } from '@/components/ui/dialog';
 import { safeLink } from '@/lib/ui';
 import type { Benchmark, Dataset } from '@/lib/types';
-import { PaperRows } from '@/components/dashboard/Dashboard';
 import { useLocale } from '@/components/shared/Language';
 
 export default function OpenExplorer({
@@ -28,7 +28,7 @@ export default function OpenExplorer({
   kind: 'datasets' | 'benchmarks';
 }) {
   const { t, term, number: formatNumber } = useLocale();
-  const { data, domainSlug, setDomainSlug, openPaper } = useOpenAtlas();
+  const { data, domainSlug, setDomainSlug, setSection, openPaper } = useOpenAtlas();
   const domainEntry = getDomainEntry(domainSlug);
   const domainQuery =
     domainSlug === DEFAULT_DOMAIN_SLUG
@@ -42,9 +42,13 @@ export default function OpenExplorer({
     setQ('');
     setSelected('');
     setFilter('');
-  }, [domainSlug]);
+  }, [domainSlug, kind]);
+
   const isD = kind === 'datasets';
-  const records = data[kind];
+  const datasets = Array.isArray(data.datasets) ? data.datasets : [];
+  const benchmarks = Array.isArray(data.benchmarks) ? data.benchmarks : [];
+  const papers = Array.isArray(data.papers) ? data.papers : [];
+  const records: (Dataset | Benchmark)[] = isD ? datasets : benchmarks;
   const category = (x: Dataset | Benchmark) =>
     isD ? (x as Dataset).category : (x as Benchmark).task;
 
@@ -58,6 +62,7 @@ export default function OpenExplorer({
         (x as Dataset).modality,
         (x as Dataset).geographicCoverage,
       ]
+        .filter(Boolean)
         .join(' ')
         .toLowerCase()
         .includes(q.toLowerCase()),
@@ -66,9 +71,15 @@ export default function OpenExplorer({
   const row = records.find((x) => x.id === selected);
   const ds = row as Dataset | undefined;
   const bm = row as Benchmark | undefined;
-  const datasetUsage = new Map(ds?.paperUsage?.map((x) => [x.paperId, x.usage]));
-  const associated = data.papers
-    .filter((p) => row?.paperIds?.includes(p.id))
+  const datasetUsage = new Map(
+    (Array.isArray(ds?.paperUsage) ? ds.paperUsage : []).map((x) => [
+      x.paperId,
+      x.usage,
+    ]),
+  );
+  const rowPaperIds = Array.isArray(row?.paperIds) ? row.paperIds : [];
+  const associated = papers
+    .filter((p) => rowPaperIds.includes(p.id))
     .sort((a, b) => (b.citationCount || 0) - (a.citationCount || 0));
   const publications = associated.filter(
     (p) => datasetUsage.get(p.id)?.toLowerCase() === 'introducing publication',
@@ -77,6 +88,15 @@ export default function OpenExplorer({
   const jumpPaper = (id: string) => {
     setSelected('');
     openPaper(id);
+  };
+
+  const handleSegmentClick = (
+    e: ReactMouseEvent<HTMLAnchorElement>,
+    next: 'datasets' | 'benchmarks',
+  ) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setSection(next);
   };
 
   return (
@@ -99,12 +119,20 @@ export default function OpenExplorer({
 
       <div className="tools explorer-tools">
         <div className="segments">
-          <Link href={'/datasets' + domainQuery} aria-current={isD ? 'page' : undefined}>
-            {t('Datasets')} ({data.datasets.length})
-          </Link>
-          <Link href={'/benchmarks' + domainQuery} aria-current={!isD ? 'page' : undefined}>
-            {t('Benchmarks')} ({data.benchmarks.length})
-          </Link>
+          <a
+            href={'/datasets' + domainQuery}
+            aria-current={isD ? 'page' : undefined}
+            onClick={(e) => handleSegmentClick(e, 'datasets')}
+          >
+            {t('Datasets')} ({datasets.length})
+          </a>
+          <a
+            href={'/benchmarks' + domainQuery}
+            aria-current={!isD ? 'page' : undefined}
+            onClick={(e) => handleSegmentClick(e, 'benchmarks')}
+          >
+            {t('Benchmarks')} ({benchmarks.length})
+          </a>
         </div>
         <Searchbox value={q} onChange={setQ} placeholder={t(`Find ${kind}`)} />
         <select
@@ -131,9 +159,15 @@ export default function OpenExplorer({
         {filtered.map((x, i) => {
           const itemDs = x as Dataset;
           const itemBm = x as Benchmark;
+          const dsClasses = Array.isArray(itemDs.classes) ? itemDs.classes : [];
+          const bmMetrics = Array.isArray(itemBm.metrics) ? itemBm.metrics : [];
+          const bmDatasetIds = Array.isArray(itemBm.datasetIds)
+            ? itemBm.datasetIds
+            : [];
           return (
             <StaggerItem key={x.id}>
               <button
+                type="button"
                 className="catalog-card"
                 style={{ width: '100%', height: '100%' }}
                 onClick={() => setSelected(x.id)}
@@ -159,8 +193,8 @@ export default function OpenExplorer({
                           : itemDs.resolution}
                     </div>
                   )}
-                  {!isD && itemBm.metrics[0] && (
-                    <div className="catalog-badge-top">{itemBm.metrics[0]}</div>
+                  {!isD && bmMetrics[0] && (
+                    <div className="catalog-badge-top">{bmMetrics[0]}</div>
                   )}
                   <div className="raster" />
                 </div>
@@ -188,13 +222,13 @@ export default function OpenExplorer({
                           {formatNumber(itemDs.numberOfImages)} {t(domainEntry.datasetUnit)}
                         </span>
                       )}
-                      {itemDs.classes.length > 0 && (
+                      {dsClasses.length > 0 && (
                         <span className="spec-pill">
                           <Tags
                             size={10}
                             style={{ display: 'inline', marginRight: 4 }}
                           />
-                          {itemDs.classes.length} {t('classes')}
+                          {dsClasses.length} {t('classes')}
                         </span>
                       )}
                       {itemDs.geographicCoverage && (
@@ -211,13 +245,13 @@ export default function OpenExplorer({
                     </div>
                   ) : (
                     <div className="spec-pills">
-                      {itemBm.metrics.map((m) => (
+                      {bmMetrics.map((m) => (
                         <span className="spec-pill" key={m}>
                           {m}
                         </span>
                       ))}
-                      {itemBm.datasetIds.map((did) => {
-                        const found = data.datasets.find((v) => v.id === did);
+                      {bmDatasetIds.map((did) => {
+                        const found = datasets.find((v) => v.id === did);
                         return (
                           found && (
                             <span
@@ -241,7 +275,7 @@ export default function OpenExplorer({
                         ? itemDs.modality
                           ? term(itemDs.modality)
                           : t('Modality unrecorded')
-                        : itemBm.metrics.join(' · ') || t('Metrics unrecorded')}
+                        : bmMetrics.join(' · ') || t('Metrics unrecorded')}
                     </span>
                     <span>
                       {t('{count} papers', {
@@ -280,13 +314,16 @@ export default function OpenExplorer({
                   ['Task', bm?.task],
                   [
                     'Datasets',
-                    bm?.datasetIds
-                      .map((id) => data.datasets.find((x) => x.id === id)?.name)
+                    (Array.isArray(bm?.datasetIds) ? bm.datasetIds : [])
+                      .map((id) => datasets.find((x) => x.id === id)?.name)
                       .filter(Boolean)
                       .join(', '),
                   ],
                   ['Evaluation protocol', bm?.evaluationProtocol],
-                  ['Metrics', bm?.metrics.join(', ')],
+                  [
+                    'Metrics',
+                    (Array.isArray(bm?.metrics) ? bm.metrics : []).join(', '),
+                  ],
                 ]
             ).map(([k, v]) => (
               <div key={String(k)}>
@@ -300,7 +337,7 @@ export default function OpenExplorer({
             ))}
           </dl>
 
-          {isD && ds && ds.classes.length > 0 && (
+          {isD && ds && Array.isArray(ds.classes) && ds.classes.length > 0 && (
             <section style={{ margin: '12px 0' }}>
               <h3>
                 {t(domainEntry.datasetClassesLabel)} ({ds.classes.length})

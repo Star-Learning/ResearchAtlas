@@ -84,19 +84,20 @@ export function Dot({ color }: { color: string }) {
 }
 
 export function formatBibtex(paper: Paper): string {
-  const firstAuthor = (paper.authors[0] || 'unknown')
+  const authors = Array.isArray(paper.authors) ? paper.authors : [];
+  const firstAuthor = (authors[0] || 'unknown')
     .split(/\s+/)
     .at(-1)!
     .replace(/[^a-zA-Z0-9]/g, '')
     .toLowerCase();
-  const key = `${firstAuthor}${paper.publicationYear || ''}${(paper.shortTitle || paper.title)
+  const key = `${firstAuthor}${paper.publicationYear || ''}${(paper.shortTitle || paper.title || 'paper')
     .split(/\W+/)[0]
     ?.toLowerCase() || ''}`;
   const isJournal = paper.paperType === 'journal-article';
   const lines = [
     `@${isJournal ? 'article' : 'inproceedings'}{${key},`,
-    `  title     = {${paper.title}},`,
-    paper.authors.length ? `  author    = {${paper.authors.join(' and ')}},` : null,
+    `  title     = {${paper.title || ''}},`,
+    authors.length ? `  author    = {${authors.join(' and ')}},` : null,
     paper.venue ? `  ${isJournal ? 'journal' : 'booktitle'} = {${paper.venue}},` : null,
     paper.publicationYear ? `  year      = {${paper.publicationYear}},` : null,
     paper.doi ? `  doi       = {${paper.doi}},` : null,
@@ -107,14 +108,15 @@ export function formatBibtex(paper: Paper): string {
 }
 
 export function formatApa(paper: Paper): string {
+  const authorList = Array.isArray(paper.authors) ? paper.authors : [];
   const authors =
-    paper.authors.length > 3
-      ? `${paper.authors.slice(0, 3).join(', ')}, et al.`
-      : paper.authors.join(', ');
+    authorList.length > 3
+      ? `${authorList.slice(0, 3).join(', ')}, et al.`
+      : authorList.join(', ');
   const year = paper.publicationYear ? `(${paper.publicationYear}).` : '';
   const venue = paper.venue ? ` ${paper.venue}.` : '';
   const doi = paper.doi ? ` https://doi.org/${paper.doi}` : paper.url ? ` ${paper.url}` : '';
-  return `${authors} ${year} ${paper.title}.${venue}${doi}`.replace(/\s+/g, ' ').trim();
+  return `${authors} ${year} ${paper.title || ''}.${venue}${doi}`.replace(/\s+/g, ' ').trim();
 }
 
 export function CopyButton({

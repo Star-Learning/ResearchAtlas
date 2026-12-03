@@ -2,6 +2,8 @@ import { createContext, useContext } from 'react';
 import type { OpenAtlasData } from '@/lib/open-atlas';
 import type { AtlasDomainSlug } from '@/lib/domains';
 
+export type OpenSection = 'atlas' | 'papers' | 'datasets' | 'benchmarks';
+
 export interface EngagementState {
   visitors: number;
   visits: number;
@@ -12,6 +14,9 @@ export interface EngagementState {
 
 export interface OpenAtlasContextValue {
   data: OpenAtlasData;
+  section: OpenSection;
+  setSection: (next: OpenSection, options?: { directionId?: string }) => void;
+  requestedDirection: { id: string; seq: number } | null;
   domainSlug: AtlasDomainSlug;
   setDomainSlug: (slug: AtlasDomainSlug) => void;
   switchingDomain: boolean;

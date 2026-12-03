@@ -279,6 +279,7 @@ export default function UnifiedAtlas() {
   const { t, term, number: formatNumber } = useLocale();
   const {
     data,
+    requestedDirection,
     domainSlug,
     setDomainSlug,
     switchingDomain,
@@ -347,13 +348,15 @@ export default function UnifiedAtlas() {
     setActiveCluster(null);
   }, [domainSlug]);
 
-  // Read optional ?direction=... query param on mount
+  // Read optional ?direction=... query param on mount or when selected from search
   useEffect(() => {
-    const dir = new URLSearchParams(window.location.search).get('direction');
+    const dir =
+      requestedDirection?.id ||
+      new URLSearchParams(window.location.search).get('direction');
     if (dir && data.directions.some((d) => d.id === dir)) {
       setSelectedDir(dir);
     }
-  }, [data.directions]);
+  }, [data.directions, requestedDirection]);
 
   const tree = useMemo(() => hierarchy(data.directions), [data.directions]);
   const primaryDirs = useMemo(
