@@ -4,9 +4,10 @@
 [![Visits](https://research-atlas.star-xussi.workers.dev/api/badge?metric=visits)](https://research-atlas.star-xussi.workers.dev)
 [![Likes](https://research-atlas.star-xussi.workers.dev/api/badge?metric=likes)](https://research-atlas.star-xussi.workers.dev)
 
-**Live Atlas**: https://research-atlas.star-xussi.workers.dev
+- **Live Atlas (Global / Cloudflare)**: https://research-atlas.star-xussi.workers.dev
+- **Live Atlas (国内直连免梯子 / ModelScope Studio)**: https://www.modelscope.cn/studios/PromptImage/ResearchAtlas
 
-> The **Visitors (独立访客人数)**, **Visits (累计访问人次)**, and **Likes (点赞数)** badges above sync live from Cloudflare D1 (`research-atlas-engagement`) via `/api/badge` without altering counts on README views.
+> The **Visitors (独立访客人数)**, **Visits (累计访问人次)**, and **Likes (点赞数)** badges above sync live across both **Cloudflare** and **ModelScope Studio** via shared Cloudflare D1 (`research-atlas-engagement`) without altering counts on README views.
 
 Open-source, zero-login scientific literature knowledge atlas for researchers — unifying an interactive **Research Landscape Knowledge Graph**, **Multi-Lane Technical Evolution Timeline**, **Institutional Output & Quality Analytics**, and browsable **Papers**, **Datasets**, and **Benchmarks** catalogs across multiple research domains.
 
@@ -20,7 +21,7 @@ Open-source, zero-login scientific literature knowledge atlas for researchers �
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Remote Sensing Image Segmentation**<br>遥感影像分割 | Live | 2015–2026 | **773** | 164 | 643 | 6,951 | 586 | 16 / 10 | [Explore →](https://research-atlas.star-xussi.workers.dev/?domain=remote-sensing-image-segmentation) |
 | **Time Series Forecasting**<br>时间序列预测 | Live | 2015–2026 | **2,689** | 1,195 | 1,431 | 13,854 | 898 | 14 / 10 | [Explore →](https://research-atlas.star-xussi.workers.dev/?domain=time-series-forecasting) |
-| **Total (2 Live Domains)** | **Active** | **2015–2026** | **3,462** | **1,359** | **2,074** | **20,805** | **1,484\*** | **30 / 20** | [Open Atlas →](https://research-atlas.star-xussi.workers.dev) |
+| **Total (2 Live Domains)** | **Active** | **2015–2026** | **3,462** | **1,359** | **2,074** | **20,805** | **1,484\*** | **30 / 20** | [Cloudflare →](https://research-atlas.star-xussi.workers.dev) · [国内直连 →](https://www.modelscope.cn/studios/PromptImage/ResearchAtlas) |
 
 *\*Note: Dual-tier journals such as TPAMI, TKDE, IJCV, TIP, and JMLR count toward both CCF-A and CAS Q1 columns; institution totals reflect per-domain verified organizations.*
 
@@ -51,7 +52,7 @@ Each domain module requires 100% verified bibliographic records (no fabricated e
 ## Architecture Highlights
 
 - **Edge Static Atlas Delivery**: Domain corpora compile to minified JSON assets under `public/atlas/<slug>.json` via `npm run build:atlas`, served directly by Cloudflare Workers Static Assets (`env.ASSETS` + edge Brotli compression). This keeps the Worker JS script under **1 MiB gzip** regardless of how many domains or thousands of papers are added.
-- **Permanent Engagement Counters**: Unique **Visitors** (deduplicated), total **Visits** (person-times), and **Likes** are persisted independently of code releases via **Cloudflare D1** (`research-atlas-engagement`) and reflected live in the GitHub README badges above.
+- **Permanent Engagement Counters**: Unique **Visitors** (deduplicated), total **Visits** (person-times), and **Likes** are persisted independently of code releases in a single shared **Cloudflare D1** database (`research-atlas-engagement`) synced across both Cloudflare Workers and ModelScope Studio, and reflected live in the GitHub README badges above.
 - **Monthly Corpus Sync**: Automated for all live domains via [`.github/workflows/monthly-update.yml`](.github/workflows/monthly-update.yml).
 
 ## Run Locally (Cloudflare Workers runtime via `vinext`)
