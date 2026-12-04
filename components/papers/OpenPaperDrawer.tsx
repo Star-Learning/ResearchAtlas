@@ -13,6 +13,8 @@ import {
   Quote,
 } from 'lucide-react';
 import type { EnrichedPaper, OpenAtlasData } from '@/lib/open-atlas';
+import { getDomainEntry } from '@/lib/domains';
+import { useOpenAtlas } from '@/components/layout/open-context';
 import { Modal } from '@/components/ui/dialog';
 import { CopyButton, Empty, formatApa, formatBibtex } from '@/components/shared/UI';
 import { EASE_OUT_EXPO } from '@/components/shared/Motion';
@@ -30,7 +32,9 @@ export default function OpenPaperDrawer({
   close: () => void;
   onPaper: (id: string) => void;
 }) {
-  const { t, term, number: formatNumber } = useLocale();
+  const { locale, t, term, number: formatNumber } = useLocale();
+  const isZh = locale === 'zh-CN';
+  const { setDomainSlug } = useOpenAtlas();
   const [tab, setTab] = useState<'overview' | 'lineage'>('overview');
 
   const papers = Array.isArray(data.papers) ? data.papers : [];
@@ -118,10 +122,65 @@ export default function OpenPaperDrawer({
             >
               <Quote size={11} />
               {formatNumber(paper.citationCount)} {t('Citations')}
+              {typeof paper.citationVelocity === 'number' && paper.citationVelocity > 0
+                ? ` · ${paper.citationVelocity}/yr`
+                : ''}
             </span>
+          )}
+          {paper.paperRole && (
+            <span className="tag">
+              {paper.paperRole === 'foundation'
+                ? isZh
+                  ? '⬡ 奠基底座'
+                  : '⬡ Foundation'
+                : paper.paperRole === 'dataset'
+                  ? isZh
+                    ? '◆ 数据集 / 基准'
+                    : '◆ Dataset / Bench'
+                  : paper.paperRole === 'survey'
+                    ? isZh
+                      ? '▣ 权威综述'
+                      : '▣ Survey'
+                    : isZh
+                      ? '● 方法创新'
+                      : '● Method'}
+            </span>
+          )}
+          {paper.isRisingStar && (
+            <span className="tier-badge tier-dual">
+              ★ {isZh ? '高增速新星' : 'Rising Star'}
+            </span>
+          )}
+          {paper.methodFamily && (
+            <span className="tag tag-method">{paper.methodFamily}</span>
           )}
           {paper.arxivId && <span className="tag">arXiv:{paper.arxivId}</span>}
         </div>
+
+        {paper.crossDomains && paper.crossDomains.length > 0 && (
+          <div className="tag-row" style={{ marginTop: 8 }}>
+            <span style={{ fontSize: 11, color: '#7dd3fc', alignSelf: 'center' }}>
+              {t('Cross-domain hub')}:
+            </span>
+            {paper.crossDomains.map((slug) => {
+              const dom = getDomainEntry(slug);
+              return (
+                <button
+                  key={slug}
+                  type="button"
+                  className="tag"
+                  style={{ cursor: 'pointer', borderColor: 'rgba(56,189,248,0.45)', color: '#bae6fd' }}
+                  onClick={() => {
+                    close();
+                    setDomainSlug(slug);
+                  }}
+                >
+                  ↗ {isZh ? dom.nameZh : dom.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <div className="tag-row">
           {directionIds.map((id) => {
@@ -260,7 +319,12 @@ export default function OpenPaperDrawer({
                     {outgoing.slice(0, 24).map(({ rel, target }) => (
                       <div className="record-line" key={rel.id}>
                         <small>
-                          {t(human(rel.relationType))} · {target.publicationYear} · {target.venueAcronym}
+                          {t(human(rel.relationType))}
+                          {(isZh ? rel.deltaTagZh || rel.deltaTag : rel.deltaTag)
+                            ? ` · ${isZh ? rel.deltaTagZh || rel.deltaTag : rel.deltaTag}`
+                            : ''}
+                          {' · '}
+                          {target.publicationYear} · {target.venueAcronym}
                           {target.citationCount ? ` · ${formatNumber(target.citationCount)} cit.` : ''}
                         </small>
                         <button
@@ -289,7 +353,12 @@ export default function OpenPaperDrawer({
                     {incoming.slice(0, 24).map(({ rel, source }) => (
                       <div className="record-line" key={rel.id}>
                         <small>
-                          {t(human(rel.relationType))} · {source.publicationYear} · {source.venueAcronym}
+                          {t(human(rel.relationType))}
+                          {(isZh ? rel.deltaTagZh || rel.deltaTag : rel.deltaTag)
+                            ? ` · ${isZh ? rel.deltaTagZh || rel.deltaTag : rel.deltaTag}`
+                            : ''}
+                          {' · '}
+                          {source.publicationYear} · {source.venueAcronym}
                           {source.citationCount ? ` · ${formatNumber(source.citationCount)} cit.` : ''}
                         </small>
                         <button

@@ -46,6 +46,8 @@ export interface VRelation {
   relationType: string;
   evidence?: string | null;
   evidenceSource?: string | null;
+  deltaTag?: string | null;
+  deltaTagZh?: string | null;
   confidence?: number | null;
   verificationStatus?: string | null;
 }
@@ -351,12 +353,17 @@ export function relatedPapers(id: string, relations: VRelation[]): Set<string> {
   return result;
 }
 export const relationTypes = [
-  "CITES",
   "EXTENDS",
+  "IMPROVES",
+  "CHALLENGES",
+  "ADAPTS_FROM",
   "INSPIRED_BY",
+  "OUTPERFORMS",
+  "BENCHMARKS",
   "COMPARES_WITH",
   "SAME_FAMILY",
   "RELATED_TO",
+  "CITES",
 ];
 export const pretty = (value: string) =>
   value

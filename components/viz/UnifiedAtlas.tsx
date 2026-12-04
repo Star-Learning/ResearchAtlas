@@ -72,9 +72,11 @@ interface MarkCluster {
 const arcColors: Record<string, string> = {
   EXTENDS: '#38bdf8',
   IMPROVES: '#34d399',
+  CHALLENGES: '#f43f5e',
+  ADAPTS_FROM: '#fb923c',
   INSPIRED_BY: '#a78bfa',
-  OUTPERFORMS: '#fb923c',
-  COMPARES_WITH: '#fbbf24',
+  OUTPERFORMS: '#fbbf24',
+  COMPARES_WITH: '#eab308',
   BENCHMARKS: '#22d3ee',
   SAME_FAMILY: '#2dd4bf',
   RELATED_TO: '#f472b6',
@@ -402,8 +404,10 @@ export default function UnifiedAtlas() {
   const [tier, setTier] = useState<TierFilter>('all');
   const [venueFilter, setVenueFilter] = useState('');
   const [methodFilter, setMethodFilter] = useState('');
+  const [methodFamilyFilter, setMethodFamilyFilter] = useState('');
   const [institutionFilter, setInstitutionFilter] = useState('');
   const [selectedDir, setSelectedDir] = useState('');
+  const [bridgeFilter, setBridgeFilter] = useState<[string, string] | null>(null);
   const [hoveredDir, setHoveredDir] = useState('');
   const [showLandscape, setShowLandscape] = useState(true);
 
@@ -444,8 +448,10 @@ export default function UnifiedAtlas() {
     setTier('all');
     setVenueFilter('');
     setMethodFilter('');
+    setMethodFamilyFilter('');
     setInstitutionFilter('');
     setSelectedDir('');
+    setBridgeFilter(null);
     setHoveredDir('');
     setSelectedPaperId('');
     setHoveredPaper(null);
@@ -472,7 +478,7 @@ export default function UnifiedAtlas() {
     [data.directions],
   );
 
-  // Stage 1 filter: global filters (query, tier, venue, method, institution) — drives Landscape + Timeline + Institutions!
+  // Stage 1 filter: global filters (query, tier, venue, method, methodFamily, institution) — drives Landscape + Timeline + Institutions!
   const baseFiltered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const instAliases = new Set<string>(institutionFilter ? [institutionFilter] : []);
@@ -496,6 +502,7 @@ export default function UnifiedAtlas() {
       if (tier === 'seminal' && (p.citationCount || 0) < 200) return false;
       if (venueFilter && p.venueAcronym !== venueFilter) return false;
       if (methodFilter && !p.methodIds.includes(methodFilter)) return false;
+      if (methodFamilyFilter && p.methodFamily !== methodFamilyFilter) return false;
       if (
         institutionFilter &&
         !(p.institutions || []).some((inst) => instAliases.has(inst.name))
@@ -521,7 +528,7 @@ export default function UnifiedAtlas() {
       }
       return true;
     });
-  }, [data.papers, query, tier, venueFilter, methodFilter, institutionFilter]);
+  }, [data.papers, query, tier, venueFilter, methodFilter, methodFamilyFilter, institutionFilter]);
 
   // Direction membership index on baseFiltered (so Landscape orbs reflect current CCF-A / Q1 / Search filter!)
   const dirMatches = useMemo(() => {
@@ -535,32 +542,66 @@ export default function UnifiedAtlas() {
     return map;
   }, [baseFiltered, tree]);
 
-  // Stage 2 filter: direction focus from Landscape → Timeline
+  // Stage 2 filter: direction focus OR cross-discipline bridge intersection from Landscape → Timeline
   const timelinePapers = useMemo(() => {
+    if (bridgeFilter) {
+      const [a, b] = bridgeFilter;
+      const setA = new Set((dirMatches.get(a) || []).map((p) => p.id));
+      const directInter = (dirMatches.get(b) || []).filter((p) => setA.has(p.id));
+      if (directInter.length > 0) return directInter;
+      // Fallback: papers connected by a cross-direction citation between A and B
+      const setB = new Set((dirMatches.get(b) || []).map((p) => p.id));
+      const citedIds = new Set<string>();
+      for (const r of data.relations) {
+        if (
+          (setA.has(r.sourcePaperId) && setB.has(r.targetPaperId)) ||
+          (setB.has(r.sourcePaperId) && setA.has(r.targetPaperId))
+        ) {
+          citedIds.add(r.sourcePaperId);
+          citedIds.add(r.targetPaperId);
+        }
+      }
+      return baseFiltered.filter((p) => citedIds.has(p.id));
+    }
     if (!selectedDir) return baseFiltered;
     return dirMatches.get(selectedDir) || [];
-  }, [baseFiltered, selectedDir, dirMatches]);
+  }, [baseFiltered, selectedDir, bridgeFilter, dirMatches, data.relations]);
 
-  // Interdisciplinary cross-links between the 6 primary directions
-  const crossLinks = useMemo(() => {
+  // Interdisciplinary cross-links between the 6 primary directions (shared classification + cross-direction citation flow)
+  const { crossLinks, crossCitationLinks } = useMemo(() => {
     const pIds = new Set(primaryDirs.map((d) => d.id));
-    const counts = new Map<string, number>();
+    const sharedCounts = new Map<string, number>();
+    const primaryOfPaper = new Map<string, string[]>();
     for (const p of baseFiltered) {
       const roots = [...paperDirections(p, tree)]
         .filter((id) => pIds.has(id))
         .sort();
+      primaryOfPaper.set(p.id, roots);
       for (let i = 0; i < roots.length; i++) {
         for (let j = i + 1; j < roots.length; j++) {
           const k = `${roots[i]}|${roots[j]}`;
-          counts.set(k, (counts.get(k) || 0) + 1);
+          sharedCounts.set(k, (sharedCounts.get(k) || 0) + 1);
         }
       }
     }
-    return [...counts.entries()].map(([k, count]) => {
-      const [a, b] = k.split('|');
-      return { a, b, count };
-    });
-  }, [baseFiltered, primaryDirs, tree]);
+    const citeCounts = new Map<string, number>();
+    for (const r of data.relations) {
+      const sr = primaryOfPaper.get(r.sourcePaperId)?.[0];
+      const tr = primaryOfPaper.get(r.targetPaperId)?.[0];
+      if (!sr || !tr || sr === tr) continue;
+      const k = sr < tr ? `${sr}|${tr}` : `${tr}|${sr}`;
+      citeCounts.set(k, (citeCounts.get(k) || 0) + 1);
+    }
+    const toList = (m: Map<string, number>) =>
+      [...m.entries()].map(([k, count]) => {
+        const [a, b] = k.split('|');
+        return { a, b, count };
+      });
+    return {
+      crossLinks: toList(sharedCounts),
+      crossCitationLinks: toList(citeCounts),
+    };
+  }, [baseFiltered, primaryDirs, tree, data.relations]);
 
   // Top venue counts in current baseFiltered scope
   const venueStats = useMemo(() => {
@@ -752,18 +793,32 @@ export default function UnifiedAtlas() {
     return map;
   }, [timelineLayout]);
 
+  const paperById = useMemo(
+    () => new Map(data.papers.map((p) => [p.id, p])),
+    [data.papers],
+  );
+  const relationsByPaper = useMemo(() => {
+    const map = new Map<string, typeof data.relations>();
+    for (const r of data.relations) {
+      if (r.sourcePaperId === r.targetPaperId) continue;
+      if (!map.has(r.sourcePaperId)) map.set(r.sourcePaperId, []);
+      if (!map.has(r.targetPaperId)) map.set(r.targetPaperId, []);
+      map.get(r.sourcePaperId)!.push(r);
+      map.get(r.targetPaperId)!.push(r);
+    }
+    return map;
+  }, [data.relations]);
+
   const activeFocusPaperId = hoveredPaper?.paper.id || selectedPaperId;
 
   const { activeArcs, neighborIds } = useMemo(() => {
     if (!showArcs || !activeFocusPaperId || !coordsMap.has(activeFocusPaperId)) {
       return { activeArcs: [], neighborIds: new Set<string>() };
     }
-    const paperMap = new Map(data.papers.map((p) => [p.id, p]));
-    const matching = data.relations
+    const candidates = relationsByPaper.get(activeFocusPaperId) || [];
+    const matching = candidates
       .filter(
         (r) =>
-          (r.sourcePaperId === activeFocusPaperId ||
-            r.targetPaperId === activeFocusPaperId) &&
           coordsMap.has(r.sourcePaperId) &&
           coordsMap.has(r.targetPaperId) &&
           r.sourcePaperId !== r.targetPaperId,
@@ -777,8 +832,8 @@ export default function UnifiedAtlas() {
         const otherB =
           b.sourcePaperId === activeFocusPaperId ? b.targetPaperId : b.sourcePaperId;
         return (
-          (paperMap.get(otherB)?.citationCount || 0) -
-          (paperMap.get(otherA)?.citationCount || 0)
+          (paperById.get(otherB)?.citationCount || 0) -
+          (paperById.get(otherA)?.citationCount || 0)
         );
       })
       .slice(0, 20);
@@ -802,7 +857,7 @@ export default function UnifiedAtlas() {
       };
     });
     return { activeArcs: arcs, neighborIds: neighbors };
-  }, [showArcs, activeFocusPaperId, coordsMap, data.relations, data.papers]);
+  }, [showArcs, activeFocusPaperId, coordsMap, relationsByPaper, paperById]);
 
   const yearTicks = range(firstYear, lastYear + 1, 1);
   const yearHistogram = useMemo(() => {
@@ -814,9 +869,9 @@ export default function UnifiedAtlas() {
   }, [datedPapers]);
   const maxYearCount = Math.max(1, ...yearHistogram.values());
 
-  // Constellation geometry (6 primary orbs around central hub — matched to KnowledgeObservatory)
+  // Constellation geometry (6 primary orbs around central hub — overflow-safe, matched to KnowledgeObservatory)
   const cw = 760;
-  const ch = 440;
+  const ch = 468;
   const cx = cw / 2;
   const cy = ch / 2;
   const orbPlaces = useMemo(
@@ -827,25 +882,25 @@ export default function UnifiedAtlas() {
           dir: d,
           angle,
           x: cx + Math.cos(angle) * 242,
-          y: cy + Math.sin(angle) * 144,
+          y: cy + Math.sin(angle) * 136,
           color: colorAt(i, d.color),
           papers: dirMatches.get(d.id) || [],
           children: tree.children.get(d.id) || [],
         };
       }),
-    [primaryDirs, dirMatches, tree],
+    [primaryDirs, dirMatches, tree, cx, cy],
   );
 
   const focusedDirObj = selectedDir ? tree.byId.get(selectedDir) : null;
   const focusedDirPapers = useMemo(() => {
-    const list = selectedDir ? dirMatches.get(selectedDir) || [] : baseFiltered;
+    const list = selectedDir ? dirMatches.get(selectedDir) || [] : timelinePapers;
     return [...list].sort((a, b) =>
       briefSort === 'citations'
         ? (b.citationCount || 0) - (a.citationCount || 0)
         : (b.publicationYear || 0) - (a.publicationYear || 0) ||
           (b.citationCount || 0) - (a.citationCount || 0),
     );
-  }, [selectedDir, dirMatches, baseFiltered, briefSort]);
+  }, [selectedDir, dirMatches, timelinePapers, briefSort]);
 
   const ccfACount = useMemo(
     () => timelinePapers.filter((p) => p.isCcfA).length,
@@ -861,19 +916,28 @@ export default function UnifiedAtlas() {
   );
 
   const selectedPaperObj = selectedPaperId
-    ? data.papers.find((p) => p.id === selectedPaperId)
+    ? paperById.get(selectedPaperId) || null
     : null;
 
   const hasFilters = Boolean(
-    query || tier !== 'all' || venueFilter || methodFilter || selectedDir || institutionFilter,
+    query ||
+      tier !== 'all' ||
+      venueFilter ||
+      methodFilter ||
+      methodFamilyFilter ||
+      selectedDir ||
+      bridgeFilter ||
+      institutionFilter,
   );
   const clearAll = () => {
     setQuery('');
     setTier('all');
     setVenueFilter('');
     setMethodFilter('');
+    setMethodFamilyFilter('');
     setInstitutionFilter('');
     setSelectedDir('');
+    setBridgeFilter(null);
     setSelectedPaperId('');
     setActiveCluster(null);
   };
@@ -1121,8 +1185,8 @@ export default function UnifiedAtlas() {
         </button>
       </section>
 
-      {/* Active Direction or Institution Focus Breadcrumb */}
-      {(focusedDirObj || institutionFilter) && (
+      {/* Active Direction, Bridge, Method Family, or Institution Focus Breadcrumb */}
+      {(focusedDirObj || bridgeFilter || methodFamilyFilter || institutionFilter) && (
         <div className="focus-banner">
           <Compass size={15} color="#2dd4bf" />
           <span>
@@ -1132,9 +1196,26 @@ export default function UnifiedAtlas() {
                 <strong>{term(focusedDirObj.name)}</strong>
               </>
             )}
-            {focusedDirObj && institutionFilter ? ' · ' : ''}
+            {bridgeFilter && (
+              <>
+                {focusedDirObj ? ' · ' : ''}
+                {t('Interdisciplinary bridge:')}{' '}
+                <strong>
+                  {term(tree.byId.get(bridgeFilter[0])?.name || '')} ↔{' '}
+                  {term(tree.byId.get(bridgeFilter[1])?.name || '')}
+                </strong>
+              </>
+            )}
+            {methodFamilyFilter && (
+              <>
+                {focusedDirObj || bridgeFilter ? ' · ' : ''}
+                {t('Method family:')}{' '}
+                <strong>{methodFamilyFilter}</strong>
+              </>
+            )}
             {institutionFilter && (
               <>
+                {focusedDirObj || bridgeFilter || methodFamilyFilter ? ' · ' : ''}
                 {t('Focused institution:')}{' '}
                 <strong>{term(institutionFilter)}</strong>
               </>
@@ -1142,6 +1223,24 @@ export default function UnifiedAtlas() {
             ({formatNumber(timelinePapers.length)} {t('Papers')})
           </span>
           <div style={{ marginLeft: 'auto', display: 'flex', gap: 12 }}>
+            {bridgeFilter && (
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => setBridgeFilter(null)}
+              >
+                {t('Clear bridge')} ×
+              </button>
+            )}
+            {methodFamilyFilter && (
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => setMethodFamilyFilter('')}
+              >
+                {t('Clear method')} ×
+              </button>
+            )}
             {institutionFilter && (
               <button
                 type="button"
@@ -1178,15 +1277,30 @@ export default function UnifiedAtlas() {
             <KnowledgeObservatory
               orbPlaces={orbPlaces}
               crossLinks={crossLinks}
+              crossCitationLinks={crossCitationLinks}
               dirMatches={dirMatches}
               baseFiltered={baseFiltered}
               timelinePapers={timelinePapers}
               relations={data.relations}
+              datasets={data.datasets}
+              directions={data.directions}
+              tree={tree}
               selectedDir={selectedDir}
               hoveredDir={hoveredDir}
+              selectedPaperId={selectedPaperId}
+              bridgeFilter={bridgeFilter}
+              methodFamilyFilter={methodFamilyFilter}
               onSelectDir={setSelectedDir}
               onHoverDir={setHoveredDir}
+              onSelectBridge={(pair) => {
+                setBridgeFilter(pair);
+                if (pair) setSelectedDir('');
+              }}
+              onSelectMethodFamily={setMethodFamilyFilter}
+              onSelectInstitution={setInstitutionFilter}
+              onSelectPaper={setSelectedPaperId}
               onOpenPaper={openPaper}
+              onSwitchDomain={setDomainSlug}
               onTip={setDirTip}
               wrapText={wrapText}
             />

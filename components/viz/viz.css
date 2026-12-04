@@ -471,16 +471,16 @@
   }
 }
 
-.atlas-viz .viz-arc-flow {
+:is(.atlas-viz, .kg-panel) .viz-arc-flow {
   stroke-dasharray: 6 5;
   animation: viz-flow 1.4s linear infinite;
 }
 
-.atlas-viz .viz-cross-flow {
+:is(.atlas-viz, .kg-panel) .viz-cross-flow {
   animation: viz-flow-slow 16s linear infinite;
 }
 
-.atlas-viz .viz-pulse-ring {
+:is(.atlas-viz, .kg-panel) .viz-pulse-ring {
   transform-box: fill-box;
   transform-origin: center;
   animation: viz-pulse 2.6s ease-in-out infinite;
@@ -541,21 +541,21 @@
   cursor: grabbing;
 }
 
-.atlas-viz .viz-map-node circle {
+:is(.atlas-viz, .kg-panel) .viz-map-node circle {
   transition: stroke-width 0.18s ease, fill-opacity 0.18s ease, stroke-opacity 0.18s ease;
 }
 
-.atlas-viz .viz-map-node:hover circle,
-.atlas-viz .viz-map-node:focus-visible circle {
+:is(.atlas-viz, .kg-panel) .viz-map-node:hover circle,
+:is(.atlas-viz, .kg-panel) .viz-map-node:focus-visible circle {
   stroke-width: 2.5;
 }
 
-.atlas-viz .viz-sat-node {
+:is(.atlas-viz, .kg-panel) .viz-sat-node {
   cursor: pointer;
   transition: transform 0.18s ease;
 }
 
-.atlas-viz .viz-sat-node:hover circle {
+:is(.atlas-viz, .kg-panel) .viz-sat-node:hover circle {
   stroke: #ffffff;
   stroke-width: 1.5;
   fill-opacity: 1;

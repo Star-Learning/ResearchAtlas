@@ -27,7 +27,6 @@
   <a href="#live-domains">Live Domains</a> ·
   <a href="#core-capabilities">Core Capabilities</a> ·
   <a href="#roadmap">Roadmap</a> ·
-  <a href="#architecture">Architecture</a> ·
   <a href="#quick-start">Quick Start</a>
 </p>
 
@@ -42,9 +41,9 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🧭 Knowledge Graph Constellation</h3>
-      Interactive 3-tier taxonomy orb map &amp; seminal lineage graph linking papers via verified <code>EXTENDS</code>, <code>IMPROVES</code>, <code>OUTPERFORMS</code>, and <code>CITES</code> edges.<br />
-      <sub>交互式三级研究全景星图与技术谱系演进图，完整揭示方向交叉与方法继承脉络。</sub>
+      <h3>🧭 4-Lens Knowledge Graph Observatory</h3>
+      Switch seamlessly across <strong>Constellation</strong> (taxonomy &amp; cross-discipline bridges), <strong>Evolution Storyline &amp; Guided Reading Path</strong> (breakthrough delta tags, multi-hop chains &amp; 6-stop beginner roadmap), <strong>Multi-Entity Graph</strong> (Directions ↔ Methods ↔ Papers ↔ Datasets/Institutions), and <strong>Research Gap Finder</strong> (Direction × Method frontier white-space matrix).<br />
+      <sub>四透镜科研知识图谱观测台：全景星图（含 2024+ 增速与跨方向引用流）、技术演进故事线与新手精读导航、四层多实体异构图、以及方向 × 方法选题空白发现矩阵。</sub>
     </td>
     <td width="50%" valign="top">
       <h3>📈 Multi-Lane Evolution Timeline</h3>
@@ -151,33 +150,6 @@
 
 ---
 
-<a id="architecture"></a>
-
-## ⚙️ Architecture
-
-```mermaid
-flowchart LR
-  S["6 Official Sources\nCVF · ECVA · NeurIPS / PMLR / IJCAI\narXiv · Crossref · OpenAlex"]
-  H["Monthly 6-Source Sweeps\nInstitution and Lineage Sync"]
-  F["Verified Fixtures\nprisma/fixtures JSON"]
-  B["Static Atlas Compiler\nnpm run build:atlas"]
-  A["Edge Static Assets\npublic/atlas/slug.json\n61-916 KB gzip"]
-  CF["Cloudflare Workers\nvinext + env.ASSETS"]
-  MS["ModelScope Studio\nDocker Mirror (国内直连)"]
-  D1[("Cloudflare D1\nPermanent Visitors / Visits / Likes")]
-
-  S --> H --> F --> B --> A
-  A --> CF
-  A --> MS
-  CF <--> D1
-  MS <--> D1
-```
-
-- **Zero-Bloat Edge Delivery**: Every domain compiles to a standalone Brotli/gzip JSON asset (`61–916 KB` gzip) served via `env.ASSETS`, keeping the Cloudflare Worker JS bundle under **1 MiB** regardless of how many domains or tens of thousands of papers are added.
-- **Permanent Cross-Platform Stats**: Deduplicated **Visitors**, total **Visits**, and **Likes** live in a shared Cloudflare D1 database synced across Cloudflare Workers, ModelScope Studio, and live README badges.
-
----
-
 <a id="quick-start"></a>
 
 ## 🚀 Quick Start
@@ -199,7 +171,7 @@ npm run start:vinext
 
 **Verification & corpus audit suite:**
 ```sh
-node scripts/verify-all-domains.mjs   # Audit 6 domains (0 dangling refs / 0 duplicates)
+node scripts/verify-all-domains.mjs   # Audit all 14 domains (0 dangling refs / 0 duplicates)
 npm run build:atlas                   # Compile static edge JSON bundles
 npm run typecheck                     # TypeScript strict check
 npm test                              # Unit & integration tests
@@ -209,7 +181,7 @@ npm run test:e2e                      # Playwright end-to-end tests
 
 **Automated CI/CD Pipelines:**
 - **Cloudflare Workers Builds**: Connected directly to `main` (`npm run build:vinext` → `npx vinext-cloudflare deploy --skip-build`), preserving all D1 engagement counters across releases.
-- [`.github/workflows/monthly-update.yml`](.github/workflows/monthly-update.yml): Runs on the 1st of every month to harvest new CCF-A & CAS Q1 papers across all 6 active domains, enrich institutions, verify builds, and open a PR.
+- [`.github/workflows/monthly-update.yml`](.github/workflows/monthly-update.yml): Runs on the 1st of every month to harvest new CCF-A & CAS Q1 papers across all 14 active domains, enrich institutions, verify builds, and open a PR.
 - [`.github/workflows/deploy-modelscope.yml`](.github/workflows/deploy-modelscope.yml): Mirrors `main` to ModelScope Studio (`Dockerfile.modelscope`, port `7860`, shared Cloudflare D1 REST stats).
 - [`.github/workflows/deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml): Manual `workflow_dispatch` fallback for forks.
 

@@ -50,8 +50,13 @@ type Props = {
 const edgeColors: Record<string, string> = {
   CITES: "#64748b",
   EXTENDS: "#38bdf8",
+  IMPROVES: "#34d399",
+  CHALLENGES: "#f43f5e",
+  ADAPTS_FROM: "#fb923c",
   INSPIRED_BY: "#a78bfa",
-  COMPARES_WITH: "#fbbf24",
+  OUTPERFORMS: "#fbbf24",
+  BENCHMARKS: "#22d3ee",
+  COMPARES_WITH: "#eab308",
   SAME_FAMILY: "#2dd4bf",
   RELATED_TO: "#f472b6",
 };
@@ -59,11 +64,27 @@ const edgeColors: Record<string, string> = {
 const lineStyles: Record<string, "solid" | "dashed" | "dotted"> = {
   CITES: "solid",
   EXTENDS: "solid",
+  IMPROVES: "solid",
+  CHALLENGES: "dashed",
+  ADAPTS_FROM: "solid",
   INSPIRED_BY: "dashed",
+  OUTPERFORMS: "solid",
+  BENCHMARKS: "dashed",
   COMPARES_WITH: "dashed",
   SAME_FAMILY: "solid",
   RELATED_TO: "dotted",
 };
+
+const DIRECTED_RELATIONS = new Set([
+  "CITES",
+  "EXTENDS",
+  "IMPROVES",
+  "CHALLENGES",
+  "ADAPTS_FROM",
+  "INSPIRED_BY",
+  "OUTPERFORMS",
+  "BENCHMARKS",
+]);
 
 const pageSize = 120;
 
@@ -348,13 +369,17 @@ export default function Graph({
             color: edgeColors[r.relationType] || "#8da1b9",
             line: lineStyles[r.relationType] || "solid",
             width:
-              r.relationType === "EXTENDS"
+              r.relationType === "EXTENDS" ||
+              r.relationType === "IMPROVES" ||
+              r.relationType === "CHALLENGES" ||
+              r.relationType === "ADAPTS_FROM"
                 ? 2.8
                 : r.relationType === "SAME_FAMILY" ||
-                    r.relationType === "INSPIRED_BY"
+                    r.relationType === "INSPIRED_BY" ||
+                    r.relationType === "OUTPERFORMS"
                   ? 2.2
                   : 1.35,
-            arrow: ["CITES", "EXTENDS", "INSPIRED_BY"].includes(r.relationType)
+            arrow: DIRECTED_RELATIONS.has(r.relationType)
               ? "triangle"
               : "none",
           },
@@ -508,9 +533,10 @@ export default function Graph({
       if (!ev) return;
       const src = paperMap.get(rel.sourcePaperId);
       const dst = paperMap.get(rel.targetPaperId);
+      const delta = rel.deltaTagZh || rel.deltaTag;
       setHoverTip({
         title: `${src ? titleOf(src) : "?"} → ${dst ? titleOf(dst) : "?"}`,
-        meta: t(pretty(rel.relationType)),
+        meta: delta ? `${t(pretty(rel.relationType))} · ${delta}` : t(pretty(rel.relationType)),
         desc: rel.evidence || undefined,
         x: ev.clientX,
         y: ev.clientY,
@@ -688,24 +714,27 @@ export default function Graph({
   };
 
   const findPath = () => {
-    const result = shortestPath(source, target, edges);
+    const result = shortestPath(source, target, edges, { weighted: true });
     setPath(result);
     setPathAttempt(true);
     setEdgeId("");
     onSelect("");
-    if (result && cy.current) {
-      const nodeSet = new Set(result.nodes);
-      const eles = cy.current
-        .nodes()
-        .filter((n) => nodeSet.has(n.data("paperId")));
-      if (eles.length) {
-        cy.current.animate(
-          { fit: { eles, padding: 64 } },
-          { duration: 440, easing: "ease-out-cubic" },
-        );
-      }
-    }
   };
+
+  // Auto-fit Cytoscape AFTER path nodes exit aggregate mode and mount into cy.current
+  useEffect(() => {
+    if (!path || !cy.current || cy.current.destroyed()) return;
+    const nodeSet = new Set(path.nodes);
+    const eles = cy.current
+      .nodes()
+      .filter((n) => nodeSet.has(n.data("paperId")));
+    if (eles.length) {
+      cy.current.animate(
+        { fit: { eles, padding: 64 } },
+        { duration: 440, easing: "ease-out-cubic" },
+      );
+    }
+  }, [path, visible]);
 
   const zoomBy = (f: number) => {
     const g = cy.current;
@@ -849,7 +878,9 @@ export default function Graph({
                         </button>
                         {nextEdge && (
                           <span className="viz-path-rel">
-                            — {t(pretty(nextEdge.relationType))} →
+                            {nextEdge.sourcePaperId === nid
+                              ? `— ${t(pretty(nextEdge.relationType))} →`
+                              : `← ${t(pretty(nextEdge.relationType))} —`}
                           </span>
                         )}
                       </span>
